@@ -1,0 +1,17 @@
+# Name: my_tw
+# Target: Surge
+# Source: https://ruleset.skk.moe/List/non_ip/my_tw.conf
+# Rules: 12
+# Filtered: 0
+DOMAIN,javdb.com
+DOMAIN,mhgui.com
+DOMAIN,avbebe.com
+DOMAIN,yymanhua.com
+DOMAIN-SUFFIX,cdn.hinet.net
+DOMAIN,av.jkforum.net
+DOMAIN,www.yymanhua.com
+DOMAIN,www.manhuagui.com
+DOMAIN-WILDCARD,*.ffzy-online?.com
+DOMAIN-WILDCARD,*.ffzy-play?.com
+DOMAIN-WILDCARD,*.lz-cdn?.com
+DOMAIN-WILDCARD,*.lz-cdn??.com

@@ -1,0 +1,55 @@
+# Name: reject-no-drop
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf
+# Rules: 50
+# Filtered: 1 (AND: 1)
+host-suffix,bvmlt.top,PROXY
+host-suffix,gjfzpt.cn,PROXY
+host-suffix,p2cdn.com,PROXY
+host-suffix,uhabo.com,PROXY
+host-suffix,xycdn.com,PROXY
+host-suffix,yfcdn.net,PROXY
+host-suffix,yfp2p.net,PROXY
+host-suffix,bsccdn.net,PROXY
+host-suffix,p2p.qq.com,PROXY
+host-suffix,ppio.cloud,PROXY
+host-suffix,szbdyd.com,PROXY
+host-suffix,yirujs.com,PROXY
+host-suffix,saxysec.com,PROXY
+host-suffix,yfcloud.com,PROXY
+host-suffix,kuiniuca.com,PROXY
+host-suffix,p2p.huya.com,PROXY
+host-suffix,pkoplink.com,PROXY
+host-suffix,cdnnodedns.cn,PROXY
+host-suffix,p2ptun.qq.com,PROXY
+host-suffix,tianwenca.com,PROXY
+host-suffix,tp2p.kg.qq.com,PROXY
+host-suffix,mountaintoys.cn,PROXY
+host-suffix,nexusedgeio.com,PROXY
+host-suffix,onethingpcs.com,PROXY
+host-suffix,pcdn.yximgs.com,PROXY
+host-suffix,ietheivaicai.com,PROXY
+host,stun.douyucdn.cn,PROXY
+host-suffix,mcdn.bilivideo.cn,PROXY
+host,stun1.douyucdn.cn,PROXY
+host-suffix,mcdn.bilivideo.com,PROXY
+host-suffix,p2plog.douyucdn.cn,PROXY
+host-suffix,stun.qqlive.qq.com,PROXY
+host-suffix,p2pvod-ws.douyucdn.cn,PROXY
+host-suffix,p2p.tracker.tv.sohu.com,PROXY
+host-suffix,p2perrorlog.douyucdn.cn,PROXY
+host-suffix,p2pupdate.gamedl.qq.com,PROXY
+host-suffix,p2pupgrade.gamedl.qq.com,PROXY
+host,livewebbs2pcdn.msstatic.com,PROXY
+host,qn-cdnfile1pcdn.msstatic.com,PROXY
+host,upos-sz-302kodo.bilivideo.com,PROXY
+host,upos-sz-302ppio.bilivideo.com,PROXY
+host-keyword,-p2p.pull.yximgs.com,PROXY
+host-keyword,-p2p-v2.pull.yximgs.com,PROXY
+host-wildcard,p2p*.qq.com,PROXY
+host-wildcard,p2p-*.douyucdn.cn,PROXY
+host-wildcard,p2pchunk-*.douyucdn.cn,PROXY
+host-wildcard,dyp2p-*.douyucdn.cn,PROXY
+host-wildcard,p2plive-*.douyucdn.cn,PROXY
+host-wildcard,stun*.douyucdn.cn,PROXY
+host-wildcard,upos-sz-302*.bilivideo.com,PROXY

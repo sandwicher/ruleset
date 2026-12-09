@@ -1,0 +1,19 @@
+# Name: telegram
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/telegram.conf
+# Rules: 14
+# Filtered: 0
+host-suffix,t.me,PROXY
+host-suffix,tx.me,PROXY
+host-suffix,tg.dev,PROXY
+host-suffix,legra.ph,PROXY
+host-suffix,graph.org,PROXY
+host-suffix,telega.one,PROXY
+host-suffix,telegra.ph,PROXY
+host-suffix,telesco.pe,PROXY
+host-suffix,telegram.me,PROXY
+host-suffix,tdesktop.com,PROXY
+host-suffix,telegram.dog,PROXY
+host-suffix,telegram.org,PROXY
+host-suffix,telegram.space,PROXY
+host-suffix,cdn-telegram.org,PROXY

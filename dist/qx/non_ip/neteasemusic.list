@@ -1,0 +1,9 @@
+# Name: neteasemusic
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/neteasemusic.conf
+# Rules: 4
+# Filtered: 0
+host-suffix,music.126.net,PROXY
+host-suffix,music.163.com,PROXY
+user-agent,%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90,PROXY
+user-agent,NeteaseMusic*,PROXY

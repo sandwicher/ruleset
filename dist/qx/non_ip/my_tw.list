@@ -1,0 +1,17 @@
+# Name: my_tw
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/my_tw.conf
+# Rules: 12
+# Filtered: 0
+host,javdb.com,PROXY
+host,mhgui.com,PROXY
+host,avbebe.com,PROXY
+host,yymanhua.com,PROXY
+host-suffix,cdn.hinet.net,PROXY
+host,av.jkforum.net,PROXY
+host,www.yymanhua.com,PROXY
+host,www.manhuagui.com,PROXY
+host-wildcard,*.ffzy-online?.com,PROXY
+host-wildcard,*.ffzy-play?.com,PROXY
+host-wildcard,*.lz-cdn?.com,PROXY
+host-wildcard,*.lz-cdn??.com,PROXY

@@ -1,0 +1,10 @@
+# Name: apple_intelligence
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf
+# Rules: 5
+# Filtered: 0
+host,cp4.cloudflare.com,PROXY
+host,apple-relay.apple.com,PROXY
+host,gspe1-ssl.ls.apple.com,PROXY
+host,apple-relay.cloudflare.com,PROXY
+host,apple-relay.fastly-edge.com,PROXY

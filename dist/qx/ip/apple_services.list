@@ -1,0 +1,15 @@
+# Name: apple_services
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/ip/apple_services.conf
+# Rules: 10
+# Filtered: 0
+ip-cidr,17.0.0.0/8,PROXY
+ip-cidr,63.92.224.0/19,PROXY
+ip-cidr,65.199.22.0/23,PROXY
+ip-cidr,139.178.128.0/18,PROXY
+ip-cidr,144.178.0.0/19,PROXY
+ip-cidr,144.178.36.0/22,PROXY
+ip-cidr,144.178.48.0/20,PROXY
+ip-cidr,192.35.50.0/24,PROXY
+ip-cidr,198.183.17.0/24,PROXY
+ip-cidr,205.180.175.0/24,PROXY

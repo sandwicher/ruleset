@@ -1,0 +1,14 @@
+# Name: apple_cn
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/apple_cn.conf
+# Rules: 9
+# Filtered: 0
+host-suffix,apple.com.cn,PROXY
+host-suffix,cn.apple.com,PROXY
+host-suffix,icloud.com.cn,PROXY
+host-suffix,cn.ls.apple.com,PROXY
+host,api.smoot.apple.cn,PROXY
+host-suffix,cn-ssl.ls.apple.com,PROXY
+host,gs-loc-cn.apple.com,PROXY
+host-suffix,gspe19-cn-ssl.ls.apple.com,PROXY
+host,appleintelligencefeedback.care.apple.com,PROXY

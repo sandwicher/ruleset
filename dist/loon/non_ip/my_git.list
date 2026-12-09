@@ -1,0 +1,12 @@
+# Name: my_git
+# Target: Loon
+# Source: https://ruleset.skk.moe/List/non_ip/my_git.conf
+# Rules: 7
+# Filtered: 0
+DOMAIN,github.com
+DOMAIN,github.dev
+DOMAIN,api.github.com
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN,alive.github.com
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN,android.googlesource.com

@@ -1,0 +1,7 @@
+# Name: domestic
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/ip/domestic.conf
+# Rules: 2
+# Filtered: 0
+ip-cidr,140.205.1.0/24,PROXY
+ip-cidr,162.14.0.0/18,PROXY

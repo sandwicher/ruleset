@@ -1,0 +1,10 @@
+# Name: telegram_asn
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/ip/telegram_asn.conf
+# Rules: 5
+# Filtered: 0
+ip-asn,62041,PROXY
+ip-asn,62014,PROXY
+ip-asn,59930,PROXY
+ip-asn,44907,PROXY
+ip-asn,211157,PROXY

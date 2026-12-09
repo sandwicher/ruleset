@@ -1,0 +1,11 @@
+# Name: icloud_private_relay
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/domainset/icloud_private_relay.conf
+# Rules: 6
+# Filtered: 0
+host,mask.icloud.com,PROXY
+host,mask-h2.icloud.com,PROXY
+host,mask.apple-dns.net,PROXY
+host,mask-api.icloud.com,PROXY
+host,mask-canary.icloud.com,PROXY
+host,canary.mask.apple-dns.net,PROXY

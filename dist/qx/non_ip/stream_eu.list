@@ -1,0 +1,15 @@
+# Name: stream_eu
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/stream_eu.conf
+# Rules: 10
+# Filtered: 0
+host-suffix,itv.com,PROXY
+host-suffix,bbc.co.uk,PROXY
+host-suffix,bbci.co.uk,PROXY
+host,bbc.mp-pxcdn.com,PROXY
+host-suffix,tvlicensing.co.uk,PROXY
+host,itvpnpmobile-a.akamaihd.net,PROXY
+host-keyword,bbcfmt,PROXY
+host-keyword,uk-live,PROXY
+user-agent,ITV_Player*,PROXY
+user-agent,BBCiPlayer*,PROXY

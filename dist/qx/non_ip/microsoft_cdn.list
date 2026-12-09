@@ -1,0 +1,55 @@
+# Name: microsoft_cdn
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf
+# Rules: 50
+# Filtered: 2 (URL-REGEX: 2)
+host-suffix,sdx.microsoft.com,PROXY
+host,res.cdn.office.net,PROXY
+host,res-1.cdn.office.net,PROXY
+host,res-2.cdn.office.net,PROXY
+host-suffix,b.c2r.ts.cdn.office.net,PROXY
+host-suffix,ctldl.windowsupdate.com,PROXY
+host-suffix,f.c2r.ts.cdn.office.net,PROXY
+host-suffix,officecdn.microsoft.com,PROXY
+host-suffix,storeedge.microsoft.com,PROXY
+host-suffix,download.windowsupdate.com,PROXY
+host-suffix,dl.delivery.mp.microsoft.com,PROXY
+host,res-h3.public.cdn.office.net,PROXY
+host,statics.teams.cdn.office.net,PROXY
+host-suffix,vz.download.prss.microsoft.com,PROXY
+host-suffix,lex.download.prss.microsoft.com,PROXY
+host-suffix,mbs.download.prss.microsoft.com,PROXY
+host-suffix,rsm.download.prss.microsoft.com,PROXY
+host-suffix,msdn.download.prss.microsoft.com,PROXY
+host-suffix,myvs.download.prss.microsoft.com,PROXY
+host-suffix,volic.download.prss.microsoft.com,PROXY
+host-suffix,lexuat.download.prss.microsoft.com,PROXY
+host-suffix,oemsoc.download.prss.microsoft.com,PROXY
+host-suffix,vscode.download.prss.microsoft.com,PROXY
+host-suffix,windbg.download.prss.microsoft.com,PROXY
+host-suffix,download.visualstudio.microsoft.com,PROXY
+host-suffix,surface.download.prss.microsoft.com,PROXY
+host-suffix,cbdstest.download.prss.microsoft.com,PROXY
+host-suffix,software.download.prss.microsoft.com,PROXY
+host-suffix,surface.downloads.prss.microsoft.com,PROXY
+host-suffix,vlportal.download.prss.microsoft.com,PROXY
+host-suffix,itacademy.download.prss.microsoft.com,PROXY
+host-suffix,msproduct.download.prss.microsoft.com,PROXY
+host-suffix,oemsocuat.download.prss.microsoft.com,PROXY
+host-suffix,officemkt.download.prss.microsoft.com,PROXY
+host-suffix,osrelease.download.prss.microsoft.com,PROXY
+host-suffix,dreamspark.download.prss.microsoft.com,PROXY
+host-suffix,msdprod-ad.download.prss.microsoft.com,PROXY
+host-suffix,collaborate.download.prss.microsoft.com,PROXY
+host-suffix,mpnbenefits.download.prss.microsoft.com,PROXY
+host-suffix,azuremigrate.download.prss.microsoft.com,PROXY
+host-suffix,itacademyuat.download.prss.microsoft.com,PROXY
+host-suffix,officemktuat.download.prss.microsoft.com,PROXY
+host-suffix,azurestackhub.download.prss.microsoft.com,PROXY
+host-suffix,dreamsparkuat.download.prss.microsoft.com,PROXY
+host-suffix,collaborateppe.download.prss.microsoft.com,PROXY
+host-suffix,mpnbenefitsrtl.download.prss.microsoft.com,PROXY
+host-suffix,azuremigratetest.download.prss.microsoft.com,PROXY
+host-suffix,azurestackhubuat.download.prss.microsoft.com,PROXY
+host-suffix,mpnbenefitsrtluat.download.prss.microsoft.com,PROXY
+host-suffix,storecorefulfillment.download.prss.microsoft.com,PROXY

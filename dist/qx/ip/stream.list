@@ -1,0 +1,24 @@
+# Name: stream
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/ip/stream.conf
+# Rules: 19
+# Filtered: 0
+ip-cidr,23.246.18.0/23,PROXY
+ip-cidr,35.186.224.47/32,PROXY
+ip-cidr,37.77.184.0/21,PROXY
+ip-cidr,45.57.0.0/17,PROXY
+ip-cidr,64.120.128.0/17,PROXY
+ip-cidr,66.197.128.0/17,PROXY
+ip-cidr,69.53.224.0/19,PROXY
+ip-cidr,108.175.32.0/20,PROXY
+ip-cidr,150.109.28.51/32,PROXY
+ip-cidr,185.2.220.0/22,PROXY
+ip-cidr,185.9.188.0/22,PROXY
+ip-cidr,192.173.64.0/18,PROXY
+ip-cidr,198.38.96.0/19,PROXY
+ip-cidr,198.45.48.0/20,PROXY
+ip-cidr,208.75.76.0/22,PROXY
+ip6-cidr,2607:fb10::/32,PROXY
+ip6-cidr,2620:10c:7000::/44,PROXY
+ip6-cidr,2a00:86c0::/32,PROXY
+ip6-cidr,2a03:5640::/32,PROXY

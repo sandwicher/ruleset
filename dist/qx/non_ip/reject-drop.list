@@ -1,0 +1,35 @@
+# Name: reject-drop
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/reject-drop.conf
+# Rules: 30
+# Filtered: 0
+host-suffix,null,PROXY
+host-suffix,jpush.cn,PROXY
+host-suffix,jpush.io,PROXY
+host-suffix,getui.com,PROXY
+host-suffix,getui.net,PROXY
+host-suffix,undefined,PROXY
+host-suffix,gepush.com,PROXY
+host-suffix,slackb.com,PROXY
+host-suffix,trace.qq.com,PROXY
+host-suffix,beacon.qq.com,PROXY
+host,api.segment.io,PROXY
+host-suffix,geo2.adobe.com,PROXY
+host,data.bilibili.com,PROXY
+host-suffix,easytomessage.com,PROXY
+host-suffix,femetrics.qagr.io,PROXY
+host,stats.grafana.org,PROXY
+host-suffix,tracking.miui.com,PROXY
+host-suffix,data.grammarly.com,PROXY
+host-suffix,data.microsoft.com,PROXY
+host-suffix,gnar.grammarly.com,PROXY
+host,stat.youpin.mi.com,PROXY
+host,dataflow.biliapi.com,PROXY
+host,nom.telemetrydeck.com,PROXY
+host-suffix,telemetry.mozilla.org,PROXY
+host-suffix,femetrics.grammarly.io,PROXY
+host-suffix,tracking.intl.miui.com,PROXY
+host-suffix,f-log-assistant.grammarly.io,PROXY
+host-suffix,f-log-extension.grammarly.io,PROXY
+host-suffix,in.applicationinsights.azure.com,PROXY
+host-wildcard,f-log*.grammarly.io,PROXY

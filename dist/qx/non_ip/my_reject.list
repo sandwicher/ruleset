@@ -1,0 +1,53 @@
+# Name: my_reject
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/my_reject.conf
+# Rules: 48
+# Filtered: 7 (AND: 1, DEST-PORT: 1, PROCESS-NAME: 5)
+host-suffix,pipi.cn,PROXY
+host-suffix,ule.com,PROXY
+host-suffix,adobe.io,PROXY
+host-suffix,jr.mi.com,PROXY
+host-suffix,cool3c.com,PROXY
+host-suffix,ulecdn.com,PROXY
+host,ad.12306.cn,PROXY
+host-suffix,tongdun.net,PROXY
+host-suffix,look.163.com,PROXY
+host-suffix,adobestats.io,PROXY
+host-suffix,lmk.mipay.com,PROXY
+host-suffix,mall.10010.cn,PROXY
+host,push.12306.cn,PROXY
+host-suffix,api.miwifi.com,PROXY
+host,epay.10010.com,PROXY
+host-suffix,httpizza.ele.me,PROXY
+host-suffix,mibi.xiaomi.com,PROXY
+host-suffix,microfin.ele.me,PROXY
+host,daisydiskapp.com,PROXY
+host-suffix,game.meituan.com,PROXY
+host-suffix,xiaomimobile.com,PROXY
+host-suffix,easytomessage.com,PROXY
+host-suffix,hybrid.xiaomi.com,PROXY
+host-suffix,logan.sankuai.com,PROXY
+host-suffix,mtvod.meituan.net,PROXY
+host-suffix,unicompayment.com,PROXY
+host-suffix,video.goofish.com,PROXY
+host-suffix,0.0.198.in-addr.arpa,PROXY
+host-suffix,contents.meituan.com,PROXY
+host,fyb-2.cdn.bcebos.com,PROXY
+host-suffix,genuine.autodesk.com,PROXY
+host,mpush-api.aliyun.com,PROXY
+host-suffix,jr.airstarfinance.net,PROXY
+host-suffix,mtvod-ali.meituan.net,PROXY
+host-suffix,newbuy.chinaunicom.cn,PROXY
+host,app-download.fliggy.com,PROXY
+host-suffix,expenses-fe.meituan.com,PROXY
+host,userlocation.googleapis.com,PROXY
+host,loan-supermarket.faas.ele.me,PROXY
+host,userlocations.googleapis.com,PROXY
+host,locationhistory-pa.googleapis.com,PROXY
+host-suffix,video-zb.cloudvideocdn.taobao.com,PROXY
+host,locationhistoryaggregates-pa.googleapis.com,PROXY
+host,locationhistoryplacedetails-pa.googleapis.com,PROXY
+host-keyword,bahoom,PROXY
+host-keyword,-flv.meituan.net,PROXY
+host-keyword,-live.meituan.net,PROXY
+host-keyword,-fin.meituan.com,PROXY

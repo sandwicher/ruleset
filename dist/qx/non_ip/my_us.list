@@ -1,0 +1,11 @@
+# Name: my_us
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/my_us.conf
+# Rules: 6
+# Filtered: 0
+host,jav.guru,PROXY
+host,cableav.tv,PROXY
+host-suffix,mandaom.com,PROXY
+host,copymanga.site,PROXY
+host-suffix,crunchyroll.com,PROXY
+host,www.coinbase.com,PROXY

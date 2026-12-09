@@ -1,0 +1,16 @@
+# Name: sogouinput
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/sogouinput.conf
+# Rules: 11
+# Filtered: 3 (PROCESS-NAME: 3)
+host-suffix,beacon.qq.com,PROXY
+host-suffix,get.sogou.com,PROXY
+host-suffix,ime.sogou.com,PROXY
+host-suffix,sginput.qq.com,PROXY
+host-suffix,macime.sogou.com,PROXY
+host-suffix,pinyin.sogou.com,PROXY
+host-suffix,shouji.sogou.com,PROXY
+host-suffix,account.sogou.com,PROXY
+host,oth.str.mdt.qq.com,PROXY
+user-agent,SogouInput,PROXY
+user-agent,com.sogou.sogouinput.BaseKeyboard,PROXY

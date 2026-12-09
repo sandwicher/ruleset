@@ -1,0 +1,57 @@
+# Name: game-download
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/domainset/game-download.conf
+# Rules: 52
+# Filtered: 0
+host-suffix,cdn.ea.com,PROXY
+host-suffix,cdn.ubi.com,PROXY
+host-suffix,dyn.riotcdn.net,PROXY
+host-suffix,cdn.blizzard.com,PROXY
+host-suffix,cdn.nintendo.net,PROXY
+host-suffix,epicgamescdn.com,PROXY
+host-suffix,steamcontent.com,PROXY
+host,dist.blizzard.com,PROXY
+host,download.xbox.com,PROXY
+host-suffix,dl.playstation.net,PROXY
+host,xvcf1.xboxlive.com,PROXY
+host,xvcf2.xboxlive.com,PROXY
+host,cdn-patch.swtor.com,PROXY
+host,level3.blizzard.com,PROXY
+host,steam.ru.qtlglb.com,PROXY
+host,assets1.xboxlive.com,PROXY
+host,assets2.xboxlive.com,PROXY
+host,steam.eca.qtlglb.com,PROXY
+host,origin-a.akamaihd.net,PROXY
+host,steam.apac.qtlglb.com,PROXY
+host,steam.naeu.qtlglb.com,PROXY
+host-suffix,wup.shop.nintendo.net,PROXY
+host-suffix,download.dm.origin.com,PROXY
+host-suffix,download.epicgames.com,PROXY
+host,gog-cdn-fastly.gog.com,PROXY
+host-suffix,wup.eshop.nintendo.net,PROXY
+host,download2.epicgames.com,PROXY
+host,download3.epicgames.com,PROXY
+host,download4.epicgames.com,PROXY
+host,packagespc.xboxlive.com,PROXY
+host,steampipe.akamaized.net,PROXY
+host,blzddist1-a.akamaihd.net,PROXY
+host,blzddist2-a.akamaihd.net,PROXY
+host,blzddist3-a.akamaihd.net,PROXY
+host-suffix,content.cdp.bethesda.net,PROXY
+host-suffix,content.steampowered.com,PROXY
+host,static.hikarifield.co.jp,PROXY
+host-suffix,download.cdp.bethesda.net,PROXY
+host,blizzard.gcdn.cloudn.co.kr,PROXY
+host,blzddistkr1-a.akamaihd.net,PROXY
+host,dlgarenanow-a.akamaihd.net,PROXY
+host,download.hikarifield.co.jp,PROXY
+host-suffix,egdownload.fastly-edge.com,PROXY
+host,steampipe-kr.akamaized.net,PROXY
+host,gog-cdn-fastly-cp77.gog.com,PROXY
+host,fastly-download.epicgames.com,PROXY
+host,edge.steam-dns.top.comcast.net,PROXY
+host,content-origin.steampowered.com,PROXY
+host,steampipe-partner.akamaized.net,PROXY
+host,epicgames-download1.akamaized.net,PROXY
+host,pf-cdn-content-prod.azureedge.net,PROXY
+host,gamedownloads-rockstargames-com.akamaized.net,PROXY

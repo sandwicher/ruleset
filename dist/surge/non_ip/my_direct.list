@@ -1,0 +1,7 @@
+# Name: my_direct
+# Target: Surge
+# Source: https://ruleset.skk.moe/List/non_ip/my_direct.conf
+# Rules: 2
+# Filtered: 0
+DOMAIN-SUFFIX,engage.cloudflareclient.com
+PROCESS-NAME,nmap

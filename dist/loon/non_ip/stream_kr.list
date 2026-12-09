@@ -1,0 +1,8 @@
+# Name: stream_kr
+# Target: Loon
+# Source: https://ruleset.skk.moe/List/non_ip/stream_kr.conf
+# Rules: 3
+# Filtered: 0
+DOMAIN-SUFFIX,tv.naver.com
+DOMAIN-SUFFIX,smartmediarep.com
+USER-AGENT,Naver TV*

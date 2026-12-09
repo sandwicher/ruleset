@@ -1,0 +1,54 @@
+# Name: lan
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/lan.conf
+# Rules: 49
+# Filtered: 0
+host-suffix,lan,PROXY
+host-suffix,home,PROXY
+host-suffix,local,PROXY
+host,unifi,PROXY
+host-suffix,router,PROXY
+host,pi.hole,PROXY
+host,aterm.me,PROXY
+host-suffix,internal,PROXY
+host-suffix,home.arpa,PROXY
+host,ntt.setup,PROXY
+host-suffix,ui.direct,PROXY
+host-suffix,tplogin.cn,PROXY
+host-suffix,localdomain,PROXY
+host-suffix,plex.direct,PROXY
+host-suffix,tplinkap.net,PROXY
+host-suffix,asusrouter.com,PROXY
+host,homerouter.cpe,PROXY
+host,mobile.hotspot,PROXY
+host-suffix,tplinkwifi.net,PROXY
+host-suffix,10.in-addr.arpa,PROXY
+host,router.asus.com,PROXY
+host-suffix,routerlogin.com,PROXY
+host-suffix,routerlogin.net,PROXY
+host-suffix,tplinkmodem.net,PROXY
+host,repeater.asus.com,PROXY
+host-suffix,tplinkplclogin.net,PROXY
+host-suffix,tplinkrepeater.net,PROXY
+host-suffix,16.172.in-addr.arpa,PROXY
+host-suffix,17.172.in-addr.arpa,PROXY
+host-suffix,18.172.in-addr.arpa,PROXY
+host-suffix,19.172.in-addr.arpa,PROXY
+host-suffix,20.172.in-addr.arpa,PROXY
+host-suffix,21.172.in-addr.arpa,PROXY
+host-suffix,22.172.in-addr.arpa,PROXY
+host-suffix,23.172.in-addr.arpa,PROXY
+host-suffix,24.172.in-addr.arpa,PROXY
+host-suffix,25.172.in-addr.arpa,PROXY
+host-suffix,26.172.in-addr.arpa,PROXY
+host-suffix,27.172.in-addr.arpa,PROXY
+host-suffix,28.172.in-addr.arpa,PROXY
+host-suffix,29.172.in-addr.arpa,PROXY
+host-suffix,30.172.in-addr.arpa,PROXY
+host-suffix,31.172.in-addr.arpa,PROXY
+host,console.gl-inet.com,PROXY
+host-suffix,168.192.in-addr.arpa,PROXY
+host-suffix,254.169.in-addr.arpa,PROXY
+host-suffix,huaweimobilewifi.com,PROXY
+host,instant.arubanetworks.com,PROXY
+host,setmeup.arubanetworks.com,PROXY

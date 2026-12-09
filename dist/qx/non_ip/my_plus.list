@@ -1,0 +1,20 @@
+# Name: my_plus
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/my_plus.conf
+# Rules: 15
+# Filtered: 0
+host-suffix,kxcdn.com,PROXY
+host-suffix,sososo.io,PROXY
+host,hanime1.me,PROXY
+host-suffix,18comic.org,PROXY
+host-suffix,18comic.vip,PROXY
+host-suffix,azurefd.net,PROXY
+host-suffix,akamaihd.net,PROXY
+host-suffix,akamaized.net,PROXY
+host,simpcraft.com,PROXY
+host-suffix,vo.msecnd.net,PROXY
+host-suffix,hentaiverse.org,PROXY
+host,api.wakatime.com,PROXY
+host,hv-monster-submit.skk.moe,PROXY
+host-suffix,akamai-content-networks.com,PROXY
+host,a1ewuiz2p7wdvw-ats.iot.us-west-2.amazonaws.com,PROXY

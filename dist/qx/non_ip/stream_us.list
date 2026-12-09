@@ -1,0 +1,56 @@
+# Name: stream_us
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/stream_us.conf
+# Rules: 51
+# Filtered: 1 (PROCESS-NAME: 1)
+host-suffix,fox.com,PROXY
+host-suffix,hulu.jp,PROXY
+host-suffix,hulu.tv,PROXY
+host-suffix,hulu.us,PROXY
+host-suffix,sho.com,PROXY
+host,tubi.tv,PROXY
+host-suffix,cbsi.com,PROXY
+host-suffix,hulu.com,PROXY
+host-suffix,pluto.tv,PROXY
+host,vudu.com,PROXY
+host-suffix,dnitv.com,PROXY
+host-suffix,foxdcg.com,PROXY
+host-suffix,happyon.jp,PROXY
+host-suffix,huluim.com,PROXY
+host,tubitv.com,PROXY
+host-suffix,uplynk.com,PROXY
+host-suffix,foxplus.com,PROXY
+host,www.tubi.tv,PROXY
+host-suffix,showtime.com,PROXY
+host-suffix,cbsivideo.com,PROXY
+host-suffix,disco-api.com,PROXY
+host-suffix,encoretvb.com,PROXY
+host-suffix,hjholdings.jp,PROXY
+host-suffix,peacocktv.com,PROXY
+host-suffix,cbsaavideo.com,PROXY
+host-suffix,hulustream.com,PROXY
+host,www.tubitv.com,PROXY
+host-suffix,theplatform.com,PROXY
+host-suffix,discoveryplus.in,PROXY
+host-suffix,discoveryplus.com,PROXY
+host-suffix,paramountplus.com,PROXY
+host,athome.fandango.com,PROXY
+host-suffix,discoveryplus.co.uk,PROXY
+host,prod-api.crackle.com,PROXY
+host,edge.api.brightcove.com,PROXY
+host,cbsi.live.ott.irdeto.com,PROXY
+host,dashasiafox.akamaized.net,PROXY
+host-suffix,production-public.tubi.io,PROXY
+host,cbsservice.aws.syncbak.com,PROXY
+host,staticasiafox.akamaized.net,PROXY
+host,bcbolt446c5271-a.akamaihd.net,PROXY
+host,cbsplaylistserver.aws.syncbak.com,PROXY
+user-agent,FOX NOW*,PROXY
+user-agent,FOXPlus*,PROXY
+user-agent,Hulu*,PROXY
+user-agent,encoreTVB*,PROXY
+user-agent,TVer-Release*,PROXY
+user-agent,DPlus*,PROXY
+user-agent,discovery+*,PROXY
+user-agent,PPlus*,PROXY
+user-agent,PeacockMobile*,PROXY

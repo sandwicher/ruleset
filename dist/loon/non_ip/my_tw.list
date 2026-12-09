@@ -1,0 +1,13 @@
+# Name: my_tw
+# Target: Loon
+# Source: https://ruleset.skk.moe/List/non_ip/my_tw.conf
+# Rules: 8
+# Filtered: 4 (DOMAIN-WILDCARD: 4)
+DOMAIN,javdb.com
+DOMAIN,mhgui.com
+DOMAIN,avbebe.com
+DOMAIN,yymanhua.com
+DOMAIN-SUFFIX,cdn.hinet.net
+DOMAIN,av.jkforum.net
+DOMAIN,www.yymanhua.com
+DOMAIN,www.manhuagui.com

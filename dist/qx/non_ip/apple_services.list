@@ -1,0 +1,22 @@
+# Name: apple_services
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/apple_services.conf
+# Rules: 17
+# Filtered: 8 (PROCESS-NAME: 8)
+host-suffix,me.com,PROXY
+host-suffix,apple.co,PROXY
+host-suffix,apple.com,PROXY
+host-suffix,appsto.re,PROXY
+host-suffix,apple.news,PROXY
+host-suffix,icloud.com,PROXY
+host-suffix,itunes.com,PROXY
+host-suffix,aaplimg.com,PROXY
+host-suffix,appstore.com,PROXY
+host-suffix,apple-dns.net,PROXY
+host-suffix,cdn-apple.com,PROXY
+host-suffix,apple-mapkit.com,PROXY
+host-suffix,apple-cloudkit.com,PROXY
+host-suffix,icloud-content.com,PROXY
+host-suffix,organicfruitapps.com,PROXY
+host-suffix,push-apple.com.akadns.net,PROXY
+ip-cidr,17.0.0.0/8,PROXY

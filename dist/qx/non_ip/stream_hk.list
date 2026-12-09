@@ -1,0 +1,36 @@
+# Name: stream_hk
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/stream_hk.conf
+# Rules: 31
+# Filtered: 5 (PROCESS-NAME: 5)
+host-suffix,viu.tv,PROXY
+host-suffix,tvb.com,PROXY
+host-suffix,viu.com,PROXY
+host-suffix,nowe.com,PROXY
+host-suffix,bilibili.tv,PROXY
+host-suffix,hboasia.com,PROXY
+host-suffix,viu.now.com,PROXY
+host-suffix,biliintl.com,PROXY
+host-suffix,hbogoasia.hk,PROXY
+host-suffix,hbogoasia.id,PROXY
+host-suffix,hbogoasia.ph,PROXY
+host-suffix,hbogoasia.sg,PROXY
+host-suffix,hbogoasia.tw,PROXY
+host-suffix,hbogoasia.com,PROXY
+host-suffix,mytvsuper.com,PROXY
+host-suffix,psg.cdn.hgc.com.hk,PROXY
+host,hbolb.onwardsmg.com,PROXY
+host,apm-misaka.biliapi.net,PROXY
+host,players.brightcove.net,PROXY
+host,manifest.prod.boltdns.net,PROXY
+host,hbounify-prod.evergent.com,PROXY
+host,dfp6rglgjqszk.cloudfront.net,PROXY
+host,d1k2us671qcoau.cloudfront.net,PROXY
+host,d2anahhhmp1ffz.cloudfront.net,PROXY
+host,upos-bstar-mirrorakam.akamaized.net,PROXY
+host,upos-bstar1-mirrorakam.akamaized.net,PROXY
+host,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com,PROXY
+host-keyword,nowtv100,PROXY
+host-keyword,rthklive,PROXY
+user-agent,Viu*,PROXY
+user-agent,mytv*,PROXY

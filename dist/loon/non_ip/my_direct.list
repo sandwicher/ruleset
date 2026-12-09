@@ -1,0 +1,6 @@
+# Name: my_direct
+# Target: Loon
+# Source: https://ruleset.skk.moe/List/non_ip/my_direct.conf
+# Rules: 1
+# Filtered: 1 (PROCESS-NAME: 1)
+DOMAIN-SUFFIX,engage.cloudflareclient.com

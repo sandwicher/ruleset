@@ -1,0 +1,12 @@
+# Name: my_git
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/my_git.conf
+# Rules: 7
+# Filtered: 0
+host,github.com,PROXY
+host,github.dev,PROXY
+host,api.github.com,PROXY
+host-suffix,huggingface.co,PROXY
+host,alive.github.com,PROXY
+host-suffix,githubcopilot.com,PROXY
+host,android.googlesource.com,PROXY

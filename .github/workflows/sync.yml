@@ -1,0 +1,51 @@
+name: Sync Rulesets
+
+on:
+  schedule:
+    # Beijing Time (UTC+8) 07:00 and 19:00
+    - cron: "0 23,11 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-rulesets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build rulesets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m scripts.build
+
+      - name: Commit and push updated dist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dist
+          if git diff --cached --quiet -- dist; then
+            echo "No changes in dist/, skipping commit."
+            exit 0
+          fi
+          git commit -m "chore: sync rulesets from SukkaW/Surge"
+          git push

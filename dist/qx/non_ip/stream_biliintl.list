@@ -1,0 +1,10 @@
+# Name: stream_biliintl
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf
+# Rules: 5
+# Filtered: 1 (PROCESS-NAME: 1)
+host-suffix,bilibili.tv,PROXY
+host-suffix,biliintl.com,PROXY
+host,apm-misaka.biliapi.net,PROXY
+host,upos-bstar-mirrorakam.akamaized.net,PROXY
+host,upos-bstar1-mirrorakam.akamaized.net,PROXY

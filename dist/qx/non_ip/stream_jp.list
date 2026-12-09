@@ -1,0 +1,32 @@
+# Name: stream_jp
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/stream_jp.conf
+# Rules: 27
+# Filtered: 0
+host-suffix,dmm.com,PROXY
+host-suffix,hulu.jp,PROXY
+host-suffix,tver.jp,PROXY
+host-suffix,abema.io,PROXY
+host-suffix,abema.tv,PROXY
+host-suffix,ameba.jp,PROXY
+host-suffix,dmc.nico,PROXY
+host-suffix,ameblo.jp,PROXY
+host-suffix,dmm.co.jp,PROXY
+host-suffix,socdm.com,PROXY
+host-suffix,happyon.jp,PROXY
+host-suffix,amebame.com,PROXY
+host-suffix,hayabusa.io,PROXY
+host-suffix,abema-tv.com,PROXY
+host-suffix,hayabusa.dev,PROXY
+host-suffix,nicovideo.jp,PROXY
+host-suffix,winticket.jp,PROXY
+host-suffix,amebaownd.com,PROXY
+host-suffix,hjholdings.jp,PROXY
+host-suffix,hayabusa.media,PROXY
+host-suffix,amebaowndme.com,PROXY
+host-suffix,dmm-extension.com,PROXY
+host-suffix,dokusho-ojikan.jp,PROXY
+host-suffix,location-plus.nhk.jp,PROXY
+host,ds-linear-abematv.akamaized.net,PROXY
+user-agent,AbemaTV*,PROXY
+user-agent,Niconico*,PROXY

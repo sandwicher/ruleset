@@ -1,0 +1,7 @@
+# Name: domestic
+# Target: Loon
+# Source: https://ruleset.skk.moe/List/ip/domestic.conf
+# Rules: 2
+# Filtered: 0
+IP-CIDR,140.205.1.0/24,no-resolve
+IP-CIDR,162.14.0.0/18,no-resolve

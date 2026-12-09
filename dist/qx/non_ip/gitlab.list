@@ -1,0 +1,6 @@
+# Name: gitlab
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/gitlab.conf
+# Rules: 1
+# Filtered: 0
+host-suffix,gitlab.com,PROXY

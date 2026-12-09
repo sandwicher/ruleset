@@ -1,0 +1,16 @@
+# Name: lan
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/ip/lan.conf
+# Rules: 11
+# Filtered: 0
+ip-cidr,0.0.0.0/8,PROXY
+ip-cidr,10.0.0.0/8,PROXY
+ip-cidr,100.64.0.0/10,PROXY
+ip-cidr,127.0.0.0/8,PROXY
+ip-cidr,169.254.0.0/16,PROXY
+ip-cidr,172.16.0.0/12,PROXY
+ip-cidr,192.168.0.0/16,PROXY
+ip-cidr,224.0.0.0/4,PROXY
+ip6-cidr,::1/128,PROXY
+ip6-cidr,fc00::/7,PROXY
+ip6-cidr,fe80::/10,PROXY

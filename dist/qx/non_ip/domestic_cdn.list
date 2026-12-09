@@ -1,0 +1,51 @@
+# Name: domestic_cdn
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/domestic_cdn.conf
+# Rules: 46
+# Filtered: 0
+host-suffix,qpic.cn,PROXY
+host-suffix,qlogo.cn,PROXY
+host-suffix,tbcdn.cn,PROXY
+host-suffix,gtimg.com,PROXY
+host-suffix,hdslb.com,PROXY
+host-suffix,qhimg.com,PROXY
+host-suffix,qhres.com,PROXY
+host-suffix,zhimg.com,PROXY
+host-suffix,alicdn.com,PROXY
+host-suffix,goproxy.cn,PROXY
+host-suffix,qhimgs.com,PROXY
+host-suffix,qhres2.com,PROXY
+host-suffix,sinaimg.cn,PROXY
+host-suffix,biliimg.com,PROXY
+host-suffix,sinaimg.com,PROXY
+host,c.weixin.com,PROXY
+host-suffix,video.qq.com,PROXY
+host-suffix,360buyimg.com,PROXY
+host-suffix,bilivideo.com,PROXY
+host-suffix,music.126.net,PROXY
+host,ntp.aliyun.com,PROXY
+host-suffix,shangri-la.com,PROXY
+host,www.weixin.com,PROXY
+host,ntp1.aliyun.com,PROXY
+host,ntp2.aliyun.com,PROXY
+host,ntp3.aliyun.com,PROXY
+host,ntp4.aliyun.com,PROXY
+host,ntp5.aliyun.com,PROXY
+host,ntp6.aliyun.com,PROXY
+host,ntp7.aliyun.com,PROXY
+host-suffix,res.netease.com,PROXY
+host-suffix,alipayobjects.com,PROXY
+host-suffix,cloud.tencent.com,PROXY
+host-suffix,fp.ps.netease.com,PROXY
+host,app.jianguoyun.com,PROXY
+host,time.xtracloud.net,PROXY
+host,comet.jianguoyun.com,PROXY
+host,longcloud.weixin.com,PROXY
+host,shortcloud.weixin.com,PROXY
+host,registry.npmmirror.com,PROXY
+host,szilinklong.weixin.com,PROXY
+host,szilinkshort.weixin.com,PROXY
+host-suffix,tx-safety-video.acfun.cn,PROXY
+host-suffix,ali-safety-video.acfun.cn,PROXY
+host,mediastatic.tencent-cloud.com,PROXY
+host-wildcard,qhimgs?.com,PROXY

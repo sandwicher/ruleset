@@ -1,0 +1,42 @@
+# Name: stream_tw
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/stream_tw.conf
+# Rules: 37
+# Filtered: 1 (PROCESS-NAME: 1)
+host-suffix,4gtv.tv,PROXY
+host-suffix,kktv.me,PROXY
+host-suffix,kk.stream,PROXY
+host-suffix,linetv.tw,PROXY
+host-suffix,fanfox.net,PROXY
+host-suffix,hboasia.com,PROXY
+host-suffix,kktv.com.tw,PROXY
+host-suffix,mangafox.me,PROXY
+host-suffix,viblast.com,PROXY
+host,www.litv.tv,PROXY
+host-suffix,hbogoasia.hk,PROXY
+host-suffix,hbogoasia.id,PROXY
+host-suffix,hbogoasia.ph,PROXY
+host-suffix,hbogoasia.sg,PROXY
+host-suffix,hbogoasia.tw,PROXY
+host,cdi.ofiii.com,PROXY
+host-suffix,hbogoasia.com,PROXY
+host-suffix,bahamut.com.tw,PROXY
+host,video.friday.tw,PROXY
+host-suffix,ani.gamer.com.tw,PROXY
+host-suffix,api.gamer.com.tw,PROXY
+host,ana.video.friday.tw,PROXY
+host,hbolb.onwardsmg.com,PROXY
+host,players.brightcove.net,PROXY
+host,gamer-cds.cdn.hinet.net,PROXY
+host,gamer2-cds.cdn.hinet.net,PROXY
+host,manifest.prod.boltdns.net,PROXY
+host,hbounify-prod.evergent.com,PROXY
+host,ntdfreepc-tgc.cdn.hinet.net,PROXY
+host,d3c7rimkq79yfu.cloudfront.net,PROXY
+host,4gtvfreepcvod-cds.cdn.hinet.net,PROXY
+host,litvfreemobile-hichannel.cdn.hinet.net,PROXY
+host,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com,PROXY
+user-agent,com.kktv.ios.kktv*,PROXY
+user-agent,KKTV*,PROXY
+user-agent,LINE TV*,PROXY
+user-agent,Anime*,PROXY

@@ -1,0 +1,21 @@
+# Name: my_proxy
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/my_proxy.conf
+# Rules: 16
+# Filtered: 0
+host,ip.cn,PROXY
+host-suffix,ip.sb,PROXY
+host-suffix,ipwho.is,PROXY
+host-suffix,db-ip.com,PROXY
+host-suffix,ipdata.co,PROXY
+host-suffix,ip-api.com,PROXY
+host-suffix,nextdns.io,PROXY
+host-suffix,ipstack.com,PROXY
+host-suffix,ipregistry.co,PROXY
+host,fonts.gstatic.cn,PROXY
+host-suffix,ipgeolocation.io,PROXY
+host,sglong.wechat.com,PROXY
+host,sgshort.wechat.com,PROXY
+host,fonts.googleapis.cn,PROXY
+host-suffix,services.googleapis.cn,PROXY
+host,sgminorshort.wechat.com,PROXY

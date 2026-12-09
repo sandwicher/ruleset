@@ -1,0 +1,389 @@
+"""Unit tests for discovery, parsing, filtering, emitters, and fault-tolerant builds."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+import urllib.error
+from io import BytesIO
+from pathlib import Path
+
+from scripts.build import build
+from scripts.emitters import LoonEmitter, QuantumultXEmitter, SurgeEmitter
+from scripts.fetcher import Fetcher, FetchResult
+from scripts.models import RuleEntry, RuleType, is_placeholder_domain
+from scripts.parser import (
+    discover_from_github_tree,
+    discover_from_html,
+    parse_source,
+)
+
+
+class _FakeResponse:
+    def __init__(self, body: str) -> None:
+        self._buf = BytesIO(body.encode("utf-8"))
+
+    def read(self) -> bytes:
+        return self._buf.read()
+
+    def __enter__(self) -> _FakeResponse:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+
+class _StubFetcher(Fetcher):
+    def __init__(self, index_kind: str, index_payload: str, files: dict[str, FetchResult]) -> None:
+        super().__init__(retries=1, backoff=0.0)
+        self._index_kind = index_kind
+        self._index_payload = index_payload
+        self._files = files
+
+    def fetch_index(self) -> tuple[str, str]:
+        return self._index_kind, self._index_payload
+
+    def fetch_many(self, relative_paths, max_workers: int = 8) -> dict[str, FetchResult]:
+        return {p: self._files[p] for p in relative_paths}
+
+
+class TestDiscovery(unittest.TestCase):
+    def test_discover_from_html(self) -> None:
+        html = """
+        <a href="List/domainset/cdn.conf">cdn</a>
+        <a href="https://ruleset.skk.moe/List/non_ip/cdn.conf">cdn</a>
+        <a href="List/non_ip/cdn.conf">dup</a>
+        <a href="List/ip/lan.conf">lan</a>
+        <a href="Modules/test.sgmodule">ignore</a>
+        """
+        self.assertEqual(
+            discover_from_html(html),
+            ["List/domainset/cdn.conf", "List/ip/lan.conf", "List/non_ip/cdn.conf"],
+        )
+
+    def test_discover_from_github_tree(self) -> None:
+        payload = json.dumps(
+            {
+                "tree": [
+                    {"type": "tree", "path": "List/domainset"},
+                    {"type": "blob", "path": "List/domainset/reject.conf"},
+                    {"type": "blob", "path": "List/non_ip/direct.conf"},
+                    {"type": "blob", "path": "List/ip/china_ip.conf"},
+                    {"type": "blob", "path": "List/other/ignored.conf"},
+                    {"type": "blob", "path": "README.md"},
+                ]
+            }
+        )
+        self.assertEqual(
+            discover_from_github_tree(payload),
+            [
+                "List/domainset/reject.conf",
+                "List/ip/china_ip.conf",
+                "List/non_ip/direct.conf",
+            ],
+        )
+
+
+class TestParserAndCleaning(unittest.TestCase):
+    def test_placeholder_detection_and_legitimate_skk_domains(self) -> None:
+        placeholders = [
+            "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
+            ".7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
+            "7h15_ru1353t_1s_m4d3_by_5ukk4w.skk.moe",
+            "7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe",
+            "th1s_rule5et_1s_m4d3_by_5ukk4w_ruleset.skk.moe",
+            "this_ruleset_is_made_by_sukkaw.ruleset.skk.moe",
+        ]
+        for domain in placeholders:
+            self.assertTrue(is_placeholder_domain(domain), domain)
+
+        legitimate = [
+            "skk.moe",
+            "ruleset.skk.moe",
+            "cdn.skk.moe",
+            "img.skk.moe",
+            "latency-test.skk.moe",
+        ]
+        for domain in legitimate:
+            self.assertFalse(is_placeholder_domain(domain), domain)
+
+    def test_parse_domainset_cleaning_and_dedup(self) -> None:
+        raw = """
+        # Comment line
+        // Slash comment
+        ; Semicolon comment
+
+        7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+        .Example.COM # inline comment
+        .example.com
+        Exact.Host.IO
+        exact.host.io
+        """
+        rs = parse_source("List/domainset/cdn.conf", raw)
+        self.assertFalse(rs.deprecated)
+        self.assertEqual(rs.skipped_placeholder, 1)
+        self.assertEqual(rs.dedup_removed, 2)
+        self.assertEqual(
+            rs.entries,
+            [
+                RuleEntry(RuleType.DOMAIN_SUFFIX, "example.com"),
+                RuleEntry(RuleType.DOMAIN, "exact.host.io"),
+            ],
+        )
+
+    def test_parse_ruleset_strips_surge_params_and_preserves_regex_commas(self) -> None:
+        raw = """
+        DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+        DOMAIN,Example.com,extended-matching,force-remote-dns
+        DOMAIN-SUFFIX,.Sub.Example.com,pre-matching,update-interval=86400
+        DOMAIN-KEYWORD,cdn,no-resolve
+        URL-REGEX,^https?://img\\d{1,3}\\.example\\.com/,extended-matching
+        IP-CIDR,1.2.3.0/24,no-resolve,pre-matching
+        IP-CIDR6,2001:db8::/32,no-resolve
+        IP-ASN,13335,no-resolve
+        AND,((DOMAIN-SUFFIX,a.com),(PROCESS-NAME,curl))
+        DEST-PORT,7680
+        """
+        rs = parse_source("List/non_ip/cdn.conf", raw)
+        self.assertEqual(rs.skipped_placeholder, 1)
+        self.assertEqual(rs.skipped_unsupported, {"AND": 1, "DEST-PORT": 1})
+        self.assertEqual(
+            rs.entries,
+            [
+                RuleEntry(RuleType.DOMAIN, "example.com"),
+                RuleEntry(RuleType.DOMAIN_SUFFIX, "sub.example.com"),
+                RuleEntry(RuleType.DOMAIN_KEYWORD, "cdn", no_resolve=False),
+                RuleEntry(
+                    RuleType.URL_REGEX,
+                    r"^https?://img\d{1,3}\.example\.com/",
+                ),
+                RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=True),
+                RuleEntry(RuleType.IP_CIDR6, "2001:db8::/32", no_resolve=True),
+                RuleEntry(RuleType.IP_ASN, "13335", no_resolve=True),
+            ],
+        )
+
+    def test_deprecated_and_placeholder_only_files(self) -> None:
+        deprecated_raw = """
+        #########################################
+        # Sukka's Ruleset - Deprecated
+        # This file has been merged
+        ################## EOF ##################
+        DOMAIN,example.com
+        """
+        rs_dep = parse_source("List/non_ip/global_plus.conf", deprecated_raw)
+        self.assertTrue(rs_dep.deprecated)
+        self.assertEqual(rs_dep.entries, [])
+
+        empty_raw = """
+        # Size: 1
+        DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+        """
+        rs_empty = parse_source("List/ip/stream_eu.conf", empty_raw)
+        self.assertFalse(rs_empty.deprecated)
+        self.assertEqual(rs_empty.entries, [])
+        self.assertEqual(rs_empty.skipped_placeholder, 1)
+
+
+class TestEmitters(unittest.TestCase):
+    def setUp(self) -> None:
+        self.all_entries = [
+            RuleEntry(RuleType.DOMAIN, "a.example.com"),
+            RuleEntry(RuleType.DOMAIN_SUFFIX, "example.com"),
+            RuleEntry(RuleType.DOMAIN_KEYWORD, "google"),
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "*.cdn.example.com"),
+            RuleEntry(RuleType.USER_AGENT, "MicroMessenger*"),
+            RuleEntry(RuleType.URL_REGEX, "^https?://ad\\.example\\.com/"),
+            RuleEntry(RuleType.PROCESS_NAME, "curl"),
+            RuleEntry(RuleType.IP_CIDR, "10.0.0.0/8", no_resolve=True),
+            RuleEntry(RuleType.IP_CIDR, "8.8.8.8/32", no_resolve=False),
+            RuleEntry(RuleType.IP_CIDR6, "fc00::/7", no_resolve=True),
+            RuleEntry(RuleType.IP_ASN, "13335", no_resolve=True),
+        ]
+
+    def test_surge_emitter_matrix_and_domainset_format(self) -> None:
+        surge = SurgeEmitter()
+        res = surge.emit("test", "non_ip", self.all_entries, "https://ruleset.skk.moe/List/non_ip/test.conf")
+        self.assertEqual(res.emitted_count, 11)
+        self.assertEqual(res.filtered_counts, {})
+        lines = res.content.splitlines()
+        self.assertIn("DOMAIN,a.example.com", lines)
+        self.assertIn("DOMAIN-SUFFIX,example.com", lines)
+        self.assertIn("DOMAIN-KEYWORD,google", lines)
+        self.assertIn("DOMAIN-WILDCARD,*.cdn.example.com", lines)
+        self.assertIn("USER-AGENT,MicroMessenger*", lines)
+        self.assertIn("URL-REGEX,^https?://ad\\.example\\.com/", lines)
+        self.assertIn("PROCESS-NAME,curl", lines)
+        self.assertIn("IP-CIDR,10.0.0.0/8,no-resolve", lines)
+        self.assertIn("IP-CIDR,8.8.8.8/32", lines)
+        self.assertIn("IP-CIDR6,fc00::/7,no-resolve", lines)
+        self.assertIn("IP-ASN,13335,no-resolve", lines)
+
+        ds_entries = [
+            RuleEntry(RuleType.DOMAIN_SUFFIX, "apple.com"),
+            RuleEntry(RuleType.DOMAIN, "exact.apple.com"),
+        ]
+        ds_res = surge.emit("apple_cdn", "domainset", ds_entries, "src")
+        self.assertEqual(surge.output_extension("domainset"), ".conf")
+        self.assertEqual(ds_res.content.splitlines()[-2:], [".apple.com", "exact.apple.com"])
+
+    def test_loon_and_qx_filtering_and_idempotency(self) -> None:
+        loon = LoonEmitter()
+        loon_res = loon.emit(
+            "test", "non_ip", self.all_entries, "src", upstream_skipped={"AND": 2}
+        )
+        self.assertEqual(loon_res.emitted_count, 8)
+        self.assertEqual(
+            loon_res.filtered_counts,
+            {"AND": 2, "DOMAIN-WILDCARD": 1, "PROCESS-NAME": 1, "URL-REGEX": 1},
+        )
+        self.assertIn("# Rules: 8", loon_res.content)
+        self.assertIn(
+            "# Filtered: 5 (AND: 2, DOMAIN-WILDCARD: 1, PROCESS-NAME: 1, URL-REGEX: 1)",
+            loon_res.content,
+        )
+
+        qx = QuantumultXEmitter()
+        qx_res = qx.emit("test", "non_ip", self.all_entries, "src")
+        self.assertEqual(qx_res.emitted_count, 9)
+        self.assertEqual(qx_res.filtered_counts, {"PROCESS-NAME": 1, "URL-REGEX": 1})
+        qx_lines = qx_res.content.splitlines()
+        self.assertIn("host,a.example.com,PROXY", qx_lines)
+        self.assertIn("host-suffix,example.com,PROXY", qx_lines)
+        self.assertIn("host-keyword,google,PROXY", qx_lines)
+        self.assertIn("host-wildcard,*.cdn.example.com,PROXY", qx_lines)
+        self.assertIn("user-agent,MicroMessenger*,PROXY", qx_lines)
+        self.assertIn("ip-cidr,10.0.0.0/8,PROXY", qx_lines)
+        self.assertIn("ip-cidr,8.8.8.8/32,PROXY", qx_lines)
+        self.assertIn("ip6-cidr,fc00::/7,PROXY", qx_lines)
+        self.assertIn("ip-asn,13335,PROXY", qx_lines)
+        self.assertNotIn(",no-resolve", qx_res.content)
+
+        # Idempotent output without timestamps
+        qx_res_again = qx.emit("test", "non_ip", self.all_entries, "src")
+        self.assertEqual(qx_res.content, qx_res_again.content)
+
+
+class TestBuildAndFaultTolerance(unittest.TestCase):
+    def test_fetcher_primary_mirror_fallback_and_total_failure(self) -> None:
+        calls: list[str] = []
+
+        def fake_opener(request, timeout=20.0):
+            calls.append(request.full_url)
+            if request.full_url.startswith("https://primary.test"):
+                raise urllib.error.URLError("primary down")
+            return _FakeResponse("DOMAIN,ok.example.com\n")
+
+        fetcher = Fetcher(
+            primary_base="https://primary.test",
+            mirror_base="https://mirror.test",
+            retries=1,
+            backoff=0.0,
+            opener=fake_opener,
+        )
+        ok_res = fetcher.fetch_file("List/non_ip/ok.conf")
+        self.assertTrue(ok_res.ok)
+        self.assertEqual(ok_res.source_url, "https://mirror.test/List/non_ip/ok.conf")
+        self.assertEqual(len(calls), 2)
+
+        def fail_all_opener(request, timeout=20.0):
+            raise urllib.error.URLError("all down")
+
+        bad_fetcher = Fetcher(
+            primary_base="https://primary.test",
+            mirror_base="https://mirror.test",
+            retries=1,
+            backoff=0.0,
+            opener=fail_all_opener,
+        )
+        fail_res = bad_fetcher.fetch_file("List/non_ip/fail.conf")
+        self.assertFalse(fail_res.ok)
+        self.assertIsNone(fail_res.content)
+
+    def test_build_bundles_preserves_old_files_and_supports_dry_run(self) -> None:
+        html = """
+        <a href="List/domainset/cdn.conf">cdn</a>
+        <a href="List/non_ip/cdn.conf">cdn</a>
+        <a href="List/non_ip/reject-url-regex.conf">regex</a>
+        <a href="List/non_ip/broken.conf">broken</a>
+        <a href="List/domainset/reject_sukka.conf">dep</a>
+        """
+        files = {
+            "List/domainset/cdn.conf": FetchResult(
+                "List/domainset/cdn.conf",
+                ".cdn.example.com\nexact.example.com\n",
+            ),
+            "List/non_ip/cdn.conf": FetchResult(
+                "List/non_ip/cdn.conf",
+                "DOMAIN-SUFFIX,cdn.example.com\nDOMAIN-KEYWORD,fastly\n",
+            ),
+            "List/non_ip/reject-url-regex.conf": FetchResult(
+                "List/non_ip/reject-url-regex.conf",
+                "URL-REGEX,^https?://ads\\.example\\.com/\n",
+            ),
+            "List/non_ip/broken.conf": FetchResult(
+                "List/non_ip/broken.conf",
+                None,
+                error="both failed",
+            ),
+            "List/domainset/reject_sukka.conf": FetchResult(
+                "List/domainset/reject_sukka.conf",
+                "# Sukka's Ruleset - Deprecated\n",
+            ),
+        }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp) / "dist"
+            # Dry-run writes nothing
+            dry_fetcher = _StubFetcher("html", html, files)
+            dry_stats = build(output_dir=dist, dry_run=True, fetcher=dry_fetcher)
+            self.assertFalse(dist.exists())
+            self.assertEqual(dry_stats.bundled, 1)
+
+            # Seed an existing file for broken.conf to verify preservation on fetch failure
+            preserved = dist / "loon" / "non_ip" / "broken.list"
+            preserved.parent.mkdir(parents=True, exist_ok=True)
+            preserved.write_text("# old preserved rules\nDOMAIN,keep.me\n", encoding="utf-8")
+
+            stats = build(output_dir=dist, dry_run=False, fetcher=_StubFetcher("html", html, files))
+            self.assertEqual(stats.fetch_failed, 1)
+            self.assertEqual(stats.skipped_deprecated, 1)
+            self.assertEqual(stats.bundled, 1)
+
+            # Existing file preserved when upstream fetch fails
+            self.assertEqual(
+                preserved.read_text(encoding="utf-8"),
+                "# old preserved rules\nDOMAIN,keep.me\n",
+            )
+
+            # URL-REGEX-only file emitted for Surge, skipped for Loon and QX
+            self.assertTrue((dist / "surge" / "non_ip" / "reject-url-regex.list").exists())
+            self.assertFalse((dist / "loon" / "non_ip" / "reject-url-regex.list").exists())
+            self.assertFalse((dist / "qx" / "non_ip" / "reject-url-regex.list").exists())
+
+            # Bundle created for Loon & QX with deduplicated merged rules
+            loon_bundle = (dist / "loon" / "bundle" / "cdn.list").read_text(encoding="utf-8")
+            self.assertIn("# Rules: 3", loon_bundle)
+            self.assertEqual(
+                loon_bundle.splitlines()[-3:],
+                [
+                    "DOMAIN-SUFFIX,cdn.example.com",
+                    "DOMAIN,exact.example.com",
+                    "DOMAIN-KEYWORD,fastly",
+                ],
+            )
+            qx_bundle = (dist / "qx" / "bundle" / "cdn.list").read_text(encoding="utf-8")
+            self.assertEqual(
+                qx_bundle.splitlines()[-3:],
+                [
+                    "host-suffix,cdn.example.com,PROXY",
+                    "host,exact.example.com,PROXY",
+                    "host-keyword,fastly,PROXY",
+                ],
+            )
+            self.assertFalse((dist / "surge" / "bundle").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

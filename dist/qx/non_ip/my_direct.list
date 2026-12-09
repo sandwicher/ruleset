@@ -1,0 +1,6 @@
+# Name: my_direct
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/my_direct.conf
+# Rules: 1
+# Filtered: 1 (PROCESS-NAME: 1)
+host-suffix,engage.cloudflareclient.com,PROXY

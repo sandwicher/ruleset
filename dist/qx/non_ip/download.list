@@ -1,0 +1,14 @@
+# Name: download
+# Target: Quantumult X
+# Source: https://ruleset.skk.moe/List/non_ip/download.conf
+# Rules: 9
+# Filtered: 1 (URL-REGEX: 1)
+host-wildcard,download*.mediafire.com,PROXY
+host-wildcard,ftp.??.debian.org,PROXY
+host-wildcard,ftp.??.freebsd.org,PROXY
+host-wildcard,s3.*.backblazeb2.com,PROXY
+host-wildcard,*.s3.*.backblazeb2.com,PROXY
+host-wildcard,cdn-*.comaps.app,PROXY
+host-wildcard,cdn-*.comaps.tech,PROXY
+host-wildcard,cdn-*.organicmaps.app,PROXY
+host-wildcard,dl-*.mypikpak.com,PROXY

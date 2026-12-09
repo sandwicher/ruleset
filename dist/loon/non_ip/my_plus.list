@@ -1,0 +1,20 @@
+# Name: my_plus
+# Target: Loon
+# Source: https://ruleset.skk.moe/List/non_ip/my_plus.conf
+# Rules: 15
+# Filtered: 0
+DOMAIN-SUFFIX,kxcdn.com
+DOMAIN-SUFFIX,sososo.io
+DOMAIN,hanime1.me
+DOMAIN-SUFFIX,18comic.org
+DOMAIN-SUFFIX,18comic.vip
+DOMAIN-SUFFIX,azurefd.net
+DOMAIN-SUFFIX,akamaihd.net
+DOMAIN-SUFFIX,akamaized.net
+DOMAIN,simpcraft.com
+DOMAIN-SUFFIX,vo.msecnd.net
+DOMAIN-SUFFIX,hentaiverse.org
+DOMAIN,api.wakatime.com
+DOMAIN,hv-monster-submit.skk.moe
+DOMAIN-SUFFIX,akamai-content-networks.com
+DOMAIN,a1ewuiz2p7wdvw-ats.iot.us-west-2.amazonaws.com

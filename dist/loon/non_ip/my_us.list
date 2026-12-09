@@ -1,0 +1,11 @@
+# Name: my_us
+# Target: Loon
+# Source: https://ruleset.skk.moe/List/non_ip/my_us.conf
+# Rules: 6
+# Filtered: 0
+DOMAIN,jav.guru
+DOMAIN,cableav.tv
+DOMAIN-SUFFIX,mandaom.com
+DOMAIN,copymanga.site
+DOMAIN-SUFFIX,crunchyroll.com
+DOMAIN,www.coinbase.com
