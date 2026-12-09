@@ -92,6 +92,7 @@ class Fetcher:
                         raise ValueError(f"Unexpected HTML response from {url}")
                     return text
             except urllib.error.HTTPError as exc:
+                exc.close()
                 if exc.code not in _RETRYABLE_HTTP_CODES:
                     raise
                 last_error = exc

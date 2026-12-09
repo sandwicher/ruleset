@@ -220,7 +220,7 @@ def parse_ruleset(
 def parse_source(source_path: str, content: str) -> RuleSet:
     """Parse an upstream file given its relative path (List/<category>/<file>)."""
     parts = Path(source_path).parts
-    if len(parts) < 3 or parts[0] != "List" or parts[1] not in VALID_CATEGORIES:
+    if len(parts) != 3 or parts[0] != "List" or parts[1] not in VALID_CATEGORIES:
         raise ValueError(f"Unexpected upstream path: {source_path}")
     category = parts[1]
     name = Path(parts[2]).stem
