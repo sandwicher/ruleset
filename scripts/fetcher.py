@@ -16,6 +16,14 @@ GITHUB_TREE_API_URL = (
     "https://api.github.com/repos/SukkaLab/ruleset.skk.moe/git/trees/master?recursive=1"
 )
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; ruleset-sync/1.0)"
+_RETRYABLE_HTTP_CODES: frozenset[int] = frozenset({408, 429, 500, 502, 503, 504})
+
+
+def _looks_like_html(content: str, content_type: str = "") -> bool:
+    if "text/html" in content_type.lower():
+        return True
+    prefix = content.lstrip()[:256].lower()
+    return prefix.startswith(("<!doctype html", "<html"))
 
 
 @dataclass(frozen=True)
@@ -54,7 +62,12 @@ class Fetcher:
         self.backoff = backoff
         self._opener = opener or urllib.request.urlopen
 
-    def _http_get(self, url: str, extra_headers: dict[str, str] | None = None) -> str:
+    def _http_get(
+        self,
+        url: str,
+        extra_headers: dict[str, str] | None = None,
+        reject_html: bool = False,
+    ) -> str:
         """Perform HTTP GET with retries and exponential backoff."""
         headers = {"User-Agent": DEFAULT_USER_AGENT}
         if extra_headers:
@@ -66,13 +79,27 @@ class Fetcher:
             try:
                 with self._opener(request, timeout=self.timeout) as response:
                     raw = response.read()
-                    if isinstance(raw, bytes):
-                        return raw.decode("utf-8", errors="replace")
-                    return str(raw)
-            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as exc:
+                    text = (
+                        raw.decode("utf-8", errors="replace")
+                        if isinstance(raw, bytes)
+                        else str(raw)
+                    )
+                    resp_headers = getattr(response, "headers", None)
+                    content_type = (
+                        resp_headers.get("Content-Type", "") if resp_headers else ""
+                    )
+                    if reject_html and _looks_like_html(text, content_type):
+                        raise ValueError(f"Unexpected HTML response from {url}")
+                    return text
+            except urllib.error.HTTPError as exc:
+                if exc.code not in _RETRYABLE_HTTP_CODES:
+                    raise
                 last_error = exc
-                if attempt + 1 < self.retries and self.backoff > 0:
-                    time.sleep(self.backoff * (2**attempt))
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last_error = exc
+
+            if attempt + 1 < self.retries and self.backoff > 0:
+                time.sleep(self.backoff * (2**attempt))
 
         assert last_error is not None
         raise last_error
@@ -106,7 +133,7 @@ class Fetcher:
         for base in (self.primary_base, self.mirror_base):
             url = f"{base}/{rel}"
             try:
-                content = self._http_get(url)
+                content = self._http_get(url, reject_html=True)
                 return FetchResult(path=rel, content=content, source_url=url)
             except Exception as exc:
                 errors.append(f"{url}: {exc}")

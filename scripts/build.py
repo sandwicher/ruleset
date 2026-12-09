@@ -10,7 +10,7 @@ from pathlib import Path
 
 from scripts.emitters import EMITTERS, BaseEmitter
 from scripts.fetcher import PRIMARY_BASE_URL, Fetcher
-from scripts.models import RuleSet, merge_entries
+from scripts.models import RuleEntry, RuleSet, merge_entries
 from scripts.parser import VALID_CATEGORIES, discover_paths, parse_source
 
 
@@ -60,7 +60,7 @@ def _emit_for_client(
     emitter: BaseEmitter,
     name: str,
     category: str,
-    entries,
+    entries: Sequence[RuleEntry],
     source_desc: str,
     upstream_skipped: dict[str, int],
     output_dir: Path,
@@ -111,6 +111,7 @@ def build(
     fetch_results = client.fetch_many(paths, max_workers=workers)
 
     parsed_by_cat: dict[str, dict[str, RuleSet]] = {cat: {} for cat in VALID_CATEGORIES}
+    confirmed_inactive_bundle_names: set[str] = set()
 
     for path in sorted(paths):
         res = fetch_results.get(path)
@@ -132,6 +133,8 @@ def build(
         if ruleset.deprecated:
             print(f"[skip] {path}: deprecated upstream ruleset")
             stats.skipped_deprecated += 1
+            if ruleset.category in {"domainset", "non_ip"}:
+                confirmed_inactive_bundle_names.add(ruleset.name)
             for emitter in EMITTERS:
                 ext = emitter.output_extension(ruleset.category)
                 _remove_stale_file(
@@ -143,6 +146,8 @@ def build(
         if not ruleset.entries:
             print(f"[skip] {path}: 0 valid rules")
             stats.skipped_empty += 1
+            if ruleset.category in {"domainset", "non_ip"}:
+                confirmed_inactive_bundle_names.add(ruleset.name)
             for emitter in EMITTERS:
                 ext = emitter.output_extension(ruleset.category)
                 _remove_stale_file(
@@ -214,12 +219,23 @@ def build(
         if emitted_any:
             stats.bundled += 1
 
+    stale_bundle_names = sorted(confirmed_inactive_bundle_names - set(overlap_names))
+    for name in stale_bundle_names:
+        for emitter in EMITTERS:
+            if not emitter.supports_bundle:
+                continue
+            _remove_stale_file(
+                output_dir / emitter.client_id / "bundle" / f"{name}.list",
+                dry_run=dry_run,
+            )
+
     mode_label = "DRY-RUN" if dry_run else "BUILD"
+    write_label = "would_write" if dry_run else "written"
     print(
         f"[{mode_label}] discovered={stats.discovered} fetched={stats.fetched} "
         f"fetch_failed={stats.fetch_failed} deprecated={stats.skipped_deprecated} "
         f"empty={stats.skipped_empty} client_empty={stats.skipped_client_empty} "
-        f"bundles={stats.bundled} written={stats.written} unchanged={stats.unchanged}"
+        f"bundles={stats.bundled} {write_label}={stats.written} unchanged={stats.unchanged}"
     )
     return stats
 

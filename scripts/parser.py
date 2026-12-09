@@ -18,12 +18,17 @@ from scripts.models import (
 )
 
 VALID_CATEGORIES: tuple[str, ...] = ("domainset", "non_ip", "ip")
-PATH_PATTERN = re.compile(r"List/(?:domainset|non_ip|ip)/[A-Za-z0-9._-]+")
+PATH_PATTERN = re.compile(r"List/(?:domainset|non_ip|ip)/[A-Za-z0-9._-]*[A-Za-z0-9_-]")
 _GITHUB_BLOB_PATTERN = re.compile(r"^List/(?:domainset|non_ip|ip)/[^/]+$")
 _DEPRECATED_PATTERN = re.compile(r"\bdeprecated\b", re.IGNORECASE)
+_INLINE_COMMENT_RE = re.compile(r"\s+(?:#|//).*$")
 
 STRIP_PARAMS: frozenset[str] = frozenset(
-    {"extended-matching", "pre-matching", "force-remote-dns"}
+    {"extended-matching", "extend-matching", "pre-matching", "force-remote-dns"}
+)
+
+_RAW_VALUE_TYPES: frozenset[RuleType] = frozenset(
+    {RuleType.URL_REGEX, RuleType.USER_AGENT, RuleType.PROCESS_NAME}
 )
 
 _TYPE_MAP: dict[str, RuleType] = {rt.value: rt for rt in RuleType}
@@ -77,12 +82,8 @@ def is_deprecated_content(content: str) -> bool:
 
 
 def _strip_inline_comment(text: str) -> str:
-    """Strip inline # or // comments while preserving normal tokens."""
-    for marker in ("#", "//"):
-        idx = text.find(marker)
-        if idx != -1:
-            text = text[:idx]
-    return text.strip()
+    """Strip inline # or // comments preceded by whitespace."""
+    return _INLINE_COMMENT_RE.sub("", text).strip()
 
 
 def _is_stripped_param(param: str) -> bool:
@@ -114,9 +115,12 @@ def parse_domainset(content: str, name: str, source_path: str) -> RuleSet:
             skipped_placeholder += 1
             continue
         if token.startswith("."):
-            raw_entries.append(RuleEntry(RuleType.DOMAIN_SUFFIX, token[1:]))
+            entry = RuleEntry(RuleType.DOMAIN_SUFFIX, token[1:])
         else:
-            raw_entries.append(RuleEntry(RuleType.DOMAIN, token))
+            entry = RuleEntry(RuleType.DOMAIN, token)
+        if not entry.value:
+            continue
+        raw_entries.append(entry)
 
     entries, dedup_removed = deduplicate_entries(raw_entries)
     return RuleSet(
@@ -163,7 +167,7 @@ def parse_ruleset(
             continue
 
         body = rest.strip()
-        if rule_type not in {RuleType.URL_REGEX, RuleType.USER_AGENT}:
+        if rule_type not in _RAW_VALUE_TYPES:
             body = _strip_inline_comment(body)
 
         segments = [seg.strip() for seg in body.split(",")]
@@ -182,6 +186,12 @@ def parse_ruleset(
             else:
                 break
 
+        if len(segments) > 1 and rule_type not in _RAW_VALUE_TYPES:
+            skipped_unsupported["UNKNOWN_PARAM"] = (
+                skipped_unsupported.get("UNKNOWN_PARAM", 0) + 1
+            )
+            continue
+
         value = ",".join(segments).strip()
         if not value:
             continue
@@ -190,7 +200,10 @@ def parse_ruleset(
             skipped_placeholder += 1
             continue
 
-        raw_entries.append(RuleEntry(rule_type, value, no_resolve=no_resolve))
+        entry = RuleEntry(rule_type, value, no_resolve=no_resolve)
+        if not entry.value:
+            continue
+        raw_entries.append(entry)
 
     entries, dedup_removed = deduplicate_entries(raw_entries)
     return RuleSet(

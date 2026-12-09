@@ -44,13 +44,15 @@ class BaseEmitter(ABC):
         """Render deterministic, timestamp-free ruleset content."""
         filtered: dict[str, int] = dict(upstream_skipped or {})
         lines: list[str] = []
+        seen_lines: set[str] = set()
 
         for entry in entries:
             formatted = self.format_entry(entry, category)
             if formatted is None:
                 key = entry.rule_type.value
                 filtered[key] = filtered.get(key, 0) + 1
-            else:
+            elif formatted not in seen_lines:
+                seen_lines.add(formatted)
                 lines.append(formatted)
 
         sorted_filtered = {k: filtered[k] for k in sorted(filtered) if filtered[k] > 0}

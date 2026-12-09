@@ -16,13 +16,15 @@ from scripts.models import RuleEntry, RuleType, is_placeholder_domain
 from scripts.parser import (
     discover_from_github_tree,
     discover_from_html,
+    discover_paths,
     parse_source,
 )
 
 
 class _FakeResponse:
-    def __init__(self, body: str) -> None:
+    def __init__(self, body: str, content_type: str = "text/plain") -> None:
         self._buf = BytesIO(body.encode("utf-8"))
+        self.headers = {"Content-Type": content_type}
 
     def read(self) -> bytes:
         return self._buf.read()
@@ -54,12 +56,37 @@ class TestDiscovery(unittest.TestCase):
         <a href="List/domainset/cdn.conf">cdn</a>
         <a href="https://ruleset.skk.moe/List/non_ip/cdn.conf">cdn</a>
         <a href="List/non_ip/cdn.conf">dup</a>
-        <a href="List/ip/lan.conf">lan</a>
+        See List/ip/lan.conf.
         <a href="Modules/test.sgmodule">ignore</a>
         """
         self.assertEqual(
             discover_from_html(html),
             ["List/domainset/cdn.conf", "List/ip/lan.conf", "List/non_ip/cdn.conf"],
+        )
+
+    def test_discover_paths_falls_back_to_github_tree_on_empty_html(self) -> None:
+        tree_payload = json.dumps(
+            {
+                "tree": [
+                    {"type": "blob", "path": "List/domainset/cdn.conf"},
+                    {"type": "blob", "path": "List/ip/lan.conf"},
+                ]
+            }
+        )
+
+        class _FallbackFetcher(Fetcher):
+            def __init__(self) -> None:
+                super().__init__(retries=1, backoff=0.0)
+
+            def fetch_index(self) -> tuple[str, str]:
+                return "html", "<html><body>No links yet</body></html>"
+
+            def fetch_github_tree(self) -> str:
+                return tree_payload
+
+        self.assertEqual(
+            discover_paths(_FallbackFetcher()),
+            ["List/domainset/cdn.conf", "List/ip/lan.conf"],
         )
 
     def test_discover_from_github_tree(self) -> None:
@@ -115,6 +142,8 @@ class TestParserAndCleaning(unittest.TestCase):
         ; Semicolon comment
 
         7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+        .
+        ...
         .Example.COM # inline comment
         .example.com
         Exact.Host.IO
@@ -136,8 +165,10 @@ class TestParserAndCleaning(unittest.TestCase):
         raw = """
         DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
         DOMAIN,Example.com,extended-matching,force-remote-dns
-        DOMAIN-SUFFIX,.Sub.Example.com,pre-matching,update-interval=86400
+        DOMAIN-SUFFIX,.Sub.Example.com,pre-matching,extend-matching,update-interval=86400
         DOMAIN-KEYWORD,cdn,no-resolve
+        DOMAIN,Bad.Unknown.Param.com,some-new-flag
+        PROCESS-NAME,C#App
         URL-REGEX,^https?://img\\d{1,3}\\.example\\.com/,extended-matching
         IP-CIDR,1.2.3.0/24,no-resolve,pre-matching
         IP-CIDR6,2001:db8::/32,no-resolve
@@ -147,13 +178,16 @@ class TestParserAndCleaning(unittest.TestCase):
         """
         rs = parse_source("List/non_ip/cdn.conf", raw)
         self.assertEqual(rs.skipped_placeholder, 1)
-        self.assertEqual(rs.skipped_unsupported, {"AND": 1, "DEST-PORT": 1})
+        self.assertEqual(
+            rs.skipped_unsupported, {"AND": 1, "DEST-PORT": 1, "UNKNOWN_PARAM": 1}
+        )
         self.assertEqual(
             rs.entries,
             [
                 RuleEntry(RuleType.DOMAIN, "example.com"),
                 RuleEntry(RuleType.DOMAIN_SUFFIX, "sub.example.com"),
                 RuleEntry(RuleType.DOMAIN_KEYWORD, "cdn", no_resolve=False),
+                RuleEntry(RuleType.PROCESS_NAME, "C#App"),
                 RuleEntry(
                     RuleType.URL_REGEX,
                     r"^https?://img\d{1,3}\.example\.com/",
@@ -264,6 +298,16 @@ class TestEmitters(unittest.TestCase):
         qx_res_again = qx.emit("test", "non_ip", self.all_entries, "src")
         self.assertEqual(qx_res.content, qx_res_again.content)
 
+    def test_qx_deduplicates_when_no_resolve_converges(self) -> None:
+        qx = QuantumultXEmitter()
+        entries = [
+            RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=False),
+            RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=True),
+        ]
+        res = qx.emit("dup", "ip", entries, "src")
+        self.assertEqual(res.emitted_count, 1)
+        self.assertEqual(res.content.splitlines()[-1], "ip-cidr,1.2.3.0/24,PROXY")
+
 
 class TestBuildAndFaultTolerance(unittest.TestCase):
     def test_fetcher_primary_mirror_fallback_and_total_failure(self) -> None:
@@ -300,6 +344,42 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
         fail_res = bad_fetcher.fetch_file("List/non_ip/fail.conf")
         self.assertFalse(fail_res.ok)
         self.assertIsNone(fail_res.content)
+
+    def test_fetcher_fails_fast_on_404_and_rejects_html_200(self) -> None:
+        calls: list[str] = []
+
+        def opener_404_and_html(request, timeout=20.0):
+            calls.append(request.full_url)
+            if request.full_url.startswith("https://primary.test/List/non_ip/404.conf"):
+                raise urllib.error.HTTPError(
+                    request.full_url, 404, "Not Found", {}, None
+                )
+            if request.full_url.startswith("https://primary.test/List/non_ip/html.conf"):
+                return _FakeResponse("<!DOCTYPE html><html><body>Challenge</body></html>", "text/html")
+            return _FakeResponse("DOMAIN,mirror.example.com\n")
+
+        fetcher = Fetcher(
+            primary_base="https://primary.test",
+            mirror_base="https://mirror.test",
+            retries=3,
+            backoff=0.0,
+            opener=opener_404_and_html,
+        )
+        res_404 = fetcher.fetch_file("List/non_ip/404.conf")
+        self.assertTrue(res_404.ok)
+        self.assertEqual(calls, [
+            "https://primary.test/List/non_ip/404.conf",
+            "https://mirror.test/List/non_ip/404.conf",
+        ])
+
+        calls.clear()
+        res_html = fetcher.fetch_file("List/non_ip/html.conf")
+        self.assertTrue(res_html.ok)
+        self.assertEqual(res_html.source_url, "https://mirror.test/List/non_ip/html.conf")
+        self.assertEqual(calls, [
+            "https://primary.test/List/non_ip/html.conf",
+            "https://mirror.test/List/non_ip/html.conf",
+        ])
 
     def test_build_bundles_preserves_old_files_and_supports_dry_run(self) -> None:
         html = """
@@ -383,6 +463,32 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
                 ],
             )
             self.assertFalse((dist / "surge" / "bundle").exists())
+
+            # When one side of a bundle becomes deprecated, stale bundle is removed
+            files["List/non_ip/cdn.conf"] = FetchResult(
+                "List/non_ip/cdn.conf", "# Sukka's Ruleset - Deprecated\n"
+            )
+            build(output_dir=dist, dry_run=False, fetcher=_StubFetcher("html", html, files))
+            self.assertFalse((dist / "loon" / "bundle" / "cdn.list").exists())
+            self.assertFalse((dist / "qx" / "bundle" / "cdn.list").exists())
+
+    def test_build_aborts_on_total_fetch_failure_preserving_dist(self) -> None:
+        html = '<a href="List/non_ip/cdn.conf">cdn</a>'
+        files = {
+            "List/non_ip/cdn.conf": FetchResult("List/non_ip/cdn.conf", None, error="down")
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp) / "dist"
+            existing = dist / "surge" / "non_ip" / "cdn.list"
+            existing.parent.mkdir(parents=True, exist_ok=True)
+            existing.write_text("DOMAIN,keep.example.com\n", encoding="utf-8")
+
+            with self.assertRaises(RuntimeError):
+                build(output_dir=dist, dry_run=False, fetcher=_StubFetcher("html", html, files))
+            self.assertEqual(
+                existing.read_text(encoding="utf-8"),
+                "DOMAIN,keep.example.com\n",
+            )
 
 
 if __name__ == "__main__":

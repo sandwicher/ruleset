@@ -3,9 +3,11 @@ name: Sync Rulesets
 on:
   schedule:
     # Beijing Time (UTC+8) 07:00 and 19:00
-    - cron: "0 23,11 * * *"
+    - cron: "0 11,23 * * *"
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - "scripts/**"
       - "tests/**"
@@ -48,4 +50,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore: sync rulesets from SukkaW/Surge"
+          git pull --rebase origin main
           git push
