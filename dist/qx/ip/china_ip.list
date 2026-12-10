@@ -1,7 +1,7 @@
 # Name: china_ip
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/ip/china_ip.conf
-# Rules: 3875
+# Rules: 3864
 # Filtered: 0
 ip-cidr,1.1.8.0/24,PROXY
 ip-cidr,1.2.4.0/24,PROXY
@@ -68,10 +68,6 @@ ip-cidr,14.134.0.0/15,PROXY
 ip-cidr,14.144.0.0/12,PROXY
 ip-cidr,14.204.0.0/15,PROXY
 ip-cidr,14.208.0.0/12,PROXY
-ip-cidr,14.226.104.0/21,PROXY
-ip-cidr,14.226.168.0/21,PROXY
-ip-cidr,14.227.96.0/20,PROXY
-ip-cidr,14.227.192.0/20,PROXY
 ip-cidr,14.255.16.0/24,PROXY
 ip-cidr,14.255.238.0/24,PROXY
 ip-cidr,14.255.254.0/24,PROXY
@@ -362,7 +358,6 @@ ip-cidr,43.255.84.0/22,PROXY
 ip-cidr,43.255.96.0/22,PROXY
 ip-cidr,43.255.184.0/22,PROXY
 ip-cidr,43.255.200.0/22,PROXY
-ip-cidr,43.255.212.0/22,PROXY
 ip-cidr,43.255.224.0/22,PROXY
 ip-cidr,45.12.88.0/24,PROXY
 ip-cidr,45.12.90.0/24,PROXY
@@ -984,7 +979,7 @@ ip-cidr,103.78.126.0/23,PROXY
 ip-cidr,103.78.228.0/22,PROXY
 ip-cidr,103.79.24.0/22,PROXY
 ip-cidr,103.79.200.0/22,PROXY
-ip-cidr,103.79.228.0/23,PROXY
+ip-cidr,103.79.229.0/24,PROXY
 ip-cidr,103.81.4.0/22,PROXY
 ip-cidr,103.81.72.0/22,PROXY
 ip-cidr,103.81.120.0/22,PROXY
@@ -1252,7 +1247,6 @@ ip-cidr,103.227.120.0/22,PROXY
 ip-cidr,103.227.136.0/22,PROXY
 ip-cidr,103.227.228.0/22,PROXY
 ip-cidr,103.228.136.0/22,PROXY
-ip-cidr,103.228.160.0/22,PROXY
 ip-cidr,103.228.204.0/23,PROXY
 ip-cidr,103.228.208.0/22,PROXY
 ip-cidr,103.228.228.0/23,PROXY
@@ -2096,6 +2090,7 @@ ip-cidr,119.57.64.0/19,PROXY
 ip-cidr,119.57.96.0/22,PROXY
 ip-cidr,119.57.100.0/23,PROXY
 ip-cidr,119.57.102.0/24,PROXY
+ip-cidr,119.57.112.0/20,PROXY
 ip-cidr,119.57.132.0/22,PROXY
 ip-cidr,119.57.136.0/21,PROXY
 ip-cidr,119.57.160.0/20,PROXY
@@ -2481,8 +2476,7 @@ ip-cidr,125.208.32.0/22,PROXY
 ip-cidr,125.208.36.0/23,PROXY
 ip-cidr,125.208.40.0/24,PROXY
 ip-cidr,125.208.42.0/24,PROXY
-ip-cidr,125.208.45.0/24,PROXY
-ip-cidr,125.208.46.0/23,PROXY
+ip-cidr,125.208.46.0/24,PROXY
 ip-cidr,125.210.0.0/15,PROXY
 ip-cidr,125.213.32.0/20,PROXY
 ip-cidr,125.214.96.0/19,PROXY
@@ -2507,7 +2501,6 @@ ip-cidr,132.237.134.0/24,PROXY
 ip-cidr,133.226.32.0/20,PROXY
 ip-cidr,134.175.0.0/16,PROXY
 ip-cidr,138.252.72.0/23,PROXY
-ip-cidr,139.5.60.0/22,PROXY
 ip-cidr,139.9.0.0/18,PROXY
 ip-cidr,139.9.64.0/19,PROXY
 ip-cidr,139.9.96.0/23,PROXY
@@ -2646,11 +2639,8 @@ ip-cidr,156.232.10.0/23,PROXY
 ip-cidr,157.0.0.0/16,PROXY
 ip-cidr,157.10.35.0/24,PROXY
 ip-cidr,157.10.112.0/23,PROXY
-ip-cidr,157.15.104.0/23,PROXY
 ip-cidr,157.18.0.0/16,PROXY
-ip-cidr,157.20.246.0/23,PROXY
 ip-cidr,157.61.0.0/16,PROXY
-ip-cidr,157.66.164.0/23,PROXY
 ip-cidr,157.119.28.0/22,PROXY
 ip-cidr,157.119.172.0/22,PROXY
 ip-cidr,157.119.252.0/22,PROXY
@@ -2664,15 +2654,13 @@ ip-cidr,158.140.255.0/24,PROXY
 ip-cidr,159.27.0.0/16,PROXY
 ip-cidr,159.75.0.0/16,PROXY
 ip-cidr,159.226.0.0/16,PROXY
-ip-cidr,160.19.76.0/23,PROXY
-ip-cidr,160.19.208.0/23,PROXY
-ip-cidr,160.19.210.0/24,PROXY
 ip-cidr,160.20.18.0/23,PROXY
 ip-cidr,160.22.188.0/24,PROXY
 ip-cidr,160.25.194.0/23,PROXY
 ip-cidr,160.30.230.0/23,PROXY
 ip-cidr,160.83.110.0/24,PROXY
 ip-cidr,160.187.128.0/23,PROXY
+ip-cidr,160.191.0.0/24,PROXY
 ip-cidr,160.191.195.0/24,PROXY
 ip-cidr,160.202.152.0/22,PROXY
 ip-cidr,160.202.212.0/22,PROXY
@@ -2688,6 +2676,7 @@ ip-cidr,162.14.0.0/16,PROXY
 ip-cidr,162.105.0.0/16,PROXY
 ip-cidr,163.0.0.0/16,PROXY
 ip-cidr,163.47.4.0/22,PROXY
+ip-cidr,163.52.28.0/23,PROXY
 ip-cidr,163.53.44.0/23,PROXY
 ip-cidr,163.53.60.0/22,PROXY
 ip-cidr,163.53.88.0/21,PROXY
@@ -3474,7 +3463,7 @@ ip-cidr,211.155.16.0/20,PROXY
 ip-cidr,211.155.32.0/19,PROXY
 ip-cidr,211.155.80.0/20,PROXY
 ip-cidr,211.155.128.0/19,PROXY
-ip-cidr,211.155.168.0/21,PROXY
+ip-cidr,211.155.160.0/20,PROXY
 ip-cidr,211.155.176.0/22,PROXY
 ip-cidr,211.155.184.0/21,PROXY
 ip-cidr,211.155.224.0/21,PROXY
