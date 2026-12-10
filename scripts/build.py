@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from scripts.emitters import EMITTERS, BaseEmitter
+from scripts.emitters import EMITTERS, BaseEmitter, EmitResult
 from scripts.fetcher import PRIMARY_BASE_URL, Fetcher
 from scripts.models import RuleEntry, RuleSet, merge_entries
 from scripts.parser import VALID_CATEGORIES, discover_paths, parse_source
@@ -56,26 +56,17 @@ def _merge_skipped_counts(
     return merged
 
 
-def _emit_for_client(
+def _write_emit_result(
     emitter: BaseEmitter,
     name: str,
     category: str,
-    entries: Sequence[RuleEntry],
-    source_desc: str,
-    upstream_skipped: dict[str, int],
+    emit_result: EmitResult,
     output_dir: Path,
     dry_run: bool,
     stats: BuildStats,
 ) -> bool:
     ext = emitter.output_extension(category)
     target_path = output_dir / emitter.client_id / category / f"{name}{ext}"
-    emit_result = emitter.emit(
-        name=name,
-        category=category,
-        entries=entries,
-        source_desc=source_desc,
-        upstream_skipped=upstream_skipped,
-    )
     if emit_result.emitted_count == 0:
         print(
             f"[skip] {emitter.client_id}/{category}/{name}{ext}: "
@@ -90,6 +81,35 @@ def _emit_for_client(
     else:
         stats.unchanged += 1
     return True
+
+
+def _emit_for_client(
+    emitter: BaseEmitter,
+    name: str,
+    category: str,
+    entries: Sequence[RuleEntry],
+    source_desc: str,
+    upstream_skipped: dict[str, int],
+    output_dir: Path,
+    dry_run: bool,
+    stats: BuildStats,
+) -> bool:
+    emit_result = emitter.emit(
+        name=name,
+        category=category,
+        entries=entries,
+        source_desc=source_desc,
+        upstream_skipped=upstream_skipped,
+    )
+    return _write_emit_result(
+        emitter=emitter,
+        name=name,
+        category=category,
+        emit_result=emit_result,
+        output_dir=output_dir,
+        dry_run=dry_run,
+        stats=stats,
+    )
 
 
 def build(
@@ -143,7 +163,7 @@ def build(
                 )
             continue
 
-        if not ruleset.entries:
+        if not ruleset.entries and not ruleset.surge_lines:
             print(f"[skip] {path}: 0 valid rules")
             stats.skipped_empty += 1
             if ruleset.category in {"domainset", "non_ip"}:
@@ -156,17 +176,20 @@ def build(
                 )
             continue
 
-        parsed_by_cat[ruleset.category][ruleset.name] = ruleset
+        if ruleset.entries:
+            parsed_by_cat[ruleset.category][ruleset.name] = ruleset
+        elif ruleset.category in {"domainset", "non_ip"}:
+            confirmed_inactive_bundle_names.add(ruleset.name)
+
         source_desc = f"{PRIMARY_BASE_URL}/{path}"
 
         for emitter in EMITTERS:
-            _emit_for_client(
+            emit_result = emitter.emit_ruleset(ruleset, source_desc)
+            _write_emit_result(
                 emitter=emitter,
                 name=ruleset.name,
                 category=ruleset.category,
-                entries=ruleset.entries,
-                source_desc=source_desc,
-                upstream_skipped=ruleset.skipped_unsupported,
+                emit_result=emit_result,
                 output_dir=output_dir,
                 dry_run=dry_run,
                 stats=stats,

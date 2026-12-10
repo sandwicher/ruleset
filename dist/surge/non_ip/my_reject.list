@@ -1,8 +1,8 @@
 # Name: my_reject
 # Target: Surge
 # Source: https://ruleset.skk.moe/List/non_ip/my_reject.conf
-# Rules: 53
-# Filtered: 2 (AND: 1, DEST-PORT: 1)
+# Rules: 55
+# Filtered: 0
 DOMAIN-SUFFIX,pipi.cn
 DOMAIN-SUFFIX,ule.com
 DOMAIN-SUFFIX,adobe.io
@@ -56,3 +56,5 @@ PROCESS-NAME,LemonMonitor
 PROCESS-NAME,LemonDaemon
 PROCESS-NAME,LemonAgent
 PROCESS-NAME,LemonService
+DEST-PORT,7680
+AND,((DOMAIN-KEYWORD,genuine), (DOMAIN-KEYWORD,autodesk))

@@ -14,6 +14,7 @@ from scripts.models import (
     RuleSet,
     RuleType,
     deduplicate_entries,
+    deduplicate_lines,
     is_placeholder_domain,
 )
 
@@ -123,11 +124,16 @@ def parse_domainset(content: str, name: str, source_path: str) -> RuleSet:
         raw_entries.append(entry)
 
     entries, dedup_removed = deduplicate_entries(raw_entries)
+    surge_lines = [
+        f".{entry.value}" if entry.rule_type == RuleType.DOMAIN_SUFFIX else entry.value
+        for entry in entries
+    ]
     return RuleSet(
         category="domainset",
         name=name,
         source_path=source_path,
         entries=entries,
+        surge_lines=surge_lines,
         skipped_placeholder=skipped_placeholder,
         dedup_removed=dedup_removed,
     )
@@ -146,8 +152,10 @@ def parse_ruleset(
         )
 
     raw_entries: list[RuleEntry] = []
+    raw_surge_lines: list[str] = []
     skipped_placeholder = 0
     skipped_unsupported: dict[str, int] = {}
+    surge_skipped: dict[str, int] = {}
 
     for raw_line in content.splitlines():
         stripped = raw_line.strip()
@@ -157,6 +165,7 @@ def parse_ruleset(
             skipped_unsupported["MALFORMED"] = (
                 skipped_unsupported.get("MALFORMED", 0) + 1
             )
+            surge_skipped["MALFORMED"] = surge_skipped.get("MALFORMED", 0) + 1
             continue
 
         raw_type, rest = stripped.split(",", 1)
@@ -164,11 +173,37 @@ def parse_ruleset(
         rule_type = _TYPE_MAP.get(type_key)
         if rule_type is None:
             skipped_unsupported[type_key] = skipped_unsupported.get(type_key, 0) + 1
+            if surge_body := rest.strip():
+                raw_surge_lines.append(f"{type_key},{surge_body}")
             continue
 
         body = rest.strip()
         if rule_type not in _RAW_VALUE_TYPES:
             body = _strip_inline_comment(body)
+        if not body:
+            continue
+
+        if rule_type in DOMAIN_RULE_TYPES:
+            raw_segments = [seg.strip() for seg in body.split(",")]
+            if is_placeholder_domain(raw_segments[0]):
+                skipped_placeholder += 1
+                continue
+            domain_val = raw_segments[0].lower()
+            if rule_type in {RuleType.DOMAIN, RuleType.DOMAIN_SUFFIX}:
+                domain_val = domain_val.lstrip(".")
+            if not domain_val:
+                continue
+            surge_segments = [domain_val, *(seg for seg in raw_segments[1:] if seg)]
+            surge_line = f"{rule_type.value},{','.join(surge_segments)}"
+        elif rule_type in _RAW_VALUE_TYPES:
+            surge_line = f"{rule_type.value},{body}"
+        else:
+            ip_segments = [seg.strip() for seg in body.split(",") if seg.strip()]
+            if not ip_segments:
+                continue
+            surge_line = f"{rule_type.value},{','.join(ip_segments)}"
+
+        raw_surge_lines.append(surge_line)
 
         segments = [seg.strip() for seg in body.split(",")]
         no_resolve = False
@@ -196,23 +231,22 @@ def parse_ruleset(
         if not value:
             continue
 
-        if rule_type in DOMAIN_RULE_TYPES and is_placeholder_domain(value):
-            skipped_placeholder += 1
-            continue
-
         entry = RuleEntry(rule_type, value, no_resolve=no_resolve)
         if not entry.value:
             continue
         raw_entries.append(entry)
 
     entries, dedup_removed = deduplicate_entries(raw_entries)
+    surge_lines, _ = deduplicate_lines(raw_surge_lines)
     return RuleSet(
         category=category,
         name=name,
         source_path=source_path,
         entries=entries,
+        surge_lines=surge_lines,
         skipped_placeholder=skipped_placeholder,
         skipped_unsupported=skipped_unsupported,
+        surge_skipped=surge_skipped,
         dedup_removed=dedup_removed,
     )
 

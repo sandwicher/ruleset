@@ -1,8 +1,8 @@
 # Name: reject-no-drop
 # Target: Surge
 # Source: https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf
-# Rules: 50
-# Filtered: 1 (AND: 1)
+# Rules: 51
+# Filtered: 0
 DOMAIN-SUFFIX,bvmlt.top
 DOMAIN-SUFFIX,gjfzpt.cn
 DOMAIN-SUFFIX,p2cdn.com
@@ -53,3 +53,4 @@ DOMAIN-WILDCARD,dyp2p-*.douyucdn.cn
 DOMAIN-WILDCARD,p2plive-*.douyucdn.cn
 DOMAIN-WILDCARD,stun*.douyucdn.cn
 DOMAIN-WILDCARD,upos-sz-302*.bilivideo.com
+AND,((PROTOCOL,UDP), (DOMAIN-SUFFIX,googlevideo.com))

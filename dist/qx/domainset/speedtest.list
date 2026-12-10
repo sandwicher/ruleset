@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3546
+# Rules: 3557
 # Filtered: 0
 host-suffix,fast.com,PROXY
 host,fastme.ir,PROXY
@@ -181,6 +181,7 @@ host,spt1.seed.net.tw,PROXY
 host,spx.r2mpe.com.br,PROXY
 host,st-fmt.midco.net,PROXY
 host,st-lwr.midco.net,PROXY
+host,st1.cfhcable.net,PROXY
 host,st1.osawi.com.tr,PROXY
 host,st1.scaleway.com,PROXY
 host,st20.netspeed.tr,PROXY
@@ -298,6 +299,7 @@ host,www.librespeed.fi,PROXY
 host,ch1.chtm.hinet.net,PROXY
 host,ds19.vipconnect.mx,PROXY
 host,eregli.flix.net.tr,PROXY
+host,fetcy1.seed.net.tw,PROXY
 host,fetdl2.seed.net.tw,PROXY
 host,fetkt1.seed.net.tw,PROXY
 host,fetml1.seed.net.tw,PROXY
@@ -893,6 +895,7 @@ host,ncc-speed.kbro.com.tw,PROXY
 host,nico2004-speedtest.de,PROXY
 host,ntp-speed.kbro.com.tw,PROXY
 host,nty-speed.kbro.com.tw,PROXY
+host,ookla-lhr.as36231.net,PROXY
 host,ookla.cozycritters.eu,PROXY
 host,ookla.kernwifi.com.au,PROXY
 host,ookla.mthnetworks.com,PROXY
@@ -2474,15 +2477,23 @@ host,srv12.mtlcx03.fibrenoire.ca,PROXY
 host,st02.speedtest.techminds.ca,PROXY
 host,st03.speedtest.techminds.ca,PROXY
 host,st05.speedtest.techminds.ca,PROXY
+host,st06.speedtest.techminds.ca,PROXY
 host,st07.speedtest.techminds.ca,PROXY
+host,st08.speedtest.techminds.ca,PROXY
 host,st09.speedtest.techminds.ca,PROXY
+host,st11.speedtest.techminds.ca,PROXY
 host,st12.speedtest.techminds.ca,PROXY
 host,st13.speedtest.techminds.ca,PROXY
 host,st14.speedtest.techminds.ca,PROXY
 host,st15.speedtest.techminds.ca,PROXY
 host,st17.speedtest.techminds.ca,PROXY
+host,st18.speedtest.techminds.ca,PROXY
 host,st22.speedtest.techminds.ca,PROXY
 host,st24.speedtest.techminds.ca,PROXY
+host,st26.speedtest.techminds.ca,PROXY
+host,st27.speedtest.techminds.ca,PROXY
+host,st28.speedtest.techminds.ca,PROXY
+host,st31.speedtest.techminds.ca,PROXY
 host,st32.speedtest.techminds.ca,PROXY
 host,st33.speedtest.techminds.ca,PROXY
 host,st35.speedtest.techminds.ca,PROXY

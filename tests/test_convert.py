@@ -197,6 +197,42 @@ class TestParserAndCleaning(unittest.TestCase):
                 RuleEntry(RuleType.IP_ASN, "13335", no_resolve=True),
             ],
         )
+        self.assertEqual(rs.surge_skipped, {})
+        self.assertEqual(
+            rs.surge_lines,
+            [
+                "DOMAIN,example.com,extended-matching,force-remote-dns",
+                "DOMAIN-SUFFIX,sub.example.com,pre-matching,extend-matching,update-interval=86400",
+                "DOMAIN-KEYWORD,cdn,no-resolve",
+                "DOMAIN,bad.unknown.param.com,some-new-flag",
+                "PROCESS-NAME,C#App",
+                r"URL-REGEX,^https?://img\d{1,3}\.example\.com/,extended-matching",
+                "IP-CIDR,1.2.3.0/24,no-resolve,pre-matching",
+                "IP-CIDR6,2001:db8::/32,no-resolve",
+                "IP-ASN,13335,no-resolve",
+                "AND,((DOMAIN-SUFFIX,a.com),(PROCESS-NAME,curl))",
+                "DEST-PORT,7680",
+            ],
+        )
+
+    def test_parse_ruleset_malformed_and_surge_dedup(self) -> None:
+        raw = """
+        BAD_LINE_WITHOUT_COMMA
+        AND,((DOMAIN-SUFFIX,a.com),(PROCESS-NAME,curl))
+        AND,((DOMAIN-SUFFIX,a.com),(PROCESS-NAME,curl))
+        DOMAIN,Example.com,extended-matching
+        DOMAIN,example.com,extended-matching
+        """
+        rs = parse_source("List/non_ip/test.conf", raw)
+        self.assertEqual(rs.skipped_unsupported, {"MALFORMED": 1, "AND": 2})
+        self.assertEqual(rs.surge_skipped, {"MALFORMED": 1})
+        self.assertEqual(
+            rs.surge_lines,
+            [
+                "AND,((DOMAIN-SUFFIX,a.com),(PROCESS-NAME,curl))",
+                "DOMAIN,example.com,extended-matching",
+            ],
+        )
 
     def test_deprecated_and_placeholder_only_files(self) -> None:
         deprecated_raw = """
@@ -297,6 +333,35 @@ class TestEmitters(unittest.TestCase):
         # Idempotent output without timestamps
         qx_res_again = qx.emit("test", "non_ip", self.all_entries, "src")
         self.assertEqual(qx_res.content, qx_res_again.content)
+
+    def test_emit_ruleset_surge_native_vs_ir_clients(self) -> None:
+        raw = """
+        DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+        DOMAIN,Example.com,extended-matching
+        AND,((PROTOCOL,UDP), (DOMAIN-SUFFIX,googlevideo.com))
+        DEST-PORT,7680
+        """
+        rs = parse_source("List/non_ip/mixed.conf", raw)
+        surge_res = SurgeEmitter().emit_ruleset(rs, "https://ruleset.skk.moe/List/non_ip/mixed.conf")
+        self.assertEqual(surge_res.emitted_count, 3)
+        self.assertEqual(surge_res.filtered_counts, {})
+        self.assertIn("# Filtered: 0", surge_res.content)
+        self.assertEqual(
+            surge_res.content.splitlines()[-3:],
+            [
+                "DOMAIN,example.com,extended-matching",
+                "AND,((PROTOCOL,UDP), (DOMAIN-SUFFIX,googlevideo.com))",
+                "DEST-PORT,7680",
+            ],
+        )
+
+        loon_res = LoonEmitter().emit_ruleset(rs, "src")
+        self.assertEqual(loon_res.emitted_count, 1)
+        self.assertEqual(loon_res.filtered_counts, {"AND": 1, "DEST-PORT": 1})
+
+        qx_res = QuantumultXEmitter().emit_ruleset(rs, "src")
+        self.assertEqual(qx_res.emitted_count, 1)
+        self.assertEqual(qx_res.filtered_counts, {"AND": 1, "DEST-PORT": 1})
 
     def test_qx_deduplicates_when_no_resolve_converges(self) -> None:
         qx = QuantumultXEmitter()
@@ -489,6 +554,52 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
                 existing.read_text(encoding="utf-8"),
                 "DOMAIN,keep.example.com\n",
             )
+
+    def test_build_handles_surge_only_ruleset_and_cleans_stale_bundle(self) -> None:
+        html = """
+        <a href="List/domainset/cloudmounter.conf">cm_ds</a>
+        <a href="List/non_ip/cloudmounter.conf">cm_ni</a>
+        """
+        files = {
+            "List/domainset/cloudmounter.conf": FetchResult(
+                "List/domainset/cloudmounter.conf",
+                ".example.com\n",
+            ),
+            "List/non_ip/cloudmounter.conf": FetchResult(
+                "List/non_ip/cloudmounter.conf",
+                (
+                    "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe\n"
+                    "AND,((DOMAIN-SUFFIX,sharepoint.com),(PROCESS-NAME,*CloudMounter))\n"
+                ),
+            ),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp) / "dist"
+            stale_loon_bundle = dist / "loon" / "bundle" / "cloudmounter.list"
+            stale_qx_bundle = dist / "qx" / "bundle" / "cloudmounter.list"
+            stale_loon_bundle.parent.mkdir(parents=True, exist_ok=True)
+            stale_qx_bundle.parent.mkdir(parents=True, exist_ok=True)
+            stale_loon_bundle.write_text("# stale\n", encoding="utf-8")
+            stale_qx_bundle.write_text("# stale\n", encoding="utf-8")
+
+            stats = build(output_dir=dist, dry_run=False, fetcher=_StubFetcher("html", html, files))
+            self.assertEqual(stats.skipped_empty, 0)
+            self.assertEqual(stats.bundled, 0)
+
+            surge_cm = dist / "surge" / "non_ip" / "cloudmounter.list"
+            self.assertTrue(surge_cm.exists())
+            surge_text = surge_cm.read_text(encoding="utf-8")
+            self.assertIn("# Rules: 1", surge_text)
+            self.assertIn("# Filtered: 0", surge_text)
+            self.assertIn(
+                "AND,((DOMAIN-SUFFIX,sharepoint.com),(PROCESS-NAME,*CloudMounter))",
+                surge_text.splitlines(),
+            )
+
+            self.assertFalse((dist / "loon" / "non_ip" / "cloudmounter.list").exists())
+            self.assertFalse((dist / "qx" / "non_ip" / "cloudmounter.list").exists())
+            self.assertFalse(stale_loon_bundle.exists())
+            self.assertFalse(stale_qx_bundle.exists())
 
 
 if __name__ == "__main__":

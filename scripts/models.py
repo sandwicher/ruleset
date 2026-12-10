@@ -77,10 +77,26 @@ class RuleSet:
     name: str
     source_path: str
     entries: list[RuleEntry] = field(default_factory=list)
+    surge_lines: list[str] = field(default_factory=list)
     deprecated: bool = False
     skipped_placeholder: int = 0
     skipped_unsupported: dict[str, int] = field(default_factory=dict)
+    surge_skipped: dict[str, int] = field(default_factory=dict)
     dedup_removed: int = 0
+
+
+def deduplicate_lines(lines: Iterable[str]) -> tuple[list[str], int]:
+    """Deduplicate raw rule lines while preserving first-seen order."""
+    seen: set[str] = set()
+    unique: list[str] = []
+    removed = 0
+    for line in lines:
+        if line in seen:
+            removed += 1
+            continue
+        seen.add(line)
+        unique.append(line)
+    return unique, removed
 
 
 def deduplicate_entries(entries: Iterable[RuleEntry]) -> tuple[list[RuleEntry], int]:

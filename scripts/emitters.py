@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from scripts.models import RuleEntry, RuleType
+from scripts.models import RuleEntry, RuleSet, RuleType, deduplicate_lines
 
 
 @dataclass(frozen=True)
@@ -33,28 +33,14 @@ class BaseEmitter(ABC):
     def format_entry(self, entry: RuleEntry, category: str) -> str | None:
         """Format a single IR entry for this client, or return None to skip."""
 
-    def emit(
+    def _build_emit_result(
         self,
         name: str,
-        category: str,
-        entries: Sequence[RuleEntry],
         source_desc: str,
-        upstream_skipped: dict[str, int] | None = None,
+        lines: Sequence[str],
+        filtered: dict[str, int],
     ) -> EmitResult:
-        """Render deterministic, timestamp-free ruleset content."""
-        filtered: dict[str, int] = dict(upstream_skipped or {})
-        lines: list[str] = []
-        seen_lines: set[str] = set()
-
-        for entry in entries:
-            formatted = self.format_entry(entry, category)
-            if formatted is None:
-                key = entry.rule_type.value
-                filtered[key] = filtered.get(key, 0) + 1
-            elif formatted not in seen_lines:
-                seen_lines.add(formatted)
-                lines.append(formatted)
-
+        """Render deterministic, timestamp-free ruleset content from formatted lines."""
         sorted_filtered = {k: filtered[k] for k in sorted(filtered) if filtered[k] > 0}
         total_filtered = sum(sorted_filtered.values())
         if total_filtered > 0:
@@ -75,6 +61,45 @@ class BaseEmitter(ABC):
             content=content,
             emitted_count=len(lines),
             filtered_counts=sorted_filtered,
+        )
+
+    def emit(
+        self,
+        name: str,
+        category: str,
+        entries: Sequence[RuleEntry],
+        source_desc: str,
+        upstream_skipped: dict[str, int] | None = None,
+    ) -> EmitResult:
+        """Render deterministic, timestamp-free ruleset content from IR entries."""
+        filtered: dict[str, int] = dict(upstream_skipped or {})
+        lines: list[str] = []
+        seen_lines: set[str] = set()
+
+        for entry in entries:
+            formatted = self.format_entry(entry, category)
+            if formatted is None:
+                key = entry.rule_type.value
+                filtered[key] = filtered.get(key, 0) + 1
+            elif formatted not in seen_lines:
+                seen_lines.add(formatted)
+                lines.append(formatted)
+
+        return self._build_emit_result(
+            name=name,
+            source_desc=source_desc,
+            lines=lines,
+            filtered=filtered,
+        )
+
+    def emit_ruleset(self, ruleset: RuleSet, source_desc: str) -> EmitResult:
+        """Render ruleset content for this client from a parsed RuleSet."""
+        return self.emit(
+            name=ruleset.name,
+            category=ruleset.category,
+            entries=ruleset.entries,
+            source_desc=source_desc,
+            upstream_skipped=ruleset.skipped_unsupported,
         )
 
 
@@ -107,6 +132,34 @@ class SurgeEmitter(BaseEmitter):
                 return entry.value
             return None
         return _format_surge_like(entry, self._SUPPORTED_RULES)
+
+    def emit_native(
+        self,
+        name: str,
+        category: str,
+        lines: Sequence[str],
+        source_desc: str,
+        upstream_skipped: dict[str, int] | None = None,
+    ) -> EmitResult:
+        """Render cleaned native Surge lines directly without IR filtering."""
+        non_empty = [line for line in lines if line]
+        unique_lines, _ = deduplicate_lines(non_empty)
+        return self._build_emit_result(
+            name=name,
+            source_desc=source_desc,
+            lines=unique_lines,
+            filtered=dict(upstream_skipped or {}),
+        )
+
+    def emit_ruleset(self, ruleset: RuleSet, source_desc: str) -> EmitResult:
+        """Render native cleaned Surge lines for parsed RuleSet."""
+        return self.emit_native(
+            name=ruleset.name,
+            category=ruleset.category,
+            lines=ruleset.surge_lines,
+            source_desc=source_desc,
+            upstream_skipped=ruleset.surge_skipped,
+        )
 
 
 class LoonEmitter(BaseEmitter):
