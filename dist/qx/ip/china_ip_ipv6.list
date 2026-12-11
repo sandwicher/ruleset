@@ -1,7 +1,7 @@
 # Name: china_ip_ipv6
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf
-# Rules: 1287
+# Rules: 1292
 # Filtered: 0
 ip6-cidr,2001:250::/30,PROXY
 ip6-cidr,2001:254::/33,PROXY
@@ -1151,7 +1151,12 @@ ip6-cidr,240a:a00e::/48,PROXY
 ip6-cidr,240a:a00e:100::/40,PROXY
 ip6-cidr,240a:a00f::/32,PROXY
 ip6-cidr,240a:a010::/28,PROXY
-ip6-cidr,240a:a020::/29,PROXY
+ip6-cidr,240a:a020::/30,PROXY
+ip6-cidr,240a:a024::/31,PROXY
+ip6-cidr,240a:a026::/32,PROXY
+ip6-cidr,240a:a027:1::/48,PROXY
+ip6-cidr,240a:a027:2::/47,PROXY
+ip6-cidr,240a:a027:190::/48,PROXY
 ip6-cidr,240a:a031::/32,PROXY
 ip6-cidr,240a:a032::/31,PROXY
 ip6-cidr,240a:a034::/30,PROXY

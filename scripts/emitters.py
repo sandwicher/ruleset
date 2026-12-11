@@ -1,4 +1,4 @@
-"""Multi-client emitters (Surge, Loon, Quantumult X) consuming unified IR."""
+"""Multi-client emitters (Surge, Loon, Quantumult X, Clash/mihomo) consuming unified IR."""
 
 from __future__ import annotations
 
@@ -208,8 +208,39 @@ class QuantumultXEmitter(BaseEmitter):
         return f"{prefix},{entry.value},PROXY"
 
 
+class ClashEmitter(BaseEmitter):
+    """Emitter for Clash (mihomo) rule-provider (.list) files."""
+
+    client_id = "clash"
+    display_name = "Clash (mihomo)"
+    supports_bundle = False
+
+    _CLASSICAL_RULES: set[RuleType] = {
+        RuleType.DOMAIN,
+        RuleType.DOMAIN_SUFFIX,
+        RuleType.DOMAIN_KEYWORD,
+        RuleType.DOMAIN_WILDCARD,
+        RuleType.IP_CIDR,
+        RuleType.IP_CIDR6,
+    }
+
+    def format_entry(self, entry: RuleEntry, category: str) -> str | None:
+        if category == "domainset":
+            if entry.rule_type == RuleType.DOMAIN_SUFFIX:
+                return f"+.{entry.value}"
+            if entry.rule_type == RuleType.DOMAIN:
+                return entry.value
+            return None
+        if category == "ip":
+            if entry.rule_type in {RuleType.IP_CIDR, RuleType.IP_CIDR6}:
+                return entry.value
+            return None
+        return _format_surge_like(entry, self._CLASSICAL_RULES)
+
+
 EMITTERS: list[BaseEmitter] = [
     SurgeEmitter(),
     LoonEmitter(),
     QuantumultXEmitter(),
+    ClashEmitter(),
 ]

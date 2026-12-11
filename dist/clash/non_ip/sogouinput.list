@@ -1,0 +1,14 @@
+# Name: sogouinput
+# Target: Clash (mihomo)
+# Source: https://ruleset.skk.moe/List/non_ip/sogouinput.conf
+# Rules: 9
+# Filtered: 5 (PROCESS-NAME: 3, USER-AGENT: 2)
+DOMAIN-SUFFIX,beacon.qq.com
+DOMAIN-SUFFIX,get.sogou.com
+DOMAIN-SUFFIX,ime.sogou.com
+DOMAIN-SUFFIX,sginput.qq.com
+DOMAIN-SUFFIX,macime.sogou.com
+DOMAIN-SUFFIX,pinyin.sogou.com
+DOMAIN-SUFFIX,shouji.sogou.com
+DOMAIN-SUFFIX,account.sogou.com
+DOMAIN,oth.str.mdt.qq.com

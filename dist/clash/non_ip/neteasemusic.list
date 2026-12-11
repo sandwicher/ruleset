@@ -1,0 +1,7 @@
+# Name: neteasemusic
+# Target: Clash (mihomo)
+# Source: https://ruleset.skk.moe/List/non_ip/neteasemusic.conf
+# Rules: 2
+# Filtered: 2 (USER-AGENT: 2)
+DOMAIN-SUFFIX,music.126.net
+DOMAIN-SUFFIX,music.163.com

@@ -10,7 +10,7 @@ from io import BytesIO
 from pathlib import Path
 
 from scripts.build import build
-from scripts.emitters import LoonEmitter, QuantumultXEmitter, SurgeEmitter
+from scripts.emitters import ClashEmitter, LoonEmitter, QuantumultXEmitter, SurgeEmitter
 from scripts.fetcher import Fetcher, FetchResult
 from scripts.models import RuleEntry, RuleType, is_placeholder_domain
 from scripts.parser import (
@@ -373,6 +373,47 @@ class TestEmitters(unittest.TestCase):
         self.assertEqual(res.emitted_count, 1)
         self.assertEqual(res.content.splitlines()[-1], "ip-cidr,1.2.3.0/24,PROXY")
 
+    def test_clash_emitter_domainset_non_ip_and_ip(self) -> None:
+        clash = ClashEmitter()
+        self.assertEqual(clash.output_extension("domainset"), ".list")
+        self.assertFalse(clash.supports_bundle)
+
+        non_ip_res = clash.emit("test", "non_ip", self.all_entries, "src")
+        self.assertEqual(non_ip_res.emitted_count, 7)
+        self.assertEqual(
+            non_ip_res.filtered_counts,
+            {"IP-ASN": 1, "PROCESS-NAME": 1, "URL-REGEX": 1, "USER-AGENT": 1},
+        )
+        non_ip_lines = non_ip_res.content.splitlines()
+        self.assertIn("DOMAIN,a.example.com", non_ip_lines)
+        self.assertIn("DOMAIN-SUFFIX,example.com", non_ip_lines)
+        self.assertIn("DOMAIN-KEYWORD,google", non_ip_lines)
+        self.assertIn("DOMAIN-WILDCARD,*.cdn.example.com", non_ip_lines)
+        self.assertIn("IP-CIDR,10.0.0.0/8,no-resolve", non_ip_lines)
+        self.assertIn("IP-CIDR,8.8.8.8/32", non_ip_lines)
+        self.assertIn("IP-CIDR6,fc00::/7,no-resolve", non_ip_lines)
+
+        ds_entries = [
+            RuleEntry(RuleType.DOMAIN_SUFFIX, "apple.com"),
+            RuleEntry(RuleType.DOMAIN, "exact.apple.com"),
+        ]
+        ds_res = clash.emit("apple_cdn", "domainset", ds_entries, "src")
+        self.assertEqual(
+            ds_res.content.splitlines()[-2:],
+            ["+.apple.com", "exact.apple.com"],
+        )
+
+        ip_entries = [
+            RuleEntry(RuleType.IP_CIDR, "10.0.0.0/8", no_resolve=False),
+            RuleEntry(RuleType.IP_CIDR, "10.0.0.0/8", no_resolve=True),
+            RuleEntry(RuleType.IP_CIDR6, "fc00::/7", no_resolve=True),
+            RuleEntry(RuleType.IP_ASN, "13335", no_resolve=True),
+        ]
+        ip_res = clash.emit("lan", "ip", ip_entries, "src")
+        self.assertEqual(ip_res.emitted_count, 2)
+        self.assertEqual(ip_res.filtered_counts, {"IP-ASN": 1})
+        self.assertEqual(ip_res.content.splitlines()[-2:], ["10.0.0.0/8", "fc00::/7"])
+
 
 class TestBuildAndFaultTolerance(unittest.TestCase):
     def test_fetcher_primary_mirror_fallback_and_total_failure(self) -> None:
@@ -502,10 +543,18 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
                 "# old preserved rules\nDOMAIN,keep.me\n",
             )
 
-            # URL-REGEX-only file emitted for Surge, skipped for Loon and QX
+            # URL-REGEX-only file emitted for Surge, skipped for Loon, QX, and Clash
             self.assertTrue((dist / "surge" / "non_ip" / "reject-url-regex.list").exists())
             self.assertFalse((dist / "loon" / "non_ip" / "reject-url-regex.list").exists())
             self.assertFalse((dist / "qx" / "non_ip" / "reject-url-regex.list").exists())
+            self.assertFalse((dist / "clash" / "non_ip" / "reject-url-regex.list").exists())
+
+            clash_ds = (dist / "clash" / "domainset" / "cdn.list").read_text(encoding="utf-8")
+            self.assertEqual(
+                clash_ds.splitlines()[-2:],
+                ["+.cdn.example.com", "exact.example.com"],
+            )
+            self.assertFalse((dist / "clash" / "bundle").exists())
 
             # Bundle created for Loon & QX with deduplicated merged rules
             loon_bundle = (dist / "loon" / "bundle" / "cdn.list").read_text(encoding="utf-8")
@@ -598,6 +647,7 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
 
             self.assertFalse((dist / "loon" / "non_ip" / "cloudmounter.list").exists())
             self.assertFalse((dist / "qx" / "non_ip" / "cloudmounter.list").exists())
+            self.assertFalse((dist / "clash" / "non_ip" / "cloudmounter.list").exists())
             self.assertFalse(stale_loon_bundle.exists())
             self.assertFalse(stale_qx_bundle.exists())
 

@@ -1,0 +1,10 @@
+# Name: apple_intelligence
+# Target: Clash (mihomo)
+# Source: https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf
+# Rules: 5
+# Filtered: 0
+DOMAIN,cp4.cloudflare.com
+DOMAIN,apple-relay.apple.com
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com

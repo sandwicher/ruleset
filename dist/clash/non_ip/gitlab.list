@@ -1,0 +1,6 @@
+# Name: gitlab
+# Target: Clash (mihomo)
+# Source: https://ruleset.skk.moe/List/non_ip/gitlab.conf
+# Rules: 1
+# Filtered: 0
+DOMAIN-SUFFIX,gitlab.com

@@ -1,7 +1,7 @@
 # Name: microsoft_cdn
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf
-# Rules: 50
+# Rules: 47
 # Filtered: 2 (URL-REGEX: 2)
 host-suffix,sdx.microsoft.com,PROXY
 host,res.cdn.office.net,PROXY
@@ -20,7 +20,6 @@ host-suffix,vz.download.prss.microsoft.com,PROXY
 host-suffix,lex.download.prss.microsoft.com,PROXY
 host-suffix,mbs.download.prss.microsoft.com,PROXY
 host-suffix,rsm.download.prss.microsoft.com,PROXY
-host-suffix,msdn.download.prss.microsoft.com,PROXY
 host-suffix,myvs.download.prss.microsoft.com,PROXY
 host-suffix,volic.download.prss.microsoft.com,PROXY
 host-suffix,lexuat.download.prss.microsoft.com,PROXY
@@ -28,7 +27,6 @@ host-suffix,oemsoc.download.prss.microsoft.com,PROXY
 host-suffix,vscode.download.prss.microsoft.com,PROXY
 host-suffix,windbg.download.prss.microsoft.com,PROXY
 host-suffix,download.visualstudio.microsoft.com,PROXY
-host-suffix,surface.download.prss.microsoft.com,PROXY
 host-suffix,cbdstest.download.prss.microsoft.com,PROXY
 host-suffix,software.download.prss.microsoft.com,PROXY
 host-suffix,surface.downloads.prss.microsoft.com,PROXY
@@ -47,7 +45,6 @@ host-suffix,itacademyuat.download.prss.microsoft.com,PROXY
 host-suffix,officemktuat.download.prss.microsoft.com,PROXY
 host-suffix,azurestackhub.download.prss.microsoft.com,PROXY
 host-suffix,dreamsparkuat.download.prss.microsoft.com,PROXY
-host-suffix,collaborateppe.download.prss.microsoft.com,PROXY
 host-suffix,mpnbenefitsrtl.download.prss.microsoft.com,PROXY
 host-suffix,azuremigratetest.download.prss.microsoft.com,PROXY
 host-suffix,azurestackhubuat.download.prss.microsoft.com,PROXY

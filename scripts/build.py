@@ -265,7 +265,7 @@ def build(
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Fetch and convert SukkaW/Surge rulesets for Surge, Loon, and Quantumult X."
+        description="Fetch and convert SukkaW/Surge rulesets for Surge, Loon, Quantumult X, and Clash (mihomo)."
     )
     parser.add_argument(
         "--dry-run",

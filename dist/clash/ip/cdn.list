@@ -1,0 +1,8 @@
+# Name: cdn
+# Target: Clash (mihomo)
+# Source: https://ruleset.skk.moe/List/ip/cdn.conf
+# Rules: 3
+# Filtered: 0
+162.159.200.1/32
+162.159.200.123/32
+185.199.108.0/22
