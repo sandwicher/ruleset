@@ -363,6 +363,10 @@ class TestEmitters(unittest.TestCase):
         self.assertEqual(qx_res.emitted_count, 1)
         self.assertEqual(qx_res.filtered_counts, {"AND": 1, "DEST-PORT": 1})
 
+        clash_res = ClashEmitter().emit_ruleset(rs, "src")
+        self.assertEqual(clash_res.emitted_count, 1)
+        self.assertEqual(clash_res.filtered_counts, {"AND": 1, "DEST-PORT": 1})
+
     def test_qx_deduplicates_when_no_resolve_converges(self) -> None:
         qx = QuantumultXEmitter()
         entries = [
@@ -390,8 +394,20 @@ class TestEmitters(unittest.TestCase):
         self.assertIn("DOMAIN-KEYWORD,google", non_ip_lines)
         self.assertIn("DOMAIN-WILDCARD,*.cdn.example.com", non_ip_lines)
         self.assertIn("IP-CIDR,10.0.0.0/8,no-resolve", non_ip_lines)
-        self.assertIn("IP-CIDR,8.8.8.8/32", non_ip_lines)
+        self.assertIn("IP-CIDR,8.8.8.8/32,no-resolve", non_ip_lines)
         self.assertIn("IP-CIDR6,fc00::/7,no-resolve", non_ip_lines)
+
+        dup_non_ip_res = clash.emit(
+            "dup_ip",
+            "non_ip",
+            [
+                RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=False),
+                RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=True),
+            ],
+            "src",
+        )
+        self.assertEqual(dup_non_ip_res.emitted_count, 1)
+        self.assertEqual(dup_non_ip_res.content.splitlines()[-1], "IP-CIDR,1.2.3.0/24,no-resolve")
 
         ds_entries = [
             RuleEntry(RuleType.DOMAIN_SUFFIX, "apple.com"),

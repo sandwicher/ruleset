@@ -235,6 +235,8 @@ class ClashEmitter(BaseEmitter):
             if entry.rule_type in {RuleType.IP_CIDR, RuleType.IP_CIDR6}:
                 return entry.value
             return None
+        if entry.rule_type in {RuleType.IP_CIDR, RuleType.IP_CIDR6}:
+            return f"{entry.rule_type.value},{entry.value},no-resolve"
         return _format_surge_like(entry, self._CLASSICAL_RULES)
 
 
