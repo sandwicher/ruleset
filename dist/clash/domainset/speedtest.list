@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3557
+# Rules: 3560
 # Filtered: 0
 +.fast.com
 fastme.ir
@@ -2400,6 +2400,7 @@ speedtest.buzzbroadband.com
 speedtest.cenosnetworks.net
 speedtest.chi.sharktech.net
 speedtest.chi1.nitelusa.net
+speedtest.chicago.xiber.net
 speedtest.coliseunet.com.br
 speedtest.connectbv8.com.br
 speedtest.connectjasper.com
@@ -2421,6 +2422,7 @@ speedtest.lax01.xfernet.net
 speedtest.lax1.nitelusa.net
 speedtest.linkselect.com.br
 speedtest.logonbroadband.in
+speedtest.lsan.ca.ogital.ai
 speedtest.miam.fl.wtsky.net
 speedtest.milaninternet.com
 speedtest.mobtelecom.com.br
@@ -2499,6 +2501,7 @@ st33.speedtest.techminds.ca
 st35.speedtest.techminds.ca
 st36.speedtest.techminds.ca
 st37.speedtest.techminds.ca
+st38.speedtest.techminds.ca
 stbarriewireless.rogers.com
 stbowmanville.netcrawler.ca
 stguelphwireless.rogers.com

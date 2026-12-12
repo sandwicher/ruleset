@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3557
+# Rules: 3560
 # Filtered: 0
 host-suffix,fast.com,PROXY
 host,fastme.ir,PROXY
@@ -2400,6 +2400,7 @@ host,speedtest.buzzbroadband.com,PROXY
 host,speedtest.cenosnetworks.net,PROXY
 host,speedtest.chi.sharktech.net,PROXY
 host,speedtest.chi1.nitelusa.net,PROXY
+host,speedtest.chicago.xiber.net,PROXY
 host,speedtest.coliseunet.com.br,PROXY
 host,speedtest.connectbv8.com.br,PROXY
 host,speedtest.connectjasper.com,PROXY
@@ -2421,6 +2422,7 @@ host,speedtest.lax01.xfernet.net,PROXY
 host,speedtest.lax1.nitelusa.net,PROXY
 host,speedtest.linkselect.com.br,PROXY
 host,speedtest.logonbroadband.in,PROXY
+host,speedtest.lsan.ca.ogital.ai,PROXY
 host,speedtest.miam.fl.wtsky.net,PROXY
 host,speedtest.milaninternet.com,PROXY
 host,speedtest.mobtelecom.com.br,PROXY
@@ -2499,6 +2501,7 @@ host,st33.speedtest.techminds.ca,PROXY
 host,st35.speedtest.techminds.ca,PROXY
 host,st36.speedtest.techminds.ca,PROXY
 host,st37.speedtest.techminds.ca,PROXY
+host,st38.speedtest.techminds.ca,PROXY
 host,stbarriewireless.rogers.com,PROXY
 host,stbowmanville.netcrawler.ca,PROXY
 host,stguelphwireless.rogers.com,PROXY
