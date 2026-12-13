@@ -1,7 +1,7 @@
 # Name: reject
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/ip/reject.conf
-# Rules: 781
+# Rules: 780
 # Filtered: 0
 IP-CIDR,10.72.25.0/24,no-resolve
 IP-CIDR,39.107.15.115/32,no-resolve
@@ -532,7 +532,6 @@ IP-CIDR,172.255.6.107/32
 IP-CIDR,172.255.6.147/32
 IP-CIDR,172.255.6.219/32
 IP-CIDR,172.255.6.225/32
-IP-CIDR,172.255.6.254/32
 IP-CIDR,173.208.96.42/31
 IP-CIDR,173.208.96.44/31
 IP-CIDR,173.208.96.46/32

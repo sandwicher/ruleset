@@ -1,7 +1,7 @@
 # Name: reject
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/ip/reject.conf
-# Rules: 781
+# Rules: 780
 # Filtered: 0
 ip-cidr,10.72.25.0/24,PROXY
 ip-cidr,39.107.15.115/32,PROXY
@@ -532,7 +532,6 @@ ip-cidr,172.255.6.107/32,PROXY
 ip-cidr,172.255.6.147/32,PROXY
 ip-cidr,172.255.6.219/32,PROXY
 ip-cidr,172.255.6.225/32,PROXY
-ip-cidr,172.255.6.254/32,PROXY
 ip-cidr,173.208.96.42/31,PROXY
 ip-cidr,173.208.96.44/31,PROXY
 ip-cidr,173.208.96.46/32,PROXY
