@@ -1,10 +1,9 @@
 # Name: stream_us
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/stream_us.conf
-# Rules: 51
+# Rules: 48
 # Filtered: 1 (PROCESS-NAME: 1)
 host-suffix,fox.com,PROXY
-host-suffix,hulu.jp,PROXY
 host-suffix,hulu.tv,PROXY
 host-suffix,hulu.us,PROXY
 host-suffix,sho.com,PROXY
@@ -15,7 +14,6 @@ host-suffix,pluto.tv,PROXY
 host,vudu.com,PROXY
 host-suffix,dnitv.com,PROXY
 host-suffix,foxdcg.com,PROXY
-host-suffix,happyon.jp,PROXY
 host-suffix,huluim.com,PROXY
 host,tubitv.com,PROXY
 host-suffix,uplynk.com,PROXY
@@ -25,7 +23,6 @@ host-suffix,showtime.com,PROXY
 host-suffix,cbsivideo.com,PROXY
 host-suffix,disco-api.com,PROXY
 host-suffix,encoretvb.com,PROXY
-host-suffix,hjholdings.jp,PROXY
 host-suffix,peacocktv.com,PROXY
 host-suffix,cbsaavideo.com,PROXY
 host-suffix,hulustream.com,PROXY

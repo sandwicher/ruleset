@@ -1,7 +1,7 @@
 # Name: stream
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/stream.conf
-# Rules: 321
+# Rules: 324
 # Filtered: 14 (PROCESS-NAME: 14)
 host-suffix,iq.com,PROXY
 host-suffix,kfs.io,PROXY
@@ -12,6 +12,7 @@ host-suffix,5itv.tv,PROXY
 host-suffix,dmm.com,PROXY
 host-suffix,fox.com,PROXY
 host-suffix,hbo.com,PROXY
+host-suffix,hulu.jp,PROXY
 host-suffix,hulu.tv,PROXY
 host-suffix,hulu.us,PROXY
 host-suffix,itv.com,PROXY
@@ -60,6 +61,7 @@ host-suffix,deezer.com,PROXY
 host-suffix,dssott.com,PROXY
 host-suffix,fanfox.net,PROXY
 host-suffix,foxdcg.com,PROXY
+host-suffix,happyon.jp,PROXY
 host-suffix,hbomax.com,PROXY
 host-suffix,hbonow.com,PROXY
 host-suffix,huluim.com,PROXY
@@ -128,6 +130,7 @@ host-suffix,encoretvb.com,PROXY
 host-suffix,ext-twitch.tv,PROXY
 host-suffix,hbogoasia.com,PROXY
 host-suffix,hbomaxcdn.com,PROXY
+host-suffix,hjholdings.jp,PROXY
 host-suffix,ibytedtos.com,PROXY
 host-suffix,indaznlab.com,PROXY
 host-suffix,mytvsuper.com,PROXY

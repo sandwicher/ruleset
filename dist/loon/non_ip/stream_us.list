@@ -1,10 +1,9 @@
 # Name: stream_us
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/non_ip/stream_us.conf
-# Rules: 51
+# Rules: 48
 # Filtered: 1 (PROCESS-NAME: 1)
 DOMAIN-SUFFIX,fox.com
-DOMAIN-SUFFIX,hulu.jp
 DOMAIN-SUFFIX,hulu.tv
 DOMAIN-SUFFIX,hulu.us
 DOMAIN-SUFFIX,sho.com
@@ -15,7 +14,6 @@ DOMAIN-SUFFIX,pluto.tv
 DOMAIN,vudu.com
 DOMAIN-SUFFIX,dnitv.com
 DOMAIN-SUFFIX,foxdcg.com
-DOMAIN-SUFFIX,happyon.jp
 DOMAIN-SUFFIX,huluim.com
 DOMAIN,tubitv.com
 DOMAIN-SUFFIX,uplynk.com
@@ -25,7 +23,6 @@ DOMAIN-SUFFIX,showtime.com
 DOMAIN-SUFFIX,cbsivideo.com
 DOMAIN-SUFFIX,disco-api.com
 DOMAIN-SUFFIX,encoretvb.com
-DOMAIN-SUFFIX,hjholdings.jp
 DOMAIN-SUFFIX,peacocktv.com
 DOMAIN-SUFFIX,cbsaavideo.com
 DOMAIN-SUFFIX,hulustream.com
