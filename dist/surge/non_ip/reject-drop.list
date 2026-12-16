@@ -1,7 +1,7 @@
 # Name: reject-drop
 # Target: Surge
 # Source: https://ruleset.skk.moe/List/non_ip/reject-drop.conf
-# Rules: 30
+# Rules: 31
 # Filtered: 0
 DOMAIN-SUFFIX,null
 DOMAIN-SUFFIX,jpush.cn
@@ -15,6 +15,7 @@ DOMAIN-SUFFIX,trace.qq.com
 DOMAIN-SUFFIX,beacon.qq.com
 DOMAIN,api.segment.io
 DOMAIN-SUFFIX,geo2.adobe.com
+DOMAIN,aepxlg.adobe.com
 DOMAIN,data.bilibili.com
 DOMAIN-SUFFIX,easytomessage.com
 DOMAIN-SUFFIX,femetrics.qagr.io
