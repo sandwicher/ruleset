@@ -1,7 +1,7 @@
 # Name: china_ip
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/ip/china_ip.conf
-# Rules: 3855
+# Rules: 3854
 # Filtered: 0
 ip-cidr,1.1.8.0/24,PROXY
 ip-cidr,1.2.4.0/24,PROXY
@@ -670,8 +670,7 @@ ip-cidr,101.34.0.0/15,PROXY
 ip-cidr,101.36.64.0/20,PROXY
 ip-cidr,101.36.128.0/17,PROXY
 ip-cidr,101.37.0.0/16,PROXY
-ip-cidr,101.39.0.0/16,PROXY
-ip-cidr,101.40.0.0/16,PROXY
+ip-cidr,101.39.224.0/20,PROXY
 ip-cidr,101.42.0.0/15,PROXY
 ip-cidr,101.49.148.0/23,PROXY
 ip-cidr,101.49.206.0/23,PROXY
@@ -768,6 +767,7 @@ ip-cidr,101.254.32.0/19,PROXY
 ip-cidr,101.254.64.0/18,PROXY
 ip-cidr,101.254.128.0/17,PROXY
 ip-cidr,102.141.200.0/24,PROXY
+ip-cidr,102.220.89.0/24,PROXY
 ip-cidr,102.220.90.0/24,PROXY
 ip-cidr,103.1.8.0/22,PROXY
 ip-cidr,103.1.20.0/22,PROXY
@@ -3453,7 +3453,6 @@ ip-cidr,211.154.128.0/17,PROXY
 ip-cidr,211.155.16.0/20,PROXY
 ip-cidr,211.155.32.0/19,PROXY
 ip-cidr,211.155.80.0/20,PROXY
-ip-cidr,211.155.128.0/19,PROXY
 ip-cidr,211.155.160.0/20,PROXY
 ip-cidr,211.155.176.0/22,PROXY
 ip-cidr,211.155.184.0/21,PROXY

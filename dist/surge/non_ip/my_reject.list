@@ -47,14 +47,14 @@ DOMAIN,locationhistory-pa.googleapis.com
 DOMAIN-SUFFIX,video-zb.cloudvideocdn.taobao.com
 DOMAIN,locationhistoryaggregates-pa.googleapis.com
 DOMAIN,locationhistoryplacedetails-pa.googleapis.com
-DOMAIN-KEYWORD,bahoom
+DOMAIN-KEYWORD,-fin.meituan.com
 DOMAIN-KEYWORD,-flv.meituan.net
 DOMAIN-KEYWORD,-live.meituan.net
-DOMAIN-KEYWORD,-fin.meituan.com
-PROCESS-NAME,Tencent Lemon
-PROCESS-NAME,LemonMonitor
-PROCESS-NAME,LemonDaemon
+DOMAIN-KEYWORD,bahoom
 PROCESS-NAME,LemonAgent
+PROCESS-NAME,LemonDaemon
+PROCESS-NAME,LemonMonitor
 PROCESS-NAME,LemonService
+PROCESS-NAME,Tencent Lemon
 DEST-PORT,7680
 AND,((DOMAIN-KEYWORD,genuine), (DOMAIN-KEYWORD,autodesk))

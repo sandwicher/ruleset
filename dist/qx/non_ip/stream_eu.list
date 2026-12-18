@@ -11,5 +11,5 @@ host-suffix,tvlicensing.co.uk,PROXY
 host,itvpnpmobile-a.akamaihd.net,PROXY
 host-keyword,bbcfmt,PROXY
 host-keyword,uk-live,PROXY
-user-agent,ITV_Player*,PROXY
 user-agent,BBCiPlayer*,PROXY
+user-agent,ITV_Player*,PROXY

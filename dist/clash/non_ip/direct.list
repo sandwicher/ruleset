@@ -177,11 +177,11 @@ DOMAIN-SUFFIX,classix-unlimited.co.uk
 DOMAIN,instant.arubanetworks.com
 DOMAIN,setmeup.arubanetworks.com
 DOMAIN-KEYWORD,cnki.net
-DOMAIN-KEYWORD,wanfangdata
-DOMAIN-KEYWORD,pkulaw
-DOMAIN-KEYWORD,westlawchina
-DOMAIN-KEYWORD,readcube
-DOMAIN-KEYWORD,sciencedirect
-DOMAIN-KEYWORD,elsevier
 DOMAIN-KEYWORD,deepdyve
 DOMAIN-KEYWORD,els-cdn
+DOMAIN-KEYWORD,elsevier
+DOMAIN-KEYWORD,pkulaw
+DOMAIN-KEYWORD,readcube
+DOMAIN-KEYWORD,sciencedirect
+DOMAIN-KEYWORD,wanfangdata
+DOMAIN-KEYWORD,westlawchina

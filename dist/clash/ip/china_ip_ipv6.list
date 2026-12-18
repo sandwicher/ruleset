@@ -1,7 +1,7 @@
 # Name: china_ip_ipv6
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf
-# Rules: 1293
+# Rules: 1292
 # Filtered: 0
 2001:250::/30
 2001:254::/33
@@ -458,7 +458,6 @@
 2408:4008::/29
 2408:4010::/30
 2408:4014::/31
-2408:4016:1::/48
 2408:4016:2::/47
 2408:4016:4::/46
 2408:4016:8::/45

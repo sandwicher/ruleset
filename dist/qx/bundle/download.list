@@ -1974,12 +1974,12 @@ host-suffix,s3-accesspoint.dualstack.ap-southeast-5.amazonaws.com,PROXY
 host-suffix,s3-accesspoint-fips.dualstack.ca-central-1.amazonaws.com,PROXY
 host-suffix,s3-accesspoint-fips.dualstack.us-gov-east-1.amazonaws.com,PROXY
 host-suffix,s3-accesspoint-fips.dualstack.us-gov-west-1.amazonaws.com,PROXY
-host-wildcard,download*.mediafire.com,PROXY
-host-wildcard,ftp.??.debian.org,PROXY
-host-wildcard,ftp.??.freebsd.org,PROXY
-host-wildcard,s3.*.backblazeb2.com,PROXY
 host-wildcard,*.s3.*.backblazeb2.com,PROXY
 host-wildcard,cdn-*.comaps.app,PROXY
 host-wildcard,cdn-*.comaps.tech,PROXY
 host-wildcard,cdn-*.organicmaps.app,PROXY
 host-wildcard,dl-*.mypikpak.com,PROXY
+host-wildcard,download*.mediafire.com,PROXY
+host-wildcard,ftp.??.debian.org,PROXY
+host-wildcard,ftp.??.freebsd.org,PROXY
+host-wildcard,s3.*.backblazeb2.com,PROXY

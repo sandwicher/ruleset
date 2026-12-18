@@ -47,7 +47,7 @@ DOMAIN,locationhistory-pa.googleapis.com
 DOMAIN-SUFFIX,video-zb.cloudvideocdn.taobao.com
 DOMAIN,locationhistoryaggregates-pa.googleapis.com
 DOMAIN,locationhistoryplacedetails-pa.googleapis.com
-DOMAIN-KEYWORD,bahoom
+DOMAIN-KEYWORD,-fin.meituan.com
 DOMAIN-KEYWORD,-flv.meituan.net
 DOMAIN-KEYWORD,-live.meituan.net
-DOMAIN-KEYWORD,-fin.meituan.com
+DOMAIN-KEYWORD,bahoom

@@ -36,7 +36,7 @@ DOMAIN,d3c7rimkq79yfu.cloudfront.net
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,litvfreemobile-hichannel.cdn.hinet.net
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
-USER-AGENT,com.kktv.ios.kktv*
+USER-AGENT,Anime*
 USER-AGENT,KKTV*
 USER-AGENT,LINE TV*
-USER-AGENT,Anime*
+USER-AGENT,com.kktv.ios.kktv*

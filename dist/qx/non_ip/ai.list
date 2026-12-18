@@ -60,5 +60,5 @@ host,daily-cloudcode-pa.googleapis.com,PROXY
 host-suffix,generativelanguage.googleapis.com,PROXY
 host-suffix,proactivebackend-pa.googleapis.com,PROXY
 host,daily-cloudcode-pa.sandbox.googleapis.com,PROXY
-host-keyword,openai,PROXY
 host-keyword,alkalimakersuite-pa.clients6.google.com,PROXY
+host-keyword,openai,PROXY

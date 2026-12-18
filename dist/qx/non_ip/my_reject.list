@@ -47,7 +47,7 @@ host,locationhistory-pa.googleapis.com,PROXY
 host-suffix,video-zb.cloudvideocdn.taobao.com,PROXY
 host,locationhistoryaggregates-pa.googleapis.com,PROXY
 host,locationhistoryplacedetails-pa.googleapis.com,PROXY
-host-keyword,bahoom,PROXY
+host-keyword,-fin.meituan.com,PROXY
 host-keyword,-flv.meituan.net,PROXY
 host-keyword,-live.meituan.net,PROXY
-host-keyword,-fin.meituan.com,PROXY
+host-keyword,bahoom,PROXY

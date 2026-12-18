@@ -36,7 +36,7 @@ host,d3c7rimkq79yfu.cloudfront.net,PROXY
 host,4gtvfreepcvod-cds.cdn.hinet.net,PROXY
 host,litvfreemobile-hichannel.cdn.hinet.net,PROXY
 host,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com,PROXY
-user-agent,com.kktv.ios.kktv*,PROXY
+user-agent,Anime*,PROXY
 user-agent,KKTV*,PROXY
 user-agent,LINE TV*,PROXY
-user-agent,Anime*,PROXY
+user-agent,com.kktv.ios.kktv*,PROXY

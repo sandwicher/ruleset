@@ -42,12 +42,12 @@ DOMAIN,cbsservice.aws.syncbak.com
 DOMAIN,staticasiafox.akamaized.net
 DOMAIN,bcbolt446c5271-a.akamaihd.net
 DOMAIN,cbsplaylistserver.aws.syncbak.com
+USER-AGENT,DPlus*
 USER-AGENT,FOX NOW*
 USER-AGENT,FOXPlus*
 USER-AGENT,Hulu*
-USER-AGENT,encoreTVB*
-USER-AGENT,TVer-Release*
-USER-AGENT,DPlus*
-USER-AGENT,discovery+*
 USER-AGENT,PPlus*
 USER-AGENT,PeacockMobile*
+USER-AGENT,TVer-Release*
+USER-AGENT,discovery+*
+USER-AGENT,encoreTVB*

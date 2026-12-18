@@ -42,12 +42,12 @@ host,cbsservice.aws.syncbak.com,PROXY
 host,staticasiafox.akamaized.net,PROXY
 host,bcbolt446c5271-a.akamaihd.net,PROXY
 host,cbsplaylistserver.aws.syncbak.com,PROXY
+user-agent,DPlus*,PROXY
 user-agent,FOX NOW*,PROXY
 user-agent,FOXPlus*,PROXY
 user-agent,Hulu*,PROXY
-user-agent,encoreTVB*,PROXY
-user-agent,TVer-Release*,PROXY
-user-agent,DPlus*,PROXY
-user-agent,discovery+*,PROXY
 user-agent,PPlus*,PROXY
 user-agent,PeacockMobile*,PROXY
+user-agent,TVer-Release*,PROXY
+user-agent,discovery+*,PROXY
+user-agent,encoreTVB*,PROXY

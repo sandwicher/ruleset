@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3563
+# Rules: 3566
 # Filtered: 0
 host-suffix,fast.com,PROXY
 host,fastme.ir,PROXY
@@ -642,6 +642,7 @@ host,ookla.nw8.as6453.net,PROXY
 host,ookla.opticaltel.com,PROXY
 host,ookla.pvu.as6453.net,PROXY
 host,ookla.pye.as6453.net,PROXY
+host,ookla.scaleblade.com,PROXY
 host,ookla.slimnet.com.br,PROXY
 host,ookla.snt.utwente.nl,PROXY
 host,ookla.svw.as6453.net,PROXY
@@ -1997,6 +1998,7 @@ host,speedtest.rajeshcable.com,PROXY
 host,speedtest.respawnhost.com,PROXY
 host,speedtest.rtm.t-mobile.nl,PROXY
 host,speedtest.samparkinfo.com,PROXY
+host,speedtest.securing365.com,PROXY
 host,speedtest.sesfiber.com.br,PROXY
 host,speedtest.sg.aixxycode.id,PROXY
 host,speedtest.sinetonline.net,PROXY
@@ -2362,6 +2364,7 @@ host,sp1.boomerangtelecom.com.br,PROXY
 host,spdtest.omegatelecom.net.br,PROXY
 host,speed.kansas.smishcraft.com,PROXY
 host,speed.lax-1.serverforge.org,PROXY
+host,speednetbc.brsserver.com.br,PROXY
 host,speedtest-asiago.wifiweb.it,PROXY
 host,speedtest-bne0.encoo.com.au,PROXY
 host,speedtest-ist1.netlojik.com,PROXY

@@ -44,12 +44,12 @@ host,livewebbs2pcdn.msstatic.com,PROXY
 host,qn-cdnfile1pcdn.msstatic.com,PROXY
 host,upos-sz-302kodo.bilivideo.com,PROXY
 host,upos-sz-302ppio.bilivideo.com,PROXY
-host-keyword,-p2p.pull.yximgs.com,PROXY
 host-keyword,-p2p-v2.pull.yximgs.com,PROXY
+host-keyword,-p2p.pull.yximgs.com,PROXY
+host-wildcard,dyp2p-*.douyucdn.cn,PROXY
 host-wildcard,p2p*.qq.com,PROXY
 host-wildcard,p2p-*.douyucdn.cn,PROXY
 host-wildcard,p2pchunk-*.douyucdn.cn,PROXY
-host-wildcard,dyp2p-*.douyucdn.cn,PROXY
 host-wildcard,p2plive-*.douyucdn.cn,PROXY
 host-wildcard,stun*.douyucdn.cn,PROXY
 host-wildcard,upos-sz-302*.bilivideo.com,PROXY

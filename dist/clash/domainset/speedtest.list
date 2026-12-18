@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3563
+# Rules: 3566
 # Filtered: 0
 +.fast.com
 fastme.ir
@@ -642,6 +642,7 @@ ookla.nw8.as6453.net
 ookla.opticaltel.com
 ookla.pvu.as6453.net
 ookla.pye.as6453.net
+ookla.scaleblade.com
 ookla.slimnet.com.br
 ookla.snt.utwente.nl
 ookla.svw.as6453.net
@@ -1997,6 +1998,7 @@ speedtest.rajeshcable.com
 speedtest.respawnhost.com
 speedtest.rtm.t-mobile.nl
 speedtest.samparkinfo.com
+speedtest.securing365.com
 speedtest.sesfiber.com.br
 speedtest.sg.aixxycode.id
 speedtest.sinetonline.net
@@ -2362,6 +2364,7 @@ sp1.boomerangtelecom.com.br
 spdtest.omegatelecom.net.br
 speed.kansas.smishcraft.com
 speed.lax-1.serverforge.org
+speednetbc.brsserver.com.br
 speedtest-asiago.wifiweb.it
 speedtest-bne0.encoo.com.au
 speedtest-ist1.netlojik.com
