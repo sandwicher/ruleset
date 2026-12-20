@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3569
+# Rules: 3571
 # Filtered: 0
 DOMAIN-SUFFIX,fast.com
 DOMAIN,fastme.ir
@@ -372,6 +372,7 @@ DOMAIN,speedtest.eyg01.nl
 DOMAIN,speedtest.fhsu.edu
 DOMAIN,speedtest.fiuc.net
 DOMAIN,speedtest.hbci.com
+DOMAIN,speedtest.ilpt.com
 DOMAIN,speedtest.inoc.net
 DOMAIN,speedtest.itel.com
 DOMAIN,speedtest.k-fo.net
@@ -752,6 +753,7 @@ DOMAIN,speedtest.netafy.com
 DOMAIN,speedtest.nethiz.net
 DOMAIN,speedtest.netpool.in
 DOMAIN,speedtest.netrack.ru
+DOMAIN,speedtest.novatio.es
 DOMAIN,speedtest.oopaya.com
 DOMAIN,speedtest.opiquad.it
 DOMAIN,speedtest.quadro.net
