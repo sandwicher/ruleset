@@ -1,7 +1,7 @@
 # Name: china_ip
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/ip/china_ip.conf
-# Rules: 3856
+# Rules: 3855
 # Filtered: 0
 IP-CIDR,1.1.8.0/24
 IP-CIDR,1.2.4.0/24
@@ -364,7 +364,6 @@ IP-CIDR,45.12.88.0/24
 IP-CIDR,45.12.90.0/24
 IP-CIDR,45.40.192.0/18
 IP-CIDR,45.61.200.0/23
-IP-CIDR,45.61.226.0/24
 IP-CIDR,45.65.20.0/22
 IP-CIDR,45.67.223.0/24
 IP-CIDR,45.81.34.0/24
