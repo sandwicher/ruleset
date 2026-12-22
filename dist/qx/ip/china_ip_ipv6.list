@@ -1,7 +1,7 @@
 # Name: china_ip_ipv6
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf
-# Rules: 1302
+# Rules: 1310
 # Filtered: 0
 ip6-cidr,2001:250::/30,PROXY
 ip6-cidr,2001:254::/33,PROXY
@@ -1166,16 +1166,24 @@ ip6-cidr,240a:a040::/26,PROXY
 ip6-cidr,240a:a080::/25,PROXY
 ip6-cidr,240a:a100::/24,PROXY
 ip6-cidr,240a:a200::/23,PROXY
-ip6-cidr,240a:a400::/27,PROXY
-ip6-cidr,240a:a420::/28,PROXY
-ip6-cidr,240a:a430::/29,PROXY
-ip6-cidr,240a:a438::/31,PROXY
-ip6-cidr,240a:a43a::/32,PROXY
-ip6-cidr,240a:a43c::/30,PROXY
-ip6-cidr,240a:a440::/26,PROXY
-ip6-cidr,240a:a480::/25,PROXY
-ip6-cidr,240a:a500::/24,PROXY
-ip6-cidr,240a:a600::/23,PROXY
+ip6-cidr,240a:a400::/24,PROXY
+ip6-cidr,240a:a500::/25,PROXY
+ip6-cidr,240a:a580::/27,PROXY
+ip6-cidr,240a:a5a0::/28,PROXY
+ip6-cidr,240a:a5b0::/29,PROXY
+ip6-cidr,240a:a5b8::/30,PROXY
+ip6-cidr,240a:a5bc::/31,PROXY
+ip6-cidr,240a:a5be::/32,PROXY
+ip6-cidr,240a:a5c0::/26,PROXY
+ip6-cidr,240a:a600::/24,PROXY
+ip6-cidr,240a:a700::/25,PROXY
+ip6-cidr,240a:a780::/27,PROXY
+ip6-cidr,240a:a7a0::/28,PROXY
+ip6-cidr,240a:a7b0::/29,PROXY
+ip6-cidr,240a:a7b8::/30,PROXY
+ip6-cidr,240a:a7bd::/32,PROXY
+ip6-cidr,240a:a7be::/31,PROXY
+ip6-cidr,240a:a7c0::/26,PROXY
 ip6-cidr,240a:a800::/31,PROXY
 ip6-cidr,240a:a804::/31,PROXY
 ip6-cidr,240a:a807::/32,PROXY
