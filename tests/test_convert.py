@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import unittest
 import urllib.error
@@ -10,7 +11,13 @@ from io import BytesIO
 from pathlib import Path
 
 from scripts.build import build
-from scripts.emitters import ClashEmitter, LoonEmitter, QuantumultXEmitter, SurgeEmitter
+from scripts.emitters import (
+    ClashEmitter,
+    LoonEmitter,
+    QuantumultXEmitter,
+    SingBoxEmitter,
+    SurgeEmitter,
+)
 from scripts.fetcher import Fetcher, FetchResult
 from scripts.models import RuleEntry, RuleType, is_placeholder_domain
 from scripts.parser import (
@@ -367,6 +374,10 @@ class TestEmitters(unittest.TestCase):
         self.assertEqual(clash_res.emitted_count, 1)
         self.assertEqual(clash_res.filtered_counts, {"AND": 1, "DEST-PORT": 1})
 
+        sb_res = SingBoxEmitter().emit_ruleset(rs, "src")
+        self.assertEqual(sb_res.emitted_count, 1)
+        self.assertEqual(sb_res.filtered_counts, {"AND": 1, "DEST-PORT": 1})
+
     def test_qx_deduplicates_when_no_resolve_converges(self) -> None:
         qx = QuantumultXEmitter()
         entries = [
@@ -429,6 +440,146 @@ class TestEmitters(unittest.TestCase):
         self.assertEqual(ip_res.emitted_count, 2)
         self.assertEqual(ip_res.filtered_counts, {"IP-ASN": 1})
         self.assertEqual(ip_res.content.splitlines()[-2:], ["10.0.0.0/8", "fc00::/7"])
+
+    def test_sing_box_emitter_domainset_non_ip_ip_and_wildcard_regex(self) -> None:
+        sb = SingBoxEmitter()
+        self.assertTrue(sb.supports_bundle)
+        for cat in ("domainset", "non_ip", "ip", "bundle"):
+            self.assertEqual(sb.output_extension(cat), ".json")
+
+        non_ip_res = sb.emit("test", "non_ip", self.all_entries, "src")
+        self.assertEqual(non_ip_res.emitted_count, 7)
+        self.assertEqual(
+            non_ip_res.filtered_counts,
+            {"IP-ASN": 1, "PROCESS-NAME": 1, "URL-REGEX": 1, "USER-AGENT": 1},
+        )
+        self.assertNotIn("#", non_ip_res.content)
+        self.assertTrue(non_ip_res.content.endswith("\n"))
+        non_ip_json = json.loads(non_ip_res.content)
+        self.assertEqual(
+            non_ip_json,
+            {
+                "version": 2,
+                "rules": [
+                    {
+                        "domain": ["a.example.com"],
+                        "domain_suffix": ["example.com"],
+                        "domain_keyword": ["google"],
+                        "domain_regex": [r"^.*\.cdn\.example\.com$"],
+                        "ip_cidr": ["10.0.0.0/8", "8.8.8.8/32", "fc00::/7"],
+                    }
+                ],
+            },
+        )
+        canonical_keys = [
+            "domain",
+            "domain_suffix",
+            "domain_keyword",
+            "domain_regex",
+            "ip_cidr",
+        ]
+        self.assertEqual(list(non_ip_json["rules"][0].keys()), canonical_keys)
+
+        # Canonical key order holds even when input entries are in reverse order
+        scrambled_entries = [
+            RuleEntry(RuleType.IP_CIDR, "10.0.0.0/8", no_resolve=True),
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "*.cdn.example.com"),
+            RuleEntry(RuleType.DOMAIN_KEYWORD, "google"),
+            RuleEntry(RuleType.DOMAIN_SUFFIX, "example.com"),
+            RuleEntry(RuleType.DOMAIN, "a.example.com"),
+        ]
+        scrambled_json = json.loads(
+            sb.emit("scrambled", "non_ip", scrambled_entries, "src").content
+        )
+        self.assertEqual(list(scrambled_json["rules"][0].keys()), canonical_keys)
+
+        # Idempotent output
+        self.assertEqual(
+            non_ip_res.content,
+            sb.emit("test", "non_ip", self.all_entries, "src").content,
+        )
+
+        # Wildcard conversion handles ?, *, [...], [!...] classes, fallbacks, and metacharacters without \Z
+        wildcard_entries = [
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "cdn-msp?.example.com"),
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "cdn[0-9].example.com"),
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "cdn[!0-9].example.com"),
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "cdn[0-9.example.com"),
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "bad[z-a].example.com"),
+            RuleEntry(RuleType.DOMAIN_WILDCARD, "a+b(x){1,2}^$|\\*.example.com"),
+        ]
+        wc_json = json.loads(sb.emit("wc", "non_ip", wildcard_entries, "src").content)
+        expected_regexes = [
+            r"^cdn-msp.\.example\.com$",
+            r"^cdn[0-9]\.example\.com$",
+            r"^cdn[^0-9]\.example\.com$",
+            r"^cdn\[0-9\.example\.com$",
+            r"^bad\[z-a\]\.example\.com$",
+            r"^a\+b\(x\)\{1,2\}\^\$\|\\.*\.example\.com$",
+        ]
+        self.assertEqual(wc_json["rules"][0]["domain_regex"], expected_regexes)
+        for pat in wc_json["rules"][0]["domain_regex"]:
+            self.assertNotIn(r"\Z", pat)
+            re.compile(pat)
+        self.assertRegex("cdn5.example.com", expected_regexes[1])
+        self.assertNotRegex("cdna.example.com", expected_regexes[1])
+        self.assertRegex("cdna.example.com", expected_regexes[2])
+        self.assertNotRegex("cdn5.example.com", expected_regexes[2])
+
+        # Deduplicate ip_cidr when no_resolve differs
+        dup_ip_res = sb.emit(
+            "dup_ip",
+            "non_ip",
+            [
+                RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=False),
+                RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=True),
+            ],
+            "src",
+        )
+        self.assertEqual(dup_ip_res.emitted_count, 1)
+        self.assertEqual(
+            json.loads(dup_ip_res.content),
+            {"version": 2, "rules": [{"ip_cidr": ["1.2.3.0/24"]}]},
+        )
+
+        # domainset emits only domain / domain_suffix and omits empty keys
+        ds_only_suffix = [
+            RuleEntry(RuleType.DOMAIN_SUFFIX, "apple.com"),
+            RuleEntry(RuleType.DOMAIN_KEYWORD, "ignored"),
+        ]
+        ds_res = sb.emit("apple_cdn", "domainset", ds_only_suffix, "src")
+        self.assertEqual(ds_res.emitted_count, 1)
+        self.assertEqual(ds_res.filtered_counts, {"DOMAIN-KEYWORD": 1})
+        self.assertEqual(
+            json.loads(ds_res.content),
+            {"version": 2, "rules": [{"domain_suffix": ["apple.com"]}]},
+        )
+
+        # ip emits only ip_cidr and filters IP-ASN
+        ip_entries = [
+            RuleEntry(RuleType.IP_CIDR, "10.0.0.0/8", no_resolve=False),
+            RuleEntry(RuleType.IP_CIDR, "10.0.0.0/8", no_resolve=True),
+            RuleEntry(RuleType.IP_CIDR6, "fc00::/7", no_resolve=True),
+            RuleEntry(RuleType.IP_ASN, "13335", no_resolve=True),
+        ]
+        ip_res = sb.emit("lan", "ip", ip_entries, "src")
+        self.assertEqual(ip_res.emitted_count, 2)
+        self.assertEqual(ip_res.filtered_counts, {"IP-ASN": 1})
+        self.assertEqual(
+            json.loads(ip_res.content),
+            {"version": 2, "rules": [{"ip_cidr": ["10.0.0.0/8", "fc00::/7"]}]},
+        )
+
+        # Empty result after filtering
+        empty_res = sb.emit(
+            "regex_only",
+            "non_ip",
+            [RuleEntry(RuleType.URL_REGEX, r"^https?://ad\.example\.com/")],
+            "src",
+        )
+        self.assertEqual(empty_res.emitted_count, 0)
+        self.assertEqual(empty_res.filtered_counts, {"URL-REGEX": 1})
+        self.assertEqual(json.loads(empty_res.content), {"version": 2, "rules": []})
 
 
 class TestBuildAndFaultTolerance(unittest.TestCase):
@@ -559,11 +710,12 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
                 "# old preserved rules\nDOMAIN,keep.me\n",
             )
 
-            # URL-REGEX-only file emitted for Surge, skipped for Loon, QX, and Clash
+            # URL-REGEX-only file emitted for Surge, skipped for Loon, QX, Clash, and sing-box
             self.assertTrue((dist / "surge" / "non_ip" / "reject-url-regex.list").exists())
             self.assertFalse((dist / "loon" / "non_ip" / "reject-url-regex.list").exists())
             self.assertFalse((dist / "qx" / "non_ip" / "reject-url-regex.list").exists())
             self.assertFalse((dist / "clash" / "non_ip" / "reject-url-regex.list").exists())
+            self.assertFalse((dist / "sing-box" / "non_ip" / "reject-url-regex.json").exists())
 
             clash_ds = (dist / "clash" / "domainset" / "cdn.list").read_text(encoding="utf-8")
             self.assertEqual(
@@ -571,6 +723,45 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
                 ["+.cdn.example.com", "exact.example.com"],
             )
             self.assertFalse((dist / "clash" / "bundle").exists())
+
+            sb_ds = json.loads(
+                (dist / "sing-box" / "domainset" / "cdn.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                sb_ds,
+                {
+                    "version": 2,
+                    "rules": [
+                        {
+                            "domain": ["exact.example.com"],
+                            "domain_suffix": ["cdn.example.com"],
+                        }
+                    ],
+                },
+            )
+            self.assertEqual(
+                list(sb_ds["rules"][0].keys()), ["domain", "domain_suffix"]
+            )
+            sb_bundle = json.loads(
+                (dist / "sing-box" / "bundle" / "cdn.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                sb_bundle,
+                {
+                    "version": 2,
+                    "rules": [
+                        {
+                            "domain": ["exact.example.com"],
+                            "domain_suffix": ["cdn.example.com"],
+                            "domain_keyword": ["fastly"],
+                        }
+                    ],
+                },
+            )
+            self.assertEqual(
+                list(sb_bundle["rules"][0].keys()),
+                ["domain", "domain_suffix", "domain_keyword"],
+            )
 
             # Bundle created for Loon & QX with deduplicated merged rules
             loon_bundle = (dist / "loon" / "bundle" / "cdn.list").read_text(encoding="utf-8")
@@ -601,6 +792,7 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
             build(output_dir=dist, dry_run=False, fetcher=_StubFetcher("html", html, files))
             self.assertFalse((dist / "loon" / "bundle" / "cdn.list").exists())
             self.assertFalse((dist / "qx" / "bundle" / "cdn.list").exists())
+            self.assertFalse((dist / "sing-box" / "bundle" / "cdn.json").exists())
 
     def test_build_aborts_on_total_fetch_failure_preserving_dist(self) -> None:
         html = '<a href="List/non_ip/cdn.conf">cdn</a>'
@@ -642,10 +834,13 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
             dist = Path(tmp) / "dist"
             stale_loon_bundle = dist / "loon" / "bundle" / "cloudmounter.list"
             stale_qx_bundle = dist / "qx" / "bundle" / "cloudmounter.list"
+            stale_sb_bundle = dist / "sing-box" / "bundle" / "cloudmounter.json"
             stale_loon_bundle.parent.mkdir(parents=True, exist_ok=True)
             stale_qx_bundle.parent.mkdir(parents=True, exist_ok=True)
+            stale_sb_bundle.parent.mkdir(parents=True, exist_ok=True)
             stale_loon_bundle.write_text("# stale\n", encoding="utf-8")
             stale_qx_bundle.write_text("# stale\n", encoding="utf-8")
+            stale_sb_bundle.write_text('{"version": 2, "rules": []}\n', encoding="utf-8")
 
             stats = build(output_dir=dist, dry_run=False, fetcher=_StubFetcher("html", html, files))
             self.assertEqual(stats.skipped_empty, 0)
@@ -664,8 +859,10 @@ class TestBuildAndFaultTolerance(unittest.TestCase):
             self.assertFalse((dist / "loon" / "non_ip" / "cloudmounter.list").exists())
             self.assertFalse((dist / "qx" / "non_ip" / "cloudmounter.list").exists())
             self.assertFalse((dist / "clash" / "non_ip" / "cloudmounter.list").exists())
+            self.assertFalse((dist / "sing-box" / "non_ip" / "cloudmounter.json").exists())
             self.assertFalse(stale_loon_bundle.exists())
             self.assertFalse(stale_qx_bundle.exists())
+            self.assertFalse(stale_sb_bundle.exists())
 
 
 if __name__ == "__main__":

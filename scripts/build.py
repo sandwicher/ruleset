@@ -247,8 +247,9 @@ def build(
         for emitter in EMITTERS:
             if not emitter.supports_bundle:
                 continue
+            ext = emitter.output_extension("bundle")
             _remove_stale_file(
-                output_dir / emitter.client_id / "bundle" / f"{name}.list",
+                output_dir / emitter.client_id / "bundle" / f"{name}{ext}",
                 dry_run=dry_run,
             )
 
@@ -265,7 +266,7 @@ def build(
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Fetch and convert SukkaW/Surge rulesets for Surge, Loon, Quantumult X, and Clash (mihomo)."
+        description="Fetch and convert SukkaW/Surge rulesets for Surge, Loon, Quantumult X, Clash (mihomo), and sing-box."
     )
     parser.add_argument(
         "--dry-run",

@@ -1,7 +1,9 @@
-"""Multi-client emitters (Surge, Loon, Quantumult X, Clash/mihomo) consuming unified IR."""
+"""Multi-client emitters (Surge, Loon, Quantumult X, Clash/mihomo, sing-box) consuming unified IR."""
 
 from __future__ import annotations
 
+import json
+import re
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -18,12 +20,53 @@ class EmitResult:
     filtered_counts: dict[str, int]
 
 
+def _record_filtered(counts: dict[str, int], rule_type: RuleType) -> None:
+    """Increment filtered counter for a skipped rule type."""
+    key = rule_type.value
+    counts[key] = counts.get(key, 0) + 1
+
+
+def _normalize_filtered_counts(counts: dict[str, int]) -> dict[str, int]:
+    """Return sorted filtered counts containing only positive entries."""
+    return {k: counts[k] for k in sorted(counts) if counts[k] > 0}
+
+
 class BaseEmitter(ABC):
     """Abstract base class for client-specific rule emitters."""
 
     client_id: str
-    display_name: str
     supports_bundle: bool = False
+
+    @abstractmethod
+    def output_extension(self, category: str) -> str:
+        """Return output file extension for the given category."""
+
+    @abstractmethod
+    def emit(
+        self,
+        name: str,
+        category: str,
+        entries: Sequence[RuleEntry],
+        source_desc: str,
+        upstream_skipped: dict[str, int] | None = None,
+    ) -> EmitResult:
+        """Render deterministic, timestamp-free ruleset content from IR entries."""
+
+    def emit_ruleset(self, ruleset: RuleSet, source_desc: str) -> EmitResult:
+        """Render ruleset content for this client from a parsed RuleSet."""
+        return self.emit(
+            name=ruleset.name,
+            category=ruleset.category,
+            entries=ruleset.entries,
+            source_desc=source_desc,
+            upstream_skipped=ruleset.skipped_unsupported,
+        )
+
+
+class LineEmitter(BaseEmitter):
+    """Abstract base class for line-oriented text ruleset emitters."""
+
+    display_name: str
 
     def output_extension(self, category: str) -> str:
         """Return output file extension for the given category."""
@@ -41,7 +84,7 @@ class BaseEmitter(ABC):
         filtered: dict[str, int],
     ) -> EmitResult:
         """Render deterministic, timestamp-free ruleset content from formatted lines."""
-        sorted_filtered = {k: filtered[k] for k in sorted(filtered) if filtered[k] > 0}
+        sorted_filtered = _normalize_filtered_counts(filtered)
         total_filtered = sum(sorted_filtered.values())
         if total_filtered > 0:
             breakdown = ", ".join(f"{k}: {v}" for k, v in sorted_filtered.items())
@@ -79,8 +122,7 @@ class BaseEmitter(ABC):
         for entry in entries:
             formatted = self.format_entry(entry, category)
             if formatted is None:
-                key = entry.rule_type.value
-                filtered[key] = filtered.get(key, 0) + 1
+                _record_filtered(filtered, entry.rule_type)
             elif formatted not in seen_lines:
                 seen_lines.add(formatted)
                 lines.append(formatted)
@@ -90,16 +132,6 @@ class BaseEmitter(ABC):
             source_desc=source_desc,
             lines=lines,
             filtered=filtered,
-        )
-
-    def emit_ruleset(self, ruleset: RuleSet, source_desc: str) -> EmitResult:
-        """Render ruleset content for this client from a parsed RuleSet."""
-        return self.emit(
-            name=ruleset.name,
-            category=ruleset.category,
-            entries=ruleset.entries,
-            source_desc=source_desc,
-            upstream_skipped=ruleset.skipped_unsupported,
         )
 
 
@@ -112,7 +144,7 @@ def _format_surge_like(entry: RuleEntry, supported: set[RuleType]) -> str | None
     return base
 
 
-class SurgeEmitter(BaseEmitter):
+class SurgeEmitter(LineEmitter):
     """Emitter for Surge native domainset (.conf) and ruleset (.list) files."""
 
     client_id = "surge"
@@ -162,7 +194,7 @@ class SurgeEmitter(BaseEmitter):
         )
 
 
-class LoonEmitter(BaseEmitter):
+class LoonEmitter(LineEmitter):
     """Emitter for Loon ruleset (.list) files."""
 
     client_id = "loon"
@@ -183,7 +215,7 @@ class LoonEmitter(BaseEmitter):
         return _format_surge_like(entry, self._SUPPORTED_RULES)
 
 
-class QuantumultXEmitter(BaseEmitter):
+class QuantumultXEmitter(LineEmitter):
     """Emitter for Quantumult X filter (.list) files."""
 
     client_id = "qx"
@@ -208,7 +240,7 @@ class QuantumultXEmitter(BaseEmitter):
         return f"{prefix},{entry.value},PROXY"
 
 
-class ClashEmitter(BaseEmitter):
+class ClashEmitter(LineEmitter):
     """Emitter for Clash (mihomo) rule-provider (.list) files."""
 
     client_id = "clash"
@@ -240,9 +272,165 @@ class ClashEmitter(BaseEmitter):
         return _format_surge_like(entry, self._CLASSICAL_RULES)
 
 
+_REGEX_SPECIAL_CHARS: frozenset[str] = frozenset(".^$+{}|()\\]")
+
+
+def _parse_glob_char_class(pattern: str, start: int) -> tuple[str, int] | None:
+    """Parse a glob `[...]` class starting at `start` into a Go RE2 class."""
+    n = len(pattern)
+    body_start = start + 1
+    negate = ""
+    if body_start < n and pattern[body_start] in {"!", "^"}:
+        negate = "^"
+        body_start += 1
+    j = body_start
+    if j < n and pattern[j] == "]":
+        j += 1
+    while j < n and pattern[j] != "]":
+        j += 1
+    if j >= n:
+        return None
+    escaped_inner = (
+        pattern[body_start:j].replace("\\", "\\\\").replace("[", "\\[")
+    )
+    if escaped_inner.startswith("]"):
+        escaped_inner = "\\" + escaped_inner
+    candidate = f"[{negate}{escaped_inner}]"
+    try:
+        re.compile(candidate)
+    except re.error:
+        return None
+    return candidate, j + 1
+
+
+def _wildcard_to_domain_regex(pattern: str) -> str:
+    """Convert a Surge DOMAIN-WILDCARD pattern into a Go RE2-compatible regex."""
+    parts = ["^"]
+    i = 0
+    n = len(pattern)
+    while i < n:
+        ch = pattern[i]
+        if ch == "*":
+            parts.append(".*")
+            i += 1
+        elif ch == "?":
+            parts.append(".")
+            i += 1
+        elif ch == "[":
+            parsed = _parse_glob_char_class(pattern, i)
+            if parsed is not None:
+                regex_class, i = parsed
+                parts.append(regex_class)
+            else:
+                parts.append(r"\[")
+                i += 1
+        elif ch in _REGEX_SPECIAL_CHARS:
+            parts.append(f"\\{ch}")
+            i += 1
+        else:
+            parts.append(ch)
+            i += 1
+    parts.append("$")
+    return "".join(parts)
+
+
+class SingBoxEmitter(BaseEmitter):
+    """Emitter for sing-box source rule-set (.json, version 2) files."""
+
+    client_id = "sing-box"
+    supports_bundle = True
+    RULE_SET_VERSION = 2
+
+    _FIELD_ORDER: tuple[str, ...] = (
+        "domain",
+        "domain_suffix",
+        "domain_keyword",
+        "domain_regex",
+        "ip_cidr",
+    )
+    _DOMAINSET_RULES: frozenset[RuleType] = frozenset(
+        {RuleType.DOMAIN, RuleType.DOMAIN_SUFFIX}
+    )
+    _IP_RULES: frozenset[RuleType] = frozenset(
+        {RuleType.IP_CIDR, RuleType.IP_CIDR6}
+    )
+    _DEFAULT_RULES: frozenset[RuleType] = frozenset(
+        {
+            RuleType.DOMAIN,
+            RuleType.DOMAIN_SUFFIX,
+            RuleType.DOMAIN_KEYWORD,
+            RuleType.DOMAIN_WILDCARD,
+            RuleType.IP_CIDR,
+            RuleType.IP_CIDR6,
+        }
+    )
+    _SIMPLE_FIELD_MAP: dict[RuleType, str] = {
+        RuleType.DOMAIN: "domain",
+        RuleType.DOMAIN_SUFFIX: "domain_suffix",
+        RuleType.DOMAIN_KEYWORD: "domain_keyword",
+        RuleType.IP_CIDR: "ip_cidr",
+        RuleType.IP_CIDR6: "ip_cidr",
+    }
+
+    def output_extension(self, category: str) -> str:
+        return ".json"
+
+    def _classify_entry(self, entry: RuleEntry, category: str) -> tuple[str, str] | None:
+        allowed = (
+            self._DOMAINSET_RULES
+            if category == "domainset"
+            else self._IP_RULES
+            if category == "ip"
+            else self._DEFAULT_RULES
+        )
+        if entry.rule_type not in allowed:
+            return None
+        if entry.rule_type == RuleType.DOMAIN_WILDCARD:
+            return ("domain_regex", _wildcard_to_domain_regex(entry.value))
+        return (self._SIMPLE_FIELD_MAP[entry.rule_type], entry.value)
+
+    def emit(
+        self,
+        name: str,
+        category: str,
+        entries: Sequence[RuleEntry],
+        source_desc: str,
+        upstream_skipped: dict[str, int] | None = None,
+    ) -> EmitResult:
+        """Render deterministic pure-JSON sing-box source rule-set content."""
+        filtered: dict[str, int] = dict(upstream_skipped or {})
+        buckets: dict[str, list[str]] = {field: [] for field in self._FIELD_ORDER}
+        seen: dict[str, set[str]] = {field: set() for field in self._FIELD_ORDER}
+
+        for entry in entries:
+            classified = self._classify_entry(entry, category)
+            if classified is None:
+                _record_filtered(filtered, entry.rule_type)
+                continue
+            field, value = classified
+            if value not in seen[field]:
+                seen[field].add(value)
+                buckets[field].append(value)
+
+        sorted_filtered = _normalize_filtered_counts(filtered)
+        rule_obj = {field: buckets[field] for field in self._FIELD_ORDER if buckets[field]}
+        emitted_count = sum(len(values) for values in rule_obj.values())
+        payload = {
+            "version": self.RULE_SET_VERSION,
+            "rules": [rule_obj] if rule_obj else [],
+        }
+        content = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+        return EmitResult(
+            content=content,
+            emitted_count=emitted_count,
+            filtered_counts=sorted_filtered,
+        )
+
+
 EMITTERS: list[BaseEmitter] = [
     SurgeEmitter(),
     LoonEmitter(),
     QuantumultXEmitter(),
     ClashEmitter(),
+    SingBoxEmitter(),
 ]
