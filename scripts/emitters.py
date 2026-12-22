@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
 from abc import ABC, abstractmethod
@@ -334,6 +335,31 @@ def _wildcard_to_domain_regex(pattern: str) -> str:
     return "".join(parts)
 
 
+def _has_wildcard_meta(pattern: str) -> bool:
+    """Return True if a DOMAIN-WILDCARD pattern contains glob metacharacters."""
+    return any(ch in pattern for ch in "*?[")
+
+
+def _normalize_ip_cidr(value: str) -> str:
+    """Normalize IP/CIDR strings (including canonical RFC 5952 IPv6 compression)."""
+    try:
+        return str(ipaddress.ip_network(value, strict=False))
+    except ValueError:
+        return value
+
+
+def _is_covered_by_suffix(domain: str, suffixes: set[str]) -> bool:
+    """Return True if domain equals or is a subdomain of any suffix in suffixes."""
+    if domain in suffixes:
+        return True
+    idx = domain.find(".")
+    while idx != -1:
+        if domain[idx + 1 :] in suffixes:
+            return True
+        idx = domain.find(".", idx + 1)
+    return False
+
+
 class SingBoxEmitter(BaseEmitter):
     """Emitter for sing-box source rule-set (.json, version 2) files."""
 
@@ -354,22 +380,18 @@ class SingBoxEmitter(BaseEmitter):
     _IP_RULES: frozenset[RuleType] = frozenset(
         {RuleType.IP_CIDR, RuleType.IP_CIDR6}
     )
-    _DEFAULT_RULES: frozenset[RuleType] = frozenset(
+    _NON_IP_RULES: frozenset[RuleType] = frozenset(
         {
             RuleType.DOMAIN,
             RuleType.DOMAIN_SUFFIX,
             RuleType.DOMAIN_KEYWORD,
             RuleType.DOMAIN_WILDCARD,
-            RuleType.IP_CIDR,
-            RuleType.IP_CIDR6,
         }
     )
     _SIMPLE_FIELD_MAP: dict[RuleType, str] = {
         RuleType.DOMAIN: "domain",
         RuleType.DOMAIN_SUFFIX: "domain_suffix",
         RuleType.DOMAIN_KEYWORD: "domain_keyword",
-        RuleType.IP_CIDR: "ip_cidr",
-        RuleType.IP_CIDR6: "ip_cidr",
     }
 
     def output_extension(self, category: str) -> str:
@@ -381,12 +403,16 @@ class SingBoxEmitter(BaseEmitter):
             if category == "domainset"
             else self._IP_RULES
             if category == "ip"
-            else self._DEFAULT_RULES
+            else self._NON_IP_RULES
         )
         if entry.rule_type not in allowed:
             return None
         if entry.rule_type == RuleType.DOMAIN_WILDCARD:
+            if not _has_wildcard_meta(entry.value) and not entry.value.startswith("."):
+                return ("domain", entry.value)
             return ("domain_regex", _wildcard_to_domain_regex(entry.value))
+        if entry.rule_type in {RuleType.IP_CIDR, RuleType.IP_CIDR6}:
+            return ("ip_cidr", _normalize_ip_cidr(entry.value))
         return (self._SIMPLE_FIELD_MAP[entry.rule_type], entry.value)
 
     def emit(
@@ -411,6 +437,13 @@ class SingBoxEmitter(BaseEmitter):
             if value not in seen[field]:
                 seen[field].add(value)
                 buckets[field].append(value)
+
+        if buckets["domain"] and seen["domain_suffix"]:
+            buckets["domain"] = [
+                d
+                for d in buckets["domain"]
+                if not _is_covered_by_suffix(d, seen["domain_suffix"])
+            ]
 
         sorted_filtered = _normalize_filtered_counts(filtered)
         rule_obj = {field: buckets[field] for field in self._FIELD_ORDER if buckets[field]}

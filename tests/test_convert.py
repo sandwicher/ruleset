@@ -448,10 +448,17 @@ class TestEmitters(unittest.TestCase):
             self.assertEqual(sb.output_extension(cat), ".json")
 
         non_ip_res = sb.emit("test", "non_ip", self.all_entries, "src")
-        self.assertEqual(non_ip_res.emitted_count, 7)
+        self.assertEqual(non_ip_res.emitted_count, 3)
         self.assertEqual(
             non_ip_res.filtered_counts,
-            {"IP-ASN": 1, "PROCESS-NAME": 1, "URL-REGEX": 1, "USER-AGENT": 1},
+            {
+                "IP-ASN": 1,
+                "IP-CIDR": 2,
+                "IP-CIDR6": 1,
+                "PROCESS-NAME": 1,
+                "URL-REGEX": 1,
+                "USER-AGENT": 1,
+            },
         )
         self.assertNotIn("#", non_ip_res.content)
         self.assertTrue(non_ip_res.content.endswith("\n"))
@@ -462,23 +469,20 @@ class TestEmitters(unittest.TestCase):
                 "version": 2,
                 "rules": [
                     {
-                        "domain": ["a.example.com"],
                         "domain_suffix": ["example.com"],
                         "domain_keyword": ["google"],
                         "domain_regex": [r"^.*\.cdn\.example\.com$"],
-                        "ip_cidr": ["10.0.0.0/8", "8.8.8.8/32", "fc00::/7"],
                     }
                 ],
             },
         )
+        self.assertNotIn("ip_cidr", non_ip_json["rules"][0])
         canonical_keys = [
             "domain",
             "domain_suffix",
             "domain_keyword",
             "domain_regex",
-            "ip_cidr",
         ]
-        self.assertEqual(list(non_ip_json["rules"][0].keys()), canonical_keys)
 
         # Canonical key order holds even when input entries are in reverse order
         scrambled_entries = [
@@ -486,7 +490,7 @@ class TestEmitters(unittest.TestCase):
             RuleEntry(RuleType.DOMAIN_WILDCARD, "*.cdn.example.com"),
             RuleEntry(RuleType.DOMAIN_KEYWORD, "google"),
             RuleEntry(RuleType.DOMAIN_SUFFIX, "example.com"),
-            RuleEntry(RuleType.DOMAIN, "a.example.com"),
+            RuleEntry(RuleType.DOMAIN, "exact.other.org"),
         ]
         scrambled_json = json.loads(
             sb.emit("scrambled", "non_ip", scrambled_entries, "src").content
@@ -497,6 +501,64 @@ class TestEmitters(unittest.TestCase):
         self.assertEqual(
             non_ip_res.content,
             sb.emit("test", "non_ip", self.all_entries, "src").content,
+        )
+
+        # Bundle filters IP-CIDR/IP-CIDR6
+        bundle_res = sb.emit(
+            "reject",
+            "bundle",
+            [
+                RuleEntry(RuleType.DOMAIN_SUFFIX, "ad.example"),
+                RuleEntry(RuleType.IP_CIDR, "1.2.3.4/32", no_resolve=True),
+                RuleEntry(RuleType.IP_CIDR6, "2001:db8::1/128", no_resolve=True),
+            ],
+            "src",
+        )
+        self.assertEqual(bundle_res.emitted_count, 1)
+        self.assertEqual(bundle_res.filtered_counts, {"IP-CIDR": 1, "IP-CIDR6": 1})
+        self.assertEqual(
+            json.loads(bundle_res.content),
+            {"version": 2, "rules": [{"domain_suffix": ["ad.example"]}]},
+        )
+
+        # Literal DOMAIN-WILDCARD promotes to exact domain match
+        literal_wc_res = sb.emit(
+            "literal_wc",
+            "non_ip",
+            [RuleEntry(RuleType.DOMAIN_WILDCARD, "video-thumbnail2.fc2.com")],
+            "src",
+        )
+        literal_wc_json = json.loads(literal_wc_res.content)
+        self.assertEqual(
+            literal_wc_json,
+            {"version": 2, "rules": [{"domain": ["video-thumbnail2.fc2.com"]}]},
+        )
+        self.assertNotIn("domain_regex", literal_wc_json["rules"][0])
+
+        # Cross-field domain pruning against domain_suffix
+        prune_res = sb.emit(
+            "prune",
+            "non_ip",
+            [
+                RuleEntry(RuleType.DOMAIN, "example.com"),
+                RuleEntry(RuleType.DOMAIN, "sub.example.com"),
+                RuleEntry(RuleType.DOMAIN, "notexample.com"),
+                RuleEntry(RuleType.DOMAIN_SUFFIX, "example.com"),
+            ],
+            "src",
+        )
+        self.assertEqual(prune_res.emitted_count, 2)
+        self.assertEqual(
+            json.loads(prune_res.content),
+            {
+                "version": 2,
+                "rules": [
+                    {
+                        "domain": ["notexample.com"],
+                        "domain_suffix": ["example.com"],
+                    }
+                ],
+            },
         )
 
         # Wildcard conversion handles ?, *, [...], [!...] classes, fallbacks, and metacharacters without \Z
@@ -526,10 +588,29 @@ class TestEmitters(unittest.TestCase):
         self.assertRegex("cdna.example.com", expected_regexes[2])
         self.assertNotRegex("cdn5.example.com", expected_regexes[2])
 
-        # Deduplicate ip_cidr when no_resolve differs
+        # RFC 5952 IPv6 normalization & deduplication in ip category
+        norm_ip_res = sb.emit(
+            "norm_ip",
+            "ip",
+            [
+                RuleEntry(RuleType.IP_CIDR6, "2001:240:bb46:8267::1:dae1:f840/128"),
+                RuleEntry(RuleType.IP_CIDR6, "2001:240:bb46:8267:0:1:dae1:f840/128"),
+            ],
+            "src",
+        )
+        self.assertEqual(norm_ip_res.emitted_count, 1)
+        self.assertEqual(
+            json.loads(norm_ip_res.content),
+            {
+                "version": 2,
+                "rules": [{"ip_cidr": ["2001:240:bb46:8267:0:1:dae1:f840/128"]}],
+            },
+        )
+
+        # Deduplicate ip_cidr in ip category when no_resolve differs
         dup_ip_res = sb.emit(
             "dup_ip",
-            "non_ip",
+            "ip",
             [
                 RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=False),
                 RuleEntry(RuleType.IP_CIDR, "1.2.3.0/24", no_resolve=True),

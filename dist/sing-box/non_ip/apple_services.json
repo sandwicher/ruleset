@@ -19,9 +19,6 @@
         "icloud-content.com",
         "organicfruitapps.com",
         "push-apple.com.akadns.net"
-      ],
-      "ip_cidr": [
-        "17.0.0.0/8"
       ]
     }
   ]

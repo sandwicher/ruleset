@@ -14,7 +14,7 @@
 - `dist/loon/{domainset,non_ip,ip,bundle}/`：Loon `.list` 规则，其中 `bundle/` 自动合并了同名 `domainset` 与 `non_ip` 规则。
 - `dist/qx/{domainset,non_ip,ip,bundle}/`：Quantumult X `.list` 规则，其中 `bundle/` 自动合并了同名 `domainset` 与 `non_ip` 规则。
 - `dist/clash/{domainset,non_ip,ip}/`：Clash (mihomo) `format: text` `.list` 规则，其中 `domainset/` 为 `behavior: domain`（`+.domain` / 精确域名），`non_ip/` 为 `behavior: classical`（自动过滤 `USER-AGENT`、`URL-REGEX`、`PROCESS-NAME` 及 `IP-ASN`），`ip/` 为 `behavior: ipcidr`（纯 CIDR，自动过滤 `IP-ASN`）。
-- `dist/sing-box/{domainset,non_ip,ip,bundle}/`：sing-box `format: source`（`version: 2`）`.json` 规则集，其中 `domainset/` 仅含 `domain` / `domain_suffix`，`non_ip/` 自动将 `DOMAIN-WILDCARD` 转换为 `domain_regex` 并过滤 `USER-AGENT`、`URL-REGEX`、`PROCESS-NAME` 及 `IP-ASN`，`ip/` 仅含 `ip_cidr`（自动过滤 `IP-ASN`），`bundle/` 自动合并了同名 `domainset` 与 `non_ip` 规则。
+- `dist/sing-box/{domainset,non_ip,ip,bundle}/`：sing-box `format: source`（`version: 2`，适配 1.10+ 且经 `sing-box rule-set compile` 可直接输出 v2 优化 `.srs`）`.json` 规则集，其中 `domainset/` 仅含 `domain` / `domain_suffix`，`non_ip/` 仅含非 IP 域名规则（自动将含通配符的 `DOMAIN-WILDCARD` 转换为 `domain_regex`、纯字面量归入 `domain`，并过滤 `IP-CIDR`、`IP-CIDR6`、`IP-ASN`、`USER-AGENT`、`URL-REGEX`、`PROCESS-NAME`、`DEST-PORT` 及复合 `AND` 等，可直接安全用于 `dns.rules` 与 `resolve` 前的路由匹配；空结果集自动跳过），`ip/` 仅含规范化后的 `ip_cidr`（自动过滤 `IP-ASN`），`bundle/` 自动合并了同名 `domainset` 与 `non_ip` 规则并清理被 `domain_suffix` 覆盖的冗余 `domain`。
 
 ## 本地运行
 
@@ -119,60 +119,56 @@ rules:
 ### sing-box
 
 > [!NOTE]
-> `sing-box` 的 `{"action": "resolve"}` 会在 IP 规则之前对未命中域名执行本地解析，且解析失败时会直接中断连接；因此建议在顶部添加 `{"action": "sniff"}` 以支持 TUN/透明代理域名嗅探，并在 `resolve` 之前引入 `non_ip/global.json`，确保已知境外域名直接交由 `PROXY` 远端解析。
+> - **版本与前置条件**：路由规则 `action` 语法需要 `sing-box >= 1.11.0`；`>= 1.12.0` 需同时配置 `dns` 与 `route.default_domain_resolver`；`>= 1.14.0` 建议配合 `http_clients` + `route.default_http_client`（替代已弃用的 `download_detour`）拉取远程规则集。
+> - **规则顺序**：顶部 `{"action": "sniff"}` 后紧接 `{"protocol": "dns", "action": "hijack-dns"}` 以劫持 TUN/透明代理 DNS 流量；`non_ip/global.json` 应置于 `domestic` / `direct` 之后、`{"action": "resolve"}` 之前（避免 `global` 中的裸 TLD 后缀误截断直连规则，同时确保已知境外域名直接交由 `PROXY` 远端解析，防止 `resolve` 本地解析失败中断连接）；IP 阶段直接使用内置 `ip_is_private` 与双栈 `china_ip` + `china_ip_ipv6`。
+> - **内存提示**：`bundle/reject.json`（`format: "source"`）体积约 4.8 MB，在 iOS NetworkExtension（50 MB 内存限制）等受限环境建议改用轻量的 `non_ip/reject-drop.json` / `non_ip/reject-no-drop.json`，或先用 `sing-box rule-set compile` 编译为 `.srs` 二进制规则集。
 
 ```json
 {
   "route": {
+    "default_domain_resolver": "dns_direct",
     "rule_set": [
       {
         "tag": "reject",
         "type": "remote",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/bundle/reject.json",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/bundle/reject.json"
       },
       {
         "tag": "cdn",
         "type": "remote",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/bundle/cdn.json",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/bundle/cdn.json"
       },
       {
         "tag": "global",
         "type": "remote",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/non_ip/global.json",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/non_ip/global.json"
       },
       {
         "tag": "domestic",
         "type": "remote",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/non_ip/domestic.json",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/non_ip/domestic.json"
       },
       {
         "tag": "direct",
         "type": "remote",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/non_ip/direct.json",
-        "update_interval": "1d"
-      },
-      {
-        "tag": "lan",
-        "type": "remote",
-        "format": "source",
-        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/ip/lan.json",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/non_ip/direct.json"
       },
       {
         "tag": "china_ip",
         "type": "remote",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/ip/china_ip.json",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/ip/china_ip.json"
+      },
+      {
+        "tag": "china_ip_ipv6",
+        "type": "remote",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/sandwicher/ruleset/main/dist/sing-box/ip/china_ip_ipv6.json"
       }
     ],
     "rules": [
@@ -180,11 +176,15 @@ rules:
         "action": "sniff"
       },
       {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
         "rule_set": ["reject"],
         "action": "reject"
       },
       {
-        "rule_set": ["cdn", "global"],
+        "rule_set": ["cdn"],
         "action": "route",
         "outbound": "PROXY"
       },
@@ -194,10 +194,20 @@ rules:
         "outbound": "DIRECT"
       },
       {
+        "rule_set": ["global"],
+        "action": "route",
+        "outbound": "PROXY"
+      },
+      {
         "action": "resolve"
       },
       {
-        "rule_set": ["lan", "china_ip"],
+        "ip_is_private": true,
+        "action": "route",
+        "outbound": "DIRECT"
+      },
+      {
+        "rule_set": ["china_ip", "china_ip_ipv6"],
         "action": "route",
         "outbound": "DIRECT"
       }
