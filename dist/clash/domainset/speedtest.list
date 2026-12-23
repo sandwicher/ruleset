@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3571
+# Rules: 3573
 # Filtered: 0
 +.fast.com
 fastme.ir
@@ -561,6 +561,7 @@ speedtest.theisp.in
 speedtest.trined.nl
 speedtest.tulix.com
 +.speedtest.vianet.ca
+speedtest.vulut.com
 speedtest.wccta.com
 +.speedtest.wobcom.de
 speedtest.wolnet.it
@@ -1339,6 +1340,7 @@ speedtestmi2.tilab.com
 speedtestrm2.tilab.com
 speedtestto2.tilab.com
 +.speedtestunonet.com.br
+spt.ipnetbroadband.com
 spx.max3telecom.com.br
 srv1297868.hstgr.cloud
 srv1297894.hstgr.cloud
