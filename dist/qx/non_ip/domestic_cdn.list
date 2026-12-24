@@ -23,6 +23,7 @@ host-suffix,video.qq.com,PROXY
 host-suffix,360buyimg.com,PROXY
 host-suffix,bilivideo.com,PROXY
 host-suffix,music.126.net,PROXY
+host-suffix,npmmirror.com,PROXY
 host,ntp.aliyun.com,PROXY
 host-suffix,shangri-la.com,PROXY
 host,www.weixin.com,PROXY
@@ -42,7 +43,6 @@ host,time.xtracloud.net,PROXY
 host,comet.jianguoyun.com,PROXY
 host,longcloud.weixin.com,PROXY
 host,shortcloud.weixin.com,PROXY
-host,registry.npmmirror.com,PROXY
 host,szilinklong.weixin.com,PROXY
 host,szilinkshort.weixin.com,PROXY
 host-suffix,tx-safety-video.acfun.cn,PROXY

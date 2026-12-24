@@ -1,7 +1,7 @@
 # Name: ai
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/ai.conf
-# Rules: 59
+# Rules: 60
 # Filtered: 1 (URL-REGEX: 1)
 host-suffix,g.ai,PROXY
 host-suffix,x.ai,PROXY
@@ -55,6 +55,7 @@ host-suffix,cloudcode-pa.googleapis.com,PROXY
 host,bridge.claudeusercontent.com,PROXY
 host,server.self-serve.windsurf.com,PROXY
 host,robinfrontend-pa.googleapis.com,PROXY
+host,geminiweb-pa.clients6.google.com,PROXY
 host,alkalicore-pa.clients6.google.com,PROXY
 host,daily-cloudcode-pa.googleapis.com,PROXY
 host-suffix,generativelanguage.googleapis.com,PROXY

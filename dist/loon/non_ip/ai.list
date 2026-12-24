@@ -1,7 +1,7 @@
 # Name: ai
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/non_ip/ai.conf
-# Rules: 59
+# Rules: 60
 # Filtered: 1 (URL-REGEX: 1)
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,x.ai
@@ -55,6 +55,7 @@ DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
 DOMAIN,bridge.claudeusercontent.com
 DOMAIN,server.self-serve.windsurf.com
 DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,geminiweb-pa.clients6.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,generativelanguage.googleapis.com

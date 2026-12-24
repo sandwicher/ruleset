@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3573
+# Rules: 3612
 # Filtered: 0
 host-suffix,fast.com,PROXY
 host,fastme.ir,PROXY
@@ -95,6 +95,7 @@ host,lg-ffm.aeza.net,PROXY
 host,lnx01.smtns.net,PROXY
 host,mumst.bfiber.in,PROXY
 host,ns2.peer.net.in,PROXY
+host,ookla.ayera.com,PROXY
 host,ookla.esu10.org,PROXY
 host,ookla.idnet.net,PROXY
 host,ookla.sh.com.tr,PROXY
@@ -325,6 +326,7 @@ host,ookla.kues-data.de,PROXY
 host,ookla.lanetcie.net,PROXY
 host,ookla.speedking.in,PROXY
 host,ookla2.mbspeed.net,PROXY
+host,ospeed1.cruzio.com,PROXY
 host,redeultramf.net.br,PROXY
 host,sky.almotafael.com,PROXY
 host,sp.hipernet.com.tr,PROXY
@@ -419,6 +421,7 @@ host,str01.spnet.com.tr,PROXY
 host,tc1.chtm.hinet.net,PROXY
 host,test-mi.netoip.com,PROXY
 host,test.geocity.co.in,PROXY
+host,test.nextlevel.net,PROXY
 host,test.rconnects.com,PROXY
 host,test.vipconnect.mx,PROXY
 host,testdebit.riv54.fr,PROXY
@@ -538,6 +541,7 @@ host,speedtest.netone.nl,PROXY
 host,speedtest.newsxs.nl,PROXY
 host,speedtest.nocix.net,PROXY
 host,speedtest.nwlab.org,PROXY
+host,speedtest.oacys.com,PROXY
 host-suffix,speedtest.orange.fr,PROXY
 host-suffix,speedtest.orange.pl,PROXY
 host,speedtest.osage.net,PROXY
@@ -647,8 +651,10 @@ host,ookla.pye.as6453.net,PROXY
 host,ookla.scaleblade.com,PROXY
 host,ookla.slimnet.com.br,PROXY
 host,ookla.snt.utwente.nl,PROXY
+host,ookla.sv1.as6453.net,PROXY
 host,ookla.svw.as6453.net,PROXY
 host,ookla.tv2.as6453.net,PROXY
+host,ookla.unwiredltd.com,PROXY
 host,ookla.xponnet.com.br,PROXY
 host,perf1.moji1.sapi.net,PROXY
 host,pl-1.node.delton.ovh,PROXY
@@ -703,6 +709,7 @@ host,speedtest.battern.eu,PROXY
 host,speedtest.beconet.es,PROXY
 host,speedtest.bnsdfw.com,PROXY
 host,speedtest.brsk.co.uk,PROXY
+host,speedtest.caltel.com,PROXY
 host,speedtest.citelia.es,PROXY
 host,speedtest.citynet.at,PROXY
 host,speedtest.comvive.es,PROXY
@@ -717,6 +724,7 @@ host,speedtest.dgn.net.tr,PROXY
 host,speedtest.dl.gtel.in,PROXY
 host,speedtest.dylanit.nl,PROXY
 host,speedtest.eidnet.org,PROXY
+host,speedtest.ezwave.com,PROXY
 host-suffix,speedtest.faelix.net,PROXY
 host,speedtest.finovy.com,PROXY
 host,speedtest.gelicon.ru,PROXY
@@ -767,6 +775,7 @@ host,speedtest.springo.it,PROXY
 host,speedtest.steppod.io,PROXY
 host,speedtest.swnnms.net,PROXY
 host,speedtest.taylor.edu,PROXY
+host,speedtest.tekify.com,PROXY
 host,speedtest.tigo.co.cr,PROXY
 host-suffix,speedtest.timeweb.ru,PROXY
 host-suffix,speedtest.tjokas.com,PROXY
@@ -837,6 +846,7 @@ host,storillia.rogers.com,PROXY
 host,sttoronto.rogers.com,PROXY
 host,stvaughan.rogers.com,PROXY
 host,suntechspeedtest.com,PROXY
+host,surfnetspeedtest.com,PROXY
 host,tc-speed.kbro.com.tw,PROXY
 host,test.curionet.com.br,PROXY
 host,testdebit.laregie.fr,PROXY
@@ -907,7 +917,9 @@ host,ookla.kernwifi.com.au,PROXY
 host,ookla.mthnetworks.com,PROXY
 host,ookla.paulonet.srv.br,PROXY
 host,ookla2.eaglecable.net,PROXY
+host,ookla6.eaglecable.net,PROXY
 host,ooklay2.skynet360.com,PROXY
+host,sfosfookla.wiline.com,PROXY
 host,sgn-nperf.verizon.net,PROXY
 host,skynet.level3.support,PROXY
 host,sp1.basinbroadband.ca,PROXY
@@ -1024,6 +1036,7 @@ host-suffix,speedtest.shentel.net,PROXY
 host,speedtest.sizatek.com,PROXY
 host,speedtest.skyplay.app,PROXY
 host,speedtest.slbcloud.fr,PROXY
+host,speedtest.softcom.net,PROXY
 host,speedtest.sogetel.net,PROXY
 host-suffix,speedtest.soraxus.com,PROXY
 host,speedtest.spacenet.ru,PROXY
@@ -1170,6 +1183,7 @@ host,speedfuentes.jeyca.net,PROXY
 host,speedminas.wifiguay.es,PROXY
 host,speedtest-1.keyubu.com,PROXY
 host,speedtest-ams.retn.net,PROXY
+host,speedtest-ebw.telta.de,PROXY
 host,speedtest-hkg.retn.net,PROXY
 host,speedtest-lon.retn.net,PROXY
 host,speedtest-mi.enegan.it,PROXY
@@ -1192,6 +1206,7 @@ host,speedtest.aattizen.net,PROXY
 host,speedtest.aeza.network,PROXY
 host,speedtest.alpenhost.at,PROXY
 host,speedtest.amnet.net.br,PROXY
+host,speedtest.apfutura.net,PROXY
 host,speedtest.as203446.net,PROXY
 host,speedtest.as210667.net,PROXY
 host,speedtest.as210699.net,PROXY
@@ -1286,6 +1301,7 @@ host,speedtest.pineland.net,PROXY
 host,speedtest.pingless.com,PROXY
 host,speedtest.planters.net,PROXY
 host,speedtest.polycomm.net,PROXY
+host,speedtest.poohslab.xyz,PROXY
 host,speedtest.previder.net,PROXY
 host,speedtest.princemj.net,PROXY
 host,speedtest.pulse.web.tr,PROXY
@@ -1331,6 +1347,7 @@ host,speedtest1.sxbb.com.au,PROXY
 host,speedtest1.whsdk12.net,PROXY
 host,speedtest1a.socket.net,PROXY
 host,speedtest2.acentek.net,PROXY
+host,speedtest2.bluefur.net,PROXY
 host,speedtest2.micronet.in,PROXY
 host,speedtest25.wiatel.com,PROXY
 host,speedtest26.csisp.info,PROXY
@@ -1928,6 +1945,7 @@ host,speedgauge2.optonline.net,PROXY
 host,speedkonya.fizynet.com.tr,PROXY
 host,speednet.brsserver.com.br,PROXY
 host,speedt-mi.lakenetworks.it,PROXY
+host,speedtest-conc.waveip.org,PROXY
 host,speedtest-dcy.ideatek.com,PROXY
 host,speedtest-fra-de.w-net.eu,PROXY
 host,speedtest-hk.tgb-host.com,PROXY
@@ -1972,6 +1990,7 @@ host,speedtest.homecomminc.com,PROXY
 host,speedtest.i3broadband.com,PROXY
 host,speedtest.igennetworks.in,PROXY
 host,speedtest.infortec.net.br,PROXY
+host,speedtest.internet314.com,PROXY
 host,speedtest.jetspeed.com.br,PROXY
 host,speedtest.kapteyan.com.tr,PROXY
 host,speedtest.kdatacenter.com,PROXY
@@ -2002,6 +2021,7 @@ host,speedtest.powernet.com.ru,PROXY
 host,speedtest.puraknet.com.br,PROXY
 host,speedtest.rajeshcable.com,PROXY
 host,speedtest.respawnhost.com,PROXY
+host,speedtest.robinsonhss.com,PROXY
 host,speedtest.rtm.t-mobile.nl,PROXY
 host,speedtest.samparkinfo.com,PROXY
 host,speedtest.securing365.com,PROXY
@@ -2236,6 +2256,7 @@ host,speedtest.routinger.com.br,PROXY
 host,speedtest.roweinternet.com,PROXY
 host,speedtest.sea.aixxycode.id,PROXY
 host,speedtest.serverpronto.com,PROXY
+host,speedtest.sntc.ca.sailx.co,PROXY
 host,speedtest.spectrumvoip.com,PROXY
 host,speedtest.supersonicbb.net,PROXY
 host,speedtest.syd.netsg.net.au,PROXY
@@ -2246,6 +2267,7 @@ host,speedtest.unitedtelcom.net,PROXY
 host,speedtest.us.novoserve.com,PROXY
 host,speedtest.us.openinfra.com,PROXY
 host,speedtest.vacastelecom.net,PROXY
+host,speedtest.vastnetworks.com,PROXY
 host,speedtest.vc.shawcable.net,PROXY
 host,speedtest.vel.as205941.net,PROXY
 host,speedtest.velosonet.com.br,PROXY
@@ -2332,6 +2354,7 @@ host,alln-ks-st.highlinefast.com,PROXY
 host,ams.speedtest.flavius.cloud,PROXY
 host,awaelisp.premiumtechiot.com,PROXY
 host,ber.wsqm.telekom-dienste.de,PROXY
+host,ca-speedtest.sitehub.com.ng,PROXY
 host,ca00svp-speed11.svc.tds.net,PROXY
 host,chinatelecom.com.cn.dns.ink,PROXY
 host,de-fra2-lg1.level66.network,PROXY
@@ -2362,6 +2385,7 @@ host,nyc.speedtest.flavius.cloud,PROXY
 host,ookla.mci-1.serverforge.org,PROXY
 host,ooklaspeedtest.as198053.net,PROXY
 host,ord-cos1-ookla-1.99.network,PROXY
+host,ost-c1-h1.fmt.prodinfra.com,PROXY
 host,qld-speedtest.spirit.com.au,PROXY
 host,sg1-sg.lg.skylineconnect.io,PROXY
 host,sjdm-speedtest.globe.com.ph,PROXY
@@ -2400,6 +2424,7 @@ host,speedtest-wi.usinternet.com,PROXY
 host,speedtest-xg-oki.glbb.ne.jp,PROXY
 host,speedtest.airmaxnetwork.com,PROXY
 host,speedtest.ak4digital.com.br,PROXY
+host,speedtest.americancloud.com,PROXY
 host,speedtest.ams.atharva.co.id,PROXY
 host,speedtest.ams.sharktech.net,PROXY
 host,speedtest.ams14.usenet.farm,PROXY
@@ -2416,6 +2441,7 @@ host,speedtest.chicago.xiber.net,PROXY
 host,speedtest.coliseunet.com.br,PROXY
 host,speedtest.connectbv8.com.br,PROXY
 host,speedtest.connectjasper.com,PROXY
+host,speedtest.consamtelecom.com,PROXY
 host,speedtest.creolineserver.de,PROXY
 host,speedtest.dal1.nitelusa.net,PROXY
 host,speedtest.defferrari.com.br,PROXY
@@ -2471,6 +2497,7 @@ host,speedtest.vanberkelgroep.nl,PROXY
 host,speedtest.waterloofiber.com,PROXY
 host,speedtest.whiteprovider.net,PROXY
 host,speedtest.wiprabroadband.in,PROXY
+host,speedtest.zetabroadband.com,PROXY
 host,speedtest001.dnainfotel.com,PROXY
 host,speedtest01.ber.server.camp,PROXY
 host,speedtest02a.web.zen.net.uk,PROXY
@@ -2681,6 +2708,7 @@ host,speedtest.unlimitedfiber.com,PROXY
 host,speedtest.us-at.kamatera.com,PROXY
 host,speedtest.us-ch.kamatera.com,PROXY
 host,speedtest.us-la.kamatera.com,PROXY
+host,speedtest.us-sc.kamatera.com,PROXY
 host,speedtest.us-se.kamatera.com,PROXY
 host,speedtest.us-tx.kamatera.com,PROXY
 host,speedtest.vie.fdcservers.net,PROXY
@@ -2821,6 +2849,7 @@ host,speedtest.10gtelecomindia.com,PROXY
 host,speedtest.ams0.nl.as61049.net,PROXY
 host,speedtest.ams1.hivelocity.net,PROXY
 host,speedtest.artofautomation.net,PROXY
+host,speedtest.aspirebroadband.net,PROXY
 host,speedtest.bainbridgefiber.com,PROXY
 host,speedtest.bloomingdalecom.net,PROXY
 host,speedtest.chie.fdcservers.net,PROXY
@@ -2854,6 +2883,7 @@ host,speedtest.parishbroadband.com,PROXY
 host,speedtest.pl-waw.as210558.net,PROXY
 host,speedtest.plusnetworks.com.br,PROXY
 host,speedtest.resoundnetworks.com,PROXY
+host,speedtest.rocketbroadband.net,PROXY
 host,speedtest.schlueter-server.de,PROXY
 host,speedtest.sea1.hivelocity.net,PROXY
 host,speedtest.stadtwerke-soest.de,PROXY
@@ -2936,6 +2966,7 @@ host,cwf-speedtest-se.clearwave.com,PROXY
 host,delhispeedtest.onebroadband.in,PROXY
 host,dlhiooklaspeed1.jioconnect.com,PROXY
 host,dlhiooklaspeed2.jioconnect.com,PROXY
+host,fat1-speedtest01.unwiredbb.net,PROXY
 host,finitytelecom.brsserver.com.br,PROXY
 host,hmb-tc.wsqm.telekom-dienste.de,PROXY
 host,jldrooklaspeed1.jioconnect.com,PROXY
@@ -2990,6 +3021,7 @@ host,speedtest.bigventuresmedia.com,PROXY
 host-suffix,speedtest.bluespanwireless.com,PROXY
 host,speedtest.bri01.launtel.net.au,PROXY
 host,speedtest.ceanettelecom.com.br,PROXY
+host,speedtest.colera.jctecnics.net,PROXY
 host,speedtest.csg1.jmfnetworks.net,PROXY
 host,speedtest.fiberlinknetwork.net,PROXY
 host,speedtest.foxnettelecom.net.br,PROXY
@@ -3064,6 +3096,7 @@ host,stosat-jkvl-01.sys.comcast.net,PROXY
 host,stosat-ndhm-01.sys.comcast.net,PROXY
 host,stosat-pima-01.sys.comcast.net,PROXY
 host,stosat-rvlt-01.sys.comcast.net,PROXY
+host,stosat-scla-01.sys.comcast.net,PROXY
 host,stosat-smil-01.sys.comcast.net,PROXY
 host,stosat-tall-01.sys.comcast.net,PROXY
 host,stsaintjohnwireless.rogers.com,PROXY
@@ -3203,6 +3236,7 @@ host,stsherbrookewireless.rogers.com,PROXY
 host,stthunderbaywireless.rogers.com,PROXY
 host,test.internetliontelecom.com.br,PROXY
 host,tsdvuspeedtest01p.allstream.com,PROXY
+host,velocidade.futuredigital.net.br,PROXY
 host,velocidade.gcnetprovedor.com.br,PROXY
 host,velocidade.idnetttelecom.com.br,PROXY
 host,velocidade.tecsattelecom.com.br,PROXY
@@ -3237,6 +3271,7 @@ host,qoeookla-albq-01.sys.comcast.net,PROXY
 host,qoeookla-mimi-01.sys.comcast.net,PROXY
 host,qoeookla-ncst-01.sys.comcast.net,PROXY
 host,qoeookla-rmnd-01.sys.comcast.net,PROXY
+host,qoeookla-scla-01.sys.comcast.net,PROXY
 host,qoeookla-seat-01.sys.comcast.net,PROXY
 host,ran-r450-speedtest.metrocomm.com,PROXY
 host,reunion3.d2m.c2d.liveservices.fr,PROXY
@@ -3429,6 +3464,7 @@ host,speedtest.oswgilaa.metronetinc.com,PROXY
 host,speedtest.phnxaz19.metronetinc.com,PROXY
 host,speedtest.redbirdcommunications.ca,PROXY
 host,speedtest.rochmnaa.metronetinc.com,PROXY
+host,speedtest.santlloren.jctecnics.net,PROXY
 host,speedtest.sycmilaa.metronetinc.com,PROXY
 host,speedtest.tlhsflaa.metronetinc.com,PROXY
 host,speedtest.zivlinaa.metronetinc.com,PROXY
@@ -3547,9 +3583,11 @@ host,wellington-speedtest.connectwithusa.com,PROXY
 host,aldlmi-speedtest-ookla-01.st.charter.com,PROXY
 host,ksczks-speedtest-ookla-01.st.charter.com,PROXY
 host,lsanca-speedtest-ookla-02.st.charter.com,PROXY
+host,mtpkca-speedtest-ookla-01.st.charter.com,PROXY
 host,oxfrma-speedtest-ookla-01.st.charter.com,PROXY
 host,phoenixim-speedtest.commnetbroadband.com,PROXY
 host,ptldme-speedtest-ookla-01.st.charter.com,PROXY
+host,snloca-speedtest-ookla-01.st.charter.com,PROXY
 host,speedtest-adl.sa.au.hostuniversal.com.au,PROXY
 host,speedtest-buffalo.greenlightnetworks.com,PROXY
 host,speedtest-limestonecoast.optusnet.com.au,PROXY
@@ -3563,6 +3601,7 @@ host,speedtest-mel.vic.au.hostuniversal.com.au,PROXY
 host,speedtest-syd.nsw.au.hostuniversal.com.au,PROXY
 host,chich0003ooklaspeedtestserver01.wiline.com,PROXY
 host,ookla.speedtest.freethought-internet.co.uk,PROXY
+host,sfosf0003paxiospeedtestserver01.wiline.com,PROXY
 host,speedtest-baltimore.greenlightnetworks.com,PROXY
 host,speedtest-bethlehem.greenlightnetworks.com,PROXY
 host,speedtest-rochester.greenlightnetworks.com,PROXY

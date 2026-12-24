@@ -1,7 +1,7 @@
 # Name: domestic
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/domestic.conf
-# Rules: 878
+# Rules: 881
 # Filtered: 0
 host-suffix,3.cn,PROXY
 host-suffix,6.cn,PROXY
@@ -327,6 +327,8 @@ host-suffix,115img.com,PROXY
 host-suffix,123pan.com,PROXY
 host-suffix,163yun.com,PROXY
 host-suffix,360doc.com,PROXY
+host-suffix,71edge.com,PROXY
+host-suffix,71edge.net,PROXY
 host-suffix,addlink.cn,PROXY
 host-suffix,ali213.net,PROXY
 host-suffix,aliapp.org,PROXY
@@ -744,6 +746,7 @@ host-suffix,volcvideo.com,PROXY
 host-suffix,wandoujia.com,PROXY
 host-suffix,weathercn.com,PROXY
 host-suffix,wmsjsteam.com,PROXY
+host-suffix,wxlivecdn.com,PROXY
 host-suffix,xinhuanet.com,PROXY
 host-suffix,yangkeduo.com,PROXY
 host-suffix,youzanyun.com,PROXY
