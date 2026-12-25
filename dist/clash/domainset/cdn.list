@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf
-# Rules: 4703
+# Rules: 4704
 # Filtered: 0
 0x0.st
 eep.io
@@ -1132,6 +1132,7 @@ cdn.arduino.cc
 cdn.builder.io
 cdn.candid.org
 cdn.channel.io
+cdn.cnstrc.com
 cdn.concert.io
 +.cdn.cwinfo.net
 cdn.cxense.com

@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf + https://ruleset.skk.moe/List/non_ip/cdn.conf
-# Rules: 4788
+# Rules: 4789
 # Filtered: 0
 host,0x0.st,PROXY
 host,eep.io,PROXY
@@ -1132,6 +1132,7 @@ host,cdn.arduino.cc,PROXY
 host,cdn.builder.io,PROXY
 host,cdn.candid.org,PROXY
 host,cdn.channel.io,PROXY
+host,cdn.cnstrc.com,PROXY
 host,cdn.concert.io,PROXY
 host-suffix,cdn.cwinfo.net,PROXY
 host,cdn.cxense.com,PROXY

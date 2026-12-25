@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3612
+# Rules: 3613
 # Filtered: 0
 host-suffix,fast.com,PROXY
 host,fastme.ir,PROXY
@@ -1296,6 +1296,7 @@ host,speedtest.oit.duke.edu,PROXY
 host,speedtest.okencore.com,PROXY
 host-suffix,speedtest.ozarksgo.net,PROXY
 host,speedtest.p1.mhn.cloud,PROXY
+host,speedtest.paulannes.fr,PROXY
 host,speedtest.pemtelco.com,PROXY
 host,speedtest.pineland.net,PROXY
 host,speedtest.pingless.com,PROXY

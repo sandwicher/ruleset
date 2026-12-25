@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3612
+# Rules: 3613
 # Filtered: 0
 +.fast.com
 fastme.ir
@@ -1296,6 +1296,7 @@ speedtest.oit.duke.edu
 speedtest.okencore.com
 +.speedtest.ozarksgo.net
 speedtest.p1.mhn.cloud
+speedtest.paulannes.fr
 speedtest.pemtelco.com
 speedtest.pineland.net
 speedtest.pingless.com

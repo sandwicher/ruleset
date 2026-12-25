@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf + https://ruleset.skk.moe/List/non_ip/cdn.conf
-# Rules: 4727
+# Rules: 4728
 # Filtered: 61 (DOMAIN-WILDCARD: 61)
 DOMAIN,0x0.st
 DOMAIN,eep.io
@@ -1132,6 +1132,7 @@ DOMAIN,cdn.arduino.cc
 DOMAIN,cdn.builder.io
 DOMAIN,cdn.candid.org
 DOMAIN,cdn.channel.io
+DOMAIN,cdn.cnstrc.com
 DOMAIN,cdn.concert.io
 DOMAIN-SUFFIX,cdn.cwinfo.net
 DOMAIN,cdn.cxense.com
