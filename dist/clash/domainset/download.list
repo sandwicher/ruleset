@@ -1,7 +1,7 @@
 # Name: download
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/download.conf
-# Rules: 1971
+# Rules: 1970
 # Filtered: 0
 +.gcr.io
 ghp.ci
@@ -854,7 +854,6 @@ mirror.wonchan.net
 mirror.xtom.com.hk
 mirror.yuki.net.uk
 mirror2.krfoss.org
-mirrors.aliyun.com
 mirrors.bloomu.edu
 mirrors.coreix.net
 +.mirrors.dotsrc.org

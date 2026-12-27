@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3613
+# Rules: 3615
 # Filtered: 0
 host-suffix,fast.com,PROXY
 host,fastme.ir,PROXY
@@ -1607,6 +1607,7 @@ host,speedtest2.digimobil.es,PROXY
 host,speedtest2.il.mycci.net,PROXY
 host,speedtest2.openfiber.it,PROXY
 host,speedtest2.pa.mycci.net,PROXY
+host,speedtest2.poohslab.xyz,PROXY
 host,speedtest3nl.quickqc.nl,PROXY
 host,speedtest4.digimobil.es,PROXY
 host,speedtest5.fybercom.net,PROXY
@@ -3186,6 +3187,7 @@ host,speedtest.isplinkdigital.com.br,PROXY
 host,speedtest.japanettelecom.com.br,PROXY
 host,speedtest.joshicommunication.in,PROXY
 host,speedtest.kc2.everfastfiber.com,PROXY
+host,speedtest.makscommunications.in,PROXY
 host,speedtest.peariverbroadband.com,PROXY
 host,speedtest.pinguimtelecom.net.br,PROXY
 host,speedtest.saidnettelecom.com.br,PROXY

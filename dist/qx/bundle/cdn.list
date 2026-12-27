@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf + https://ruleset.skk.moe/List/non_ip/cdn.conf
-# Rules: 4789
+# Rules: 4792
 # Filtered: 0
 host,0x0.st,PROXY
 host,eep.io,PROXY
@@ -1557,6 +1557,7 @@ host,data.osmand.net,PROXY
 host,dims.apnews.com,PROXY
 host-suffix,divio-media.net,PROXY
 host,dl.airdroid.com,PROXY
+host-suffix,elfsightcdn.com,PROXY
 host,embed.twitch.tv,PROXY
 host,es.pinkbike.org,PROXY
 host,eu1.hamreus.com,PROXY
@@ -3000,6 +3001,7 @@ host-suffix,media.amplience.net,PROXY
 host,media.breitbart.com,PROXY
 host,media.crazyshit.com,PROXY
 host,media.glassdoor.com,PROXY
+host,media.jewelfeed.com,PROXY
 host,media.karousell.com,PROXY
 host,media.newyorker.com,PROXY
 host,media.shopimind.com,PROXY
@@ -3123,6 +3125,7 @@ host,assets-fe.change.org,PROXY
 host,assets-v2.i-scmp.com,PROXY
 host,assets.bitwarden.com,PROXY
 host,assets.cloudpilot.ai,PROXY
+host,assets.coderabbit.ai,PROXY
 host,assets.coingecko.com,PROXY
 host,assets.dnsfilter.com,PROXY
 host,assets.endorsely.com,PROXY

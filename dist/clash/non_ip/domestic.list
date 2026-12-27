@@ -1,7 +1,7 @@
 # Name: domestic
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/non_ip/domestic.conf
-# Rules: 878
+# Rules: 880
 # Filtered: 3 (USER-AGENT: 3)
 DOMAIN-SUFFIX,3.cn
 DOMAIN-SUFFIX,6.cn
@@ -443,6 +443,7 @@ DOMAIN-SUFFIX,sinajs.com
 DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,sohucs.com
 DOMAIN-SUFFIX,soulapp.cn
+DOMAIN-SUFFIX,ssrcdn.com
 DOMAIN-SUFFIX,suning.com
 DOMAIN-SUFFIX,szbdyd.com
 DOMAIN-SUFFIX,taobao.com
@@ -549,6 +550,7 @@ DOMAIN-SUFFIX,kdslife.com
 DOMAIN-SUFFIX,keepcdn.com
 DOMAIN,kms.03k.org
 DOMAIN-SUFFIX,ksosoft.com
+DOMAIN-SUFFIX,kuaishou.cn
 DOMAIN-SUFFIX,kwaicdn.com
 DOMAIN-SUFFIX,landian.vip
 DOMAIN-SUFFIX,leetcode.cn

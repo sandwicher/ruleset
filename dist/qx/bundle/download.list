@@ -1,7 +1,7 @@
 # Name: download
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/download.conf + https://ruleset.skk.moe/List/non_ip/download.conf
-# Rules: 1980
+# Rules: 1979
 # Filtered: 1 (URL-REGEX: 1)
 host-suffix,gcr.io,PROXY
 host,ghp.ci,PROXY
@@ -854,7 +854,6 @@ host,mirror.wonchan.net,PROXY
 host,mirror.xtom.com.hk,PROXY
 host,mirror.yuki.net.uk,PROXY
 host,mirror2.krfoss.org,PROXY
-host,mirrors.aliyun.com,PROXY
 host,mirrors.bloomu.edu,PROXY
 host,mirrors.coreix.net,PROXY
 host-suffix,mirrors.dotsrc.org,PROXY

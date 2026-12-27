@@ -1,7 +1,7 @@
 # Name: download
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/download.conf
-# Rules: 1971
+# Rules: 1970
 # Filtered: 0
 DOMAIN-SUFFIX,gcr.io
 DOMAIN,ghp.ci
@@ -854,7 +854,6 @@ DOMAIN,mirror.wonchan.net
 DOMAIN,mirror.xtom.com.hk
 DOMAIN,mirror.yuki.net.uk
 DOMAIN,mirror2.krfoss.org
-DOMAIN,mirrors.aliyun.com
 DOMAIN,mirrors.bloomu.edu
 DOMAIN,mirrors.coreix.net
 DOMAIN-SUFFIX,mirrors.dotsrc.org

@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf
-# Rules: 4704
+# Rules: 4707
 # Filtered: 0
 DOMAIN,0x0.st
 DOMAIN,eep.io
@@ -1557,6 +1557,7 @@ DOMAIN,data.osmand.net
 DOMAIN,dims.apnews.com
 DOMAIN-SUFFIX,divio-media.net
 DOMAIN,dl.airdroid.com
+DOMAIN-SUFFIX,elfsightcdn.com
 DOMAIN,embed.twitch.tv
 DOMAIN,es.pinkbike.org
 DOMAIN,eu1.hamreus.com
@@ -3000,6 +3001,7 @@ DOMAIN-SUFFIX,media.amplience.net
 DOMAIN,media.breitbart.com
 DOMAIN,media.crazyshit.com
 DOMAIN,media.glassdoor.com
+DOMAIN,media.jewelfeed.com
 DOMAIN,media.karousell.com
 DOMAIN,media.newyorker.com
 DOMAIN,media.shopimind.com
@@ -3123,6 +3125,7 @@ DOMAIN,assets-fe.change.org
 DOMAIN,assets-v2.i-scmp.com
 DOMAIN,assets.bitwarden.com
 DOMAIN,assets.cloudpilot.ai
+DOMAIN,assets.coderabbit.ai
 DOMAIN,assets.coingecko.com
 DOMAIN,assets.dnsfilter.com
 DOMAIN,assets.endorsely.com

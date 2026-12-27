@@ -1,7 +1,7 @@
 # Name: domestic
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/domestic.conf
-# Rules: 881
+# Rules: 883
 # Filtered: 0
 host-suffix,3.cn,PROXY
 host-suffix,6.cn,PROXY
@@ -443,6 +443,7 @@ host-suffix,sinajs.com,PROXY
 host-suffix,snssdk.com,PROXY
 host-suffix,sohucs.com,PROXY
 host-suffix,soulapp.cn,PROXY
+host-suffix,ssrcdn.com,PROXY
 host-suffix,suning.com,PROXY
 host-suffix,szbdyd.com,PROXY
 host-suffix,taobao.com,PROXY
@@ -549,6 +550,7 @@ host-suffix,kdslife.com,PROXY
 host-suffix,keepcdn.com,PROXY
 host,kms.03k.org,PROXY
 host-suffix,ksosoft.com,PROXY
+host-suffix,kuaishou.cn,PROXY
 host-suffix,kwaicdn.com,PROXY
 host-suffix,landian.vip,PROXY
 host-suffix,leetcode.cn,PROXY
