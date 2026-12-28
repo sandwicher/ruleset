@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf + https://ruleset.skk.moe/List/non_ip/cdn.conf
-# Rules: 4792
+# Rules: 4796
 # Filtered: 0
 host,0x0.st,PROXY
 host,eep.io,PROXY
@@ -832,6 +832,7 @@ host,auth.split.io,PROXY
 host-suffix,awsstatic.com,PROXY
 host,badge.fury.io,PROXY
 host-suffix,bbystatic.com,PROXY
+host-suffix,bgbstatic.com,PROXY
 host-suffix,bigcontent.io,PROXY
 host-suffix,bitgetimg.com,PROXY
 host-suffix,bnbstatic.com,PROXY
@@ -1146,6 +1147,7 @@ host-suffix,cdn.ifixit.com,PROXY
 host,cdn.inviter.co,PROXY
 host,cdn.ipwhois.io,PROXY
 host,cdn.jitbit.com,PROXY
+host,cdn.jjdsn.site,PROXY
 host,cdn.kinsta.com,PROXY
 host,cdn.logbase.io,PROXY
 host,cdn.masto.host,PROXY
@@ -1600,6 +1602,7 @@ host,img.177pica.com,PROXY
 host,img.appledb.dev,PROXY
 host,img.apponic.com,PROXY
 host,img.freepik.com,PROXY
+host,img.gurenla.com,PROXY
 host,img.javynow.com,PROXY
 host,img.logokit.com,PROXY
 host,img.ltyears.com,PROXY
@@ -3116,6 +3119,7 @@ host,widget.usepylon.com,PROXY
 host,widget.usersnap.com,PROXY
 host,wpmedia.tealium.com,PROXY
 host,www-static.ripe.net,PROXY
+host,wwwfile.realtek.com,PROXY
 host-suffix,aayinltcs.arduino.cc,PROXY
 host,appassets.mvtdev.com,PROXY
 host,apps.bazaarvoice.com,PROXY

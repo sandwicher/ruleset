@@ -1,7 +1,7 @@
 # Name: domestic
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/domestic.conf
-# Rules: 883
+# Rules: 928
 # Filtered: 0
 host-suffix,3.cn,PROXY
 host-suffix,6.cn,PROXY
@@ -147,6 +147,7 @@ host-suffix,honor.cn,PROXY
 host-suffix,hupu.com,PROXY
 host-suffix,huya.com,PROXY
 host-suffix,hwht.com,PROXY
+host-suffix,hycdn.cn,PROXY
 host-suffix,infoq.cn,PROXY
 host-suffix,ipip.net,PROXY
 host-suffix,jb51.net,PROXY
@@ -244,6 +245,7 @@ host-suffix,huawei.cn,PROXY
 host-suffix,huxiu.com,PROXY
 host-suffix,hwccpc.cn,PROXY
 host-suffix,hwwt8.com,PROXY
+host-suffix,hycdn.com,PROXY
 host-suffix,iciba.com,PROXY
 host-suffix,ifeng.com,PROXY
 host-suffix,ip138.com,PROXY
@@ -324,6 +326,8 @@ host-suffix,zjcdn.com,PROXY
 host-suffix,115cdn.com,PROXY
 host-suffix,115cdn.net,PROXY
 host-suffix,115img.com,PROXY
+host-suffix,123684.com,PROXY
+host-suffix,123865.com,PROXY
 host-suffix,123pan.com,PROXY
 host-suffix,163yun.com,PROXY
 host-suffix,360doc.com,PROXY
@@ -564,6 +568,7 @@ host-suffix,meituan.net,PROXY
 host-suffix,mojicdn.com,PROXY
 host-suffix,myzaker.com,PROXY
 host-suffix,netease.com,PROXY
+host-suffix,nexitech.cn,PROXY
 host-suffix,oneplus.net,PROXY
 host-suffix,oppopay.com,PROXY
 host-suffix,opposhop.cn,PROXY
@@ -597,6 +602,7 @@ host-suffix,acgvideo.com,PROXY
 host-suffix,alibtrip.com,PROXY
 host-suffix,aligames.com,PROXY
 host-suffix,aliyuncs.com,PROXY
+host-suffix,allawnfs.com,PROXY
 host-suffix,autonavi.com,PROXY
 host-suffix,baidubce.com,PROXY
 host-suffix,baidubcr.com,PROXY
@@ -619,6 +625,7 @@ host-suffix,cmbchina.com,PROXY
 host-suffix,cmfchina.com,PROXY
 host-suffix,dangdang.com,PROXY
 host-suffix,dbankcdn.com,PROXY
+host-suffix,dbankedge.cn,PROXY
 host-suffix,dcarlive.com,PROXY
 host-suffix,dianping.com,PROXY
 host-suffix,dingtalk.com,PROXY
@@ -686,6 +693,7 @@ host-suffix,360buyimg.com,PROXY
 host-suffix,alikunlun.com,PROXY
 host-suffix,alikunlun.net,PROXY
 host-suffix,alipaydev.com,PROXY
+host-suffix,allawnofs.com,PROXY
 host-suffix,assets.msn.cn,PROXY
 host-suffix,bilicomic.com,PROXY
 host-suffix,bilivideo.com,PROXY
@@ -696,10 +704,12 @@ host-suffix,bytegoofy.com,PROXY
 host-suffix,caiyunapp.com,PROXY
 host-suffix,caiyuncdn.com,PROXY
 host-suffix,camera360.com,PROXY
+host-suffix,cds.apple.com,PROXY
 host-suffix,chaoxingv.com,PROXY
 host-suffix,chazidian.com,PROXY
 host-suffix,chinalive.com,PROXY
 host-suffix,cloudglab.com,PROXY
+host-suffix,dbankedge.net,PROXY
 host-suffix,didialift.com,PROXY
 host-suffix,dl.eccdnx.com,PROXY
 host-suffix,docschina.org,PROXY
@@ -726,6 +736,7 @@ host-suffix,livechina.com,PROXY
 host-suffix,meitudata.com,PROXY
 host-suffix,meitustat.com,PROXY
 host-suffix,meixincdn.com,PROXY
+host-suffix,mhystatic.com,PROXY
 host-suffix,migucloud.com,PROXY
 host-suffix,miguvideo.com,PROXY
 host-suffix,miot-spec.org,PROXY
@@ -779,6 +790,7 @@ host-suffix,icourse163.org,PROXY
 host-suffix,kuaishouzt.com,PROXY
 host-suffix,leleketang.com,PROXY
 host,lv.queniujq.cn,PROXY
+host-suffix,mesu.apple.com,PROXY
 host-suffix,oneplusbbs.com,PROXY
 host-suffix,onlinedown.com,PROXY
 host-suffix,openinstall.io,PROXY
@@ -817,8 +829,10 @@ host-suffix,laiqukankan.com,PROXY
 host-suffix,landiannews.com,PROXY
 host-suffix,leetcode-cn.com,PROXY
 host-suffix,oceanengine.com,PROXY
+host-suffix,oscdn.apple.com,PROXY
 host-suffix,steam.ksyna.com,PROXY
 host-suffix,steamserver.net,PROXY
+host-suffix,swcdn.apple.com,PROXY
 host-suffix,taopiaopiao.com,PROXY
 host-suffix,toutiaopage.com,PROXY
 host-suffix,xiaoaisound.com,PROXY
@@ -837,6 +851,7 @@ host-suffix,officewebapps.cn,PROXY
 host-suffix,realmemobile.com,PROXY
 host-suffix,segmentfault.com,PROXY
 host-suffix,steam.clngaa.com,PROXY
+host-suffix,swdist.apple.com,PROXY
 host-suffix,tencent-cloud.cn,PROXY
 host-suffix,tencentmusic.com,PROXY
 host-suffix,toutiaocloud.com,PROXY
@@ -860,6 +875,7 @@ host-suffix,tencent-cloud.com,PROXY
 host-suffix,tencent-cloud.net,PROXY
 host-suffix,toutiaostatic.com,PROXY
 host,app.jianguoyun.com,PROXY
+host-suffix,appldnld.apple.com,PROXY
 host-suffix,chinanetcenter.com,PROXY
 host-suffix,dl.pinyuncloud.com,PROXY
 host-suffix,heytapdownload.com,PROXY
@@ -869,19 +885,48 @@ host-suffix,alibabachengdun.com,PROXY
 host-suffix,anticheatexpert.com,PROXY
 host,assets1.xboxlive.cn,PROXY
 host,assets2.xboxlive.cn,PROXY
+host-suffix,cdsassets.apple.com,PROXY
 host-suffix,cm.steampowered.com,PROXY
 host-suffix,luckincoffeecdn.com,PROXY
 host,ocsp.globalsign.com,PROXY
+host-suffix,swcdn.g.aaplimg.com,PROXY
+host-suffix,aod.itunes.apple.com,PROXY
+host,autopatchcn.bhsr.com,PROXY
 host,comet.jianguoyun.com,PROXY
 host,ocsp2.globalsign.com,PROXY
+host-suffix,adcdownload.apple.com,PROXY
+host-suffix,cds-cdn.v.aaplimg.com,PROXY
+host-suffix,download.parallels.cn,PROXY
+host-suffix,mvod.itunes.apple.com,PROXY
+host-suffix,updates.cdn-apple.com,PROXY
 host-suffix,alibabausercontent.com,PROXY
+host-suffix,appldnld.g.aaplimg.com,PROXY
 host,cn.download.nvidia.com,PROXY
 host,gstore.val.manlaxy.com,PROXY
 host,media.cdn.queniuqe.com,PROXY
+host-suffix,b.c2r.ts.cdn.office.net,PROXY
 host,cdnstatic.tencentcs.com,PROXY
+host-suffix,f.c2r.ts.cdn.office.net,PROXY
+host,mirrors.huaweicloud.com,PROXY
+host-suffix,officecdn.microsoft.com,PROXY
+host-suffix,storeedge.microsoft.com,PROXY
+host-suffix,iosapps.itunes.apple.com,PROXY
+host-suffix,osxapps.itunes.apple.com,PROXY
+host,autopatchcn.juequling.com,PROXY
+host-suffix,devstreaming-cdn.apple.com,PROXY
+host-suffix,download.windowsupdate.com,PROXY
+host-suffix,officecdnmac.microsoft.com,PROXY
+host-suffix,updates-http.cdn-apple.com,PROXY
+host-suffix,download.prss.microsoft.com,PROXY
 host-suffix,kingsoft-office-service.com,PROXY
 host,challenges.cloudflare-cn.com,PROXY
 host-suffix,dl.delivery.mp.microsoft.com,PROXY
+host-suffix,download.developer.apple.com,PROXY
+host-suffix,downloads.prss.microsoft.com,PROXY
+host-suffix,iosapps.itunes.g.aaplimg.com,PROXY
+host-suffix,osxapps.itunes.g.aaplimg.com,PROXY
+host-suffix,streamingaudio.itunes.apple.com,PROXY
+host-suffix,download.visualstudio.microsoft.com,PROXY
 host-wildcard,qhimgs?.com,PROXY
 user-agent,%E4%BC%98%E9%85%B7*,PROXY
 user-agent,%E6%89%8B%E6%9C%BA%E6%B7%98%E5%AE%9D*,PROXY

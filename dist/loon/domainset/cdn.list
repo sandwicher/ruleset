@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf
-# Rules: 4707
+# Rules: 4711
 # Filtered: 0
 DOMAIN,0x0.st
 DOMAIN,eep.io
@@ -832,6 +832,7 @@ DOMAIN,auth.split.io
 DOMAIN-SUFFIX,awsstatic.com
 DOMAIN,badge.fury.io
 DOMAIN-SUFFIX,bbystatic.com
+DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bigcontent.io
 DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN-SUFFIX,bnbstatic.com
@@ -1146,6 +1147,7 @@ DOMAIN-SUFFIX,cdn.ifixit.com
 DOMAIN,cdn.inviter.co
 DOMAIN,cdn.ipwhois.io
 DOMAIN,cdn.jitbit.com
+DOMAIN,cdn.jjdsn.site
 DOMAIN,cdn.kinsta.com
 DOMAIN,cdn.logbase.io
 DOMAIN,cdn.masto.host
@@ -1600,6 +1602,7 @@ DOMAIN,img.177pica.com
 DOMAIN,img.appledb.dev
 DOMAIN,img.apponic.com
 DOMAIN,img.freepik.com
+DOMAIN,img.gurenla.com
 DOMAIN,img.javynow.com
 DOMAIN,img.logokit.com
 DOMAIN,img.ltyears.com
@@ -3116,6 +3119,7 @@ DOMAIN,widget.usepylon.com
 DOMAIN,widget.usersnap.com
 DOMAIN,wpmedia.tealium.com
 DOMAIN,www-static.ripe.net
+DOMAIN,wwwfile.realtek.com
 DOMAIN-SUFFIX,aayinltcs.arduino.cc
 DOMAIN,appassets.mvtdev.com
 DOMAIN,apps.bazaarvoice.com
