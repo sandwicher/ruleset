@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3615
+# Rules: 3616
 # Filtered: 0
 DOMAIN-SUFFIX,fast.com
 DOMAIN,fastme.ir
@@ -150,6 +150,7 @@ DOMAIN,sp.tulipgroup.io
 DOMAIN,sp1.atcc-gns.net
 DOMAIN,sp1.ecolink.coop
 DOMAIN,sp1.vlink.net.br
+DOMAIN,sp1.vmofiber.com
 DOMAIN,sp3.atcc-gns.net
 DOMAIN,sp7.atcc-gns.net
 DOMAIN,speed.fiber23.it

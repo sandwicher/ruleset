@@ -1,7 +1,7 @@
 # Name: china_ip
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/ip/china_ip.conf
-# Rules: 3866
+# Rules: 3863
 # Filtered: 0
 ip-cidr,1.1.8.0/24,PROXY
 ip-cidr,1.2.4.0/24,PROXY
@@ -3364,10 +3364,7 @@ ip-cidr,211.90.128.0/18,PROXY
 ip-cidr,211.90.192.0/20,PROXY
 ip-cidr,211.90.216.0/21,PROXY
 ip-cidr,211.90.224.0/19,PROXY
-ip-cidr,211.91.0.0/18,PROXY
-ip-cidr,211.91.64.0/19,PROXY
-ip-cidr,211.91.96.0/20,PROXY
-ip-cidr,211.91.120.0/21,PROXY
+ip-cidr,211.91.0.0/17,PROXY
 ip-cidr,211.91.128.0/18,PROXY
 ip-cidr,211.91.216.0/21,PROXY
 ip-cidr,211.91.224.0/19,PROXY
