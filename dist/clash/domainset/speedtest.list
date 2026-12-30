@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3616
+# Rules: 3618
 # Filtered: 0
 +.fast.com
 fastme.ir
@@ -88,6 +88,7 @@ st.ruinet.work
 st1.ligtel.com
 str.seyfert.in
 test.intred.it
+ak.dropmail.icu
 de.riospeed.com
 istanbul.sth.tr
 ld1.vayutel.net
@@ -3562,6 +3563,7 @@ speedtest1.ric1.va.hostedbackbone.net
 speedtestbirpara.meghbelabroadband.in
 los-angeles-speedtest.reliablesite.net
 navegaooklafortaleza.navegamais.com.br
+speednet-jutaitelecom.brsserver.com.br
 speedtest-tesa.coelhotecnologia.com.br
 speedtest.mirror.digitalpacific.com.au
 speedtest.thn.lon.network.as201838.net

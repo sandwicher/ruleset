@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3616
+# Rules: 3618
 # Filtered: 0
 DOMAIN-SUFFIX,fast.com
 DOMAIN,fastme.ir
@@ -88,6 +88,7 @@ DOMAIN,st.ruinet.work
 DOMAIN,st1.ligtel.com
 DOMAIN,str.seyfert.in
 DOMAIN,test.intred.it
+DOMAIN,ak.dropmail.icu
 DOMAIN,de.riospeed.com
 DOMAIN,istanbul.sth.tr
 DOMAIN,ld1.vayutel.net
@@ -3562,6 +3563,7 @@ DOMAIN,speedtest1.ric1.va.hostedbackbone.net
 DOMAIN,speedtestbirpara.meghbelabroadband.in
 DOMAIN,los-angeles-speedtest.reliablesite.net
 DOMAIN,navegaooklafortaleza.navegamais.com.br
+DOMAIN,speednet-jutaitelecom.brsserver.com.br
 DOMAIN,speedtest-tesa.coelhotecnologia.com.br
 DOMAIN,speedtest.mirror.digitalpacific.com.au
 DOMAIN,speedtest.thn.lon.network.as201838.net
