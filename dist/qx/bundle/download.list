@@ -259,7 +259,7 @@ host,file.chobit.cc,PROXY
 host-suffix,files.1drv.com,PROXY
 host,free.hands.com,PROXY
 host-suffix,freemirror.org,PROXY
-host,ftp.acc.umu.se,PROXY
+host-suffix,ftp.acc.umu.se,PROXY
 host,ftp.agh.edu.pl,PROXY
 host-suffix,ftp.debian.org,PROXY
 host,ftp.eutelia.it,PROXY

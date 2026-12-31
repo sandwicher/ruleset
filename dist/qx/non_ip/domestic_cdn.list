@@ -1,7 +1,7 @@
 # Name: domestic_cdn
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/domestic_cdn.conf
-# Rules: 140
+# Rules: 145
 # Filtered: 0
 host-suffix,acfun.cn,PROXY
 host-suffix,hitv.com,PROXY
@@ -21,6 +21,8 @@ host-suffix,123865.com,PROXY
 host-suffix,alicdn.com,PROXY
 host-suffix,cmvideo.cn,PROXY
 host-suffix,goproxy.cn,PROXY
+host-suffix,huazhu.com,PROXY
+host-suffix,hworld.com,PROXY
 host-suffix,qhimgs.com,PROXY
 host-suffix,qhres2.com,PROXY
 host-suffix,sinaimg.cn,PROXY
@@ -57,6 +59,7 @@ host-suffix,nosdn.127.net,PROXY
 host-suffix,wmsjsteam.com,PROXY
 host-suffix,baishancdnx.cn,PROXY
 host-suffix,hihonorcdn.com,PROXY
+host-suffix,hypergryph.com,PROXY
 host,lv.queniujq.cn,PROXY
 host-suffix,mesu.apple.com,PROXY
 host,ntp.aliyun.com,PROXY
@@ -77,6 +80,7 @@ host-suffix,oscdn.apple.com,PROXY
 host-suffix,res.netease.com,PROXY
 host-suffix,steam.ksyna.com,PROXY
 host-suffix,swcdn.apple.com,PROXY
+host,api.deepseek.com,PROXY
 host-suffix,steam.clngaa.com,PROXY
 host-suffix,swdist.apple.com,PROXY
 host-suffix,alipayobjects.com,PROXY
@@ -84,6 +88,7 @@ host-suffix,cloud.tencent.com,PROXY
 host-suffix,dl.bscstorage.net,PROXY
 host-suffix,fp.ps.netease.com,PROXY
 host-suffix,pphimalayanrt.com,PROXY
+host-suffix,servicewechat.com,PROXY
 host,app.jianguoyun.com,PROXY
 host-suffix,appldnld.apple.com,PROXY
 host-suffix,dl.pinyuncloud.com,PROXY

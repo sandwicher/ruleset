@@ -1,7 +1,7 @@
 # Name: speedtest
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/speedtest.conf
-# Rules: 3618
+# Rules: 3619
 # Filtered: 0
 +.fast.com
 fastme.ir
@@ -3619,5 +3619,6 @@ speedtest-1.manchester.network.as212655.net
 speedtest-binghamton.greenlightnetworks.com
 speedtest-limestonecoast-sa.optusnet.com.au
 ssrb-ict-irs-prod-speedtest-01.server.ufl.edu
+speedtest.xn--netcastrotelecomunicao-x4b9g.com.br
 albuquerque-speedtest.sacredwindcommunications.com
 secretspeedsterserver2364.cpe.nj.crnrstn.comcast.net

@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Loon
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf + https://ruleset.skk.moe/List/non_ip/cdn.conf
-# Rules: 4735
+# Rules: 4736
 # Filtered: 61 (DOMAIN-WILDCARD: 61)
 DOMAIN,0x0.st
 DOMAIN,eep.io
@@ -3111,6 +3111,7 @@ DOMAIN,unleash.codeium.com
 DOMAIN,updates2.signal.org
 DOMAIN,use.fortawesome.com
 DOMAIN,userpic.redgifs.com
+DOMAIN,watch.tableplus.com
 DOMAIN,web-assets.waze.com
 DOMAIN,web-sdk.eyefitu.com
 DOMAIN,webobjects2.cdw.com

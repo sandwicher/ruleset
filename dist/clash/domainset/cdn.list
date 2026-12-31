@@ -1,7 +1,7 @@
 # Name: cdn
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/domainset/cdn.conf
-# Rules: 4711
+# Rules: 4712
 # Filtered: 0
 0x0.st
 eep.io
@@ -3111,6 +3111,7 @@ unleash.codeium.com
 updates2.signal.org
 use.fortawesome.com
 userpic.redgifs.com
+watch.tableplus.com
 web-assets.waze.com
 web-sdk.eyefitu.com
 webobjects2.cdw.com

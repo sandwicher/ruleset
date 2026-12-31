@@ -1,7 +1,7 @@
 # Name: domestic
 # Target: Quantumult X
 # Source: https://ruleset.skk.moe/List/non_ip/domestic.conf
-# Rules: 928
+# Rules: 933
 # Filtered: 0
 host-suffix,3.cn,PROXY
 host-suffix,6.cn,PROXY
@@ -384,8 +384,10 @@ host-suffix,hc-cdn.com,PROXY
 host-suffix,hemaos.com,PROXY
 host-suffix,heytap.com,PROXY
 host-suffix,huawei.com,PROXY
+host-suffix,huazhu.com,PROXY
 host-suffix,huolala.cn,PROXY
 host-suffix,hwccpc.com,PROXY
+host-suffix,hworld.com,PROXY
 host-suffix,hwtrip.com,PROXY
 host,i.dell.com,PROXY
 host-suffix,ipanda.com,PROXY
@@ -786,6 +788,7 @@ host-suffix,fqnovelpic.com,PROXY
 host-suffix,guoguo-app.com,PROXY
 host-suffix,heytapmobi.com,PROXY
 host-suffix,hihonorcdn.com,PROXY
+host-suffix,hypergryph.com,PROXY
 host-suffix,icourse163.org,PROXY
 host-suffix,kuaishouzt.com,PROXY
 host-suffix,leleketang.com,PROXY
@@ -838,6 +841,7 @@ host-suffix,toutiaopage.com,PROXY
 host-suffix,xiaoaisound.com,PROXY
 host-suffix,xiaohongshu.com,PROXY
 host-suffix,aicoinstorge.com,PROXY
+host,api.deepseek.com,PROXY
 host-suffix,baiducontent.com,PROXY
 host-suffix,byted-static.com,PROXY
 host-suffix,cailianpress.com,PROXY
@@ -871,6 +875,7 @@ host-suffix,dl.bscstorage.net,PROXY
 host-suffix,fengkongcloud.com,PROXY
 host-suffix,huoshanstatic.com,PROXY
 host-suffix,pphimalayanrt.com,PROXY
+host-suffix,servicewechat.com,PROXY
 host-suffix,tencent-cloud.com,PROXY
 host-suffix,tencent-cloud.net,PROXY
 host-suffix,toutiaostatic.com,PROXY
