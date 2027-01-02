@@ -1,7 +1,7 @@
 # Name: apple_services
 # Target: Clash (mihomo)
 # Source: https://ruleset.skk.moe/List/non_ip/apple_services.conf
-# Rules: 17
+# Rules: 21
 # Filtered: 8 (PROCESS-NAME: 8)
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,apple.co
@@ -20,3 +20,7 @@ DOMAIN-SUFFIX,icloud-content.com
 DOMAIN-SUFFIX,organicfruitapps.com
 DOMAIN-SUFFIX,push-apple.com.akadns.net
 IP-CIDR,17.0.0.0/8,no-resolve
+IP-CIDR6,2403:300:a42::/48,no-resolve
+IP-CIDR6,2403:300:a51::/48,no-resolve
+IP-CIDR6,2620:149:a44::/48,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,no-resolve
